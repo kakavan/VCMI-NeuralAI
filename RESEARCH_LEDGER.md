@@ -65,3 +65,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027C PARTIAL / 027C1
 40 terminal traces and 846 frames verified; Attack First improves all 16 matched pairs on ML Mini against two opponents, one win StupidAI. Eight map startup failures owner=2, no result; 56 not started. [Evidence, fault and next plan](research/026-gym-audit/027C-result-027C1-plan.md). 027C1 uses native random armies with target 30K/100K, paired smoke gate, 8 controls and 64 new runs. Previous evidence preserved; server test pending, no weights trained.
+
+## 2026-12-21 — 027C1 PARTIAL / 027C2
+72 terminal results, 1692 decisions, 1764 observation hashes independently checked; one material initial-state mismatch at seed 272006 100K BattleAI. Matched-only 31/31 improvements, 66.42% vs 23.68% net enemy loss; 9 vs 0 wins. [Evidence, exclusion and diagnostic plan](research/026-gym-audit/027C1-result-027C2-plan.md). 027C2 fixed repeats, no cherry-picking. No server result yet; no trained weights.
