@@ -79,3 +79,5 @@
 - 029B1 server PASS: 4 controlled maps, 16 terminal, 8 exact repeat pairs, 254 decisions/270 frames; all defeats, simple splitting reduced damage. 029C singleton-root action study prepared (max387), exact renderer quantity and replay. [Report](research/029-learning/029B1-result-029C-plan.md). No training changes.
 
 - 029C server PASS: 359 terminal, 6921 decisions/7280 frames, 89 root actions; all losses, n1 move +17.95pp conditional enemy loss. No attack roots. 029D guard hypothesis on 25/50 swordsmen, 4 layouts and 4 fresh seeds (68 runs including controls) prepared. [Plan](research/029-learning/029C-result-029D-plan.md). No training changes.
+
+- 029D technical PASS, Guard Approach not promoted: 32 pairs, +0.443pp mean enemy loss, no extra wins. User tactical refinement recorded; 029E exact replay diagnostic 44 old battles, shooter actions and retaliation opportunities. [Plan](research/029-learning/029D-result-029E-plan.md).

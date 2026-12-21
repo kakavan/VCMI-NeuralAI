@@ -122,3 +122,6 @@ Remote report d3aedc82: controlled-map generation and 16 repeated battles PASS. 
 
 ## 2026-12-21 — 029C PASS / 029D
 Remote report 1cc5ef1b: all 356 branch outcome joins and means checked, 359 terminal, 89 actions (83 moves). Best conditional improvement n1 +17.953pp, all defeats; no attack root or verified guard mechanism. [Results and new guarding hypothesis](research/029-learning/029C-result-029D-plan.md). 68 controlled trials prepared, original weights preserved.
+
+## 2026-12-21 — 029D PASS / tactical refinement / 029E
+Remote report 5505a1c9: 68 terminal, 1467 decisions, 1535 frames, 32 pairs enemy 2 better/30 equal/0 worse, mean +0.443pp, 12 wins each. Guard proxy not promoted. User clarified terminal damage priority, corner/full-stack guard, wait tempo and conditional retaliation consumption. [Principles](research/028-tactics/TACTICAL-PRINCIPLES.md), [results and instrumented replay plan](research/029-learning/029D-result-029E-plan.md). No new weights.
