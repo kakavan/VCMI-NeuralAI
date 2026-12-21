@@ -101,3 +101,5 @@
 - R2 first batch PASS481, second stopped full control mismatch seed2900064. Combined accepted2272 fights/22 roots/550 actions. R3 strict full-control quarantine prepared; eight synthetic tests local PASS; server preflight pending. [Protocol](research/029-learning/NIGHT029R3-fix.md).
 
 - R3 first three batches PASS: 944 terminal/946 attempts, two verified-by-server quarantines (initial graph and prefix transition), zero fatal worker failures. Qwen 2 accepted/1 fallback. Combined night3216 fights/31 roots/775 actions. [Snapshot](research/029-learning/NIGHT029R3-three-batches.md). Continue; no runtime changes.
+
+- NIGHT030 R0 diversity/tempo pilot prepared. Eight coverage-balanced position families, per-fight and per-root damage trajectories, cumulative evidence for Qwen, 12/16 Qwen threads. R3 retained. Compile/tests and three-batch native pilot pending. [Plan](research/030-learning/NIGHT030-plan.md).

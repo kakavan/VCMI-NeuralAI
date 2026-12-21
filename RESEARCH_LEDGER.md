@@ -154,3 +154,6 @@ R2 14/14 startup tests,481 accepted terminal/5 roots/117 actions. Second batch f
 
 ## 2026-12-22 — NIGHT029R3 three batches
 Snapshot d2d34958: 944 terminal,27953 decisions,28897 frames,9 roots/225 actions including first SHOOT label of night. Two quarantines, no fatal failures; Qwen fallback once, continued. R3 full-control quarantine remains untested with engine. [Details](research/029-learning/NIGHT029R3-three-batches.md). No training or code changes.
+
+## 2026-12-22 — NIGHT030 pilot preparation
+User requests own/early damage and initiative/priority target statistics. R3 retained. New family schedule and tempo audit, same terminal objectives/label schema, 12/16 Qwen threads. [Protocol](research/030-learning/NIGHT030-plan.md). No runtime result claimed; bounded pilot pending.
