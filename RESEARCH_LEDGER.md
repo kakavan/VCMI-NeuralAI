@@ -59,3 +59,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027A.1 PASS
 50 terminal traces, 25 matched pairs, 858 selected legal IDs; original control exact. Two actions 214/215 give 23 permille net enemy value loss, others 0, all losses; one seed only. [Evidence and 027B protocol](research/026-gym-audit/027A1-result-027B-plan.md). 425 runs prepared, fixed engine seed, eight continuation seeds per policy, separate rankings. No server execution yet.
+
+## 2026-12-21 — 027B PASS / 027C preparation
+425 terminal traces independently validated, 7338 legal decisions, 25 controls exactly match A1. Fixed state and engine seed: Attack First 24.31% mean enemy net value loss vs 8.79% uniform; 133 better/67 equal/0 worse, all losses. [Evidence, limits and next test](research/026-gym-audit/027B-result-027C-plan.md). Preserve provisional heuristic, not universal rule. 027C: 104 runs with 48 pairs across maps/opponents, full observations, server test pending. No weights trained.
