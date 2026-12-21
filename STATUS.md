@@ -29,3 +29,5 @@
 - 0.2.6C1 PASS: 3/3 изолированных процессов, 45/45 допустимых решений, три равные трассы, 1.582 с среднее полное время; native shutdown не исправлен. 0.2.6DE: подготовлено 100 последовательных запусков, 50 пар seed; [отчёт и план](research/026-gym-audit/026C1-result-026DE-plan.md).
 
 - 026DE.1: исправлен запуск ошибочного entrypoint, 0/100 боёв в неудачной попытке; добавлен тест launcher и архив диагностики. Ожидается повторный запуск.
+
+- 026DE PASS: 100/100 terminal processes, 50/50 paired traces, 1640 valid decisions, all five action types exercised; 2224 battles/hour sequential. 026F: prepared namespace-isolated parallel benchmark, awaiting execution. [Report](research/026-gym-audit/026DE-result-026F-plan.md).

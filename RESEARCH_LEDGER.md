@@ -47,3 +47,6 @@ B9: первая попытка 494 потерь AI Value, вторая 340, к�
 
 ## 2026-12-21 — 026DE launch correction (026DE.1)
 Журнал пользователя: прежний launcher компилировал batch-pilot.py, но запускал supervise.py с --control; argparse exit=2, затем tar завершился ошибкой из-за отсутствующего results. Ни одного боя серии не начато. Исправлен единый путь BATCH для компиляции и запуска; архив включает launch-status.txt даже при отсутствии results, сохраняет исходный код возврата. Добавлен тест реального shell launcher с подменённым runtime (success/early failure/partial failure). Рабочий движок, smoke-process.py и batch-pilot.py оставлены без изменений. Испытания реальных боёв ещё не возобновлены.
+
+## 2026-12-21 — 026DE PASS
+Independently checked 100 traces: 50/50 equal pairs, 1640 legal decisions, no worker failures. One initial observation, 50 distinct endings, random policy 0 wins. 161.88 s. [Evidence hash and parallel plan](research/026-gym-audit/026DE-result-026F-plan.md). 026F uses mount namespace isolation, 24 matched seeds per width 1/2/4/8; no server result yet. Native shutdown not repaired; no trained weights.
