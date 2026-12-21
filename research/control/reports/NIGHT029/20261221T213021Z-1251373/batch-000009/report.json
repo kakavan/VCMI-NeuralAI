@@ -1,0 +1,281 @@
+{
+  "accepted_session_totals": {
+    "batches": 9,
+    "battles": 3226,
+    "complete_roots": 31,
+    "decisions": 84221,
+    "labeled_actions": 725,
+    "terminal": 3224
+  },
+  "batch_id": "batch-000009",
+  "elapsed_seconds": 250.1513612079434,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 6,
+      "1": 6,
+      "2": 113,
+      "3": 14,
+      "4": 1
+    },
+    "attempted": 574,
+    "battles": 574,
+    "complete_roots": 6,
+    "decisions": 13027,
+    "excluded": 2,
+    "frames": 13601,
+    "labeled_actions": 140,
+    "lanes": [
+      {
+        "battles": 1,
+        "initial": "ae714488520cf4819110c07c23c3daad013837c862516ccfb69cb43b2acb13ee",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900129,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 106,
+        "initial": "65780fd67931575150c69eefd6237c59667d0ae72984ceb1b1b1fc85dff11336",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 20,
+            "3": 4,
+            "4": 0
+          },
+          "baseline_action": 494,
+          "complete": true,
+          "id": "N2900130",
+          "initial_sha256": "65780fd67931575150c69eefd6237c59667d0ae72984ceb1b1b1fc85dff11336",
+          "label_sha256": "794d97d797561b0bfef25cf8ad65b1da2161fe28837eec9887b26e5d8053fb56",
+          "legal_actions": 26,
+          "reference_fingerprint": "3256180f3209fbacd684361391a29d439cc0190844a575afdbab123951c28bfb",
+          "seed": 2900130,
+          "split": "validation",
+          "state_sha256": "ccff424050c4466e7e5dac1aa668583706437c7bc037a170f5af8b94a7af4954",
+          "step": 10,
+          "target": 30000,
+          "terminal_rollouts": 104
+        },
+        "mode": "attack",
+        "seed": 2900130,
+        "selected_root": true,
+        "split": "validation",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 106
+      },
+      {
+        "battles": 90,
+        "initial": "acb80c6f6a4df3dd11d8416dbf6624e83daab85b1a7531f20bbcb3d33234070b",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 17,
+            "3": 3,
+            "4": 0
+          },
+          "baseline_action": 624,
+          "complete": true,
+          "id": "N2900131",
+          "initial_sha256": "acb80c6f6a4df3dd11d8416dbf6624e83daab85b1a7531f20bbcb3d33234070b",
+          "label_sha256": "257726669b5ba4f03cc5783611f1fb15c86531c4233ecaaaf986fb06ada8f0ec",
+          "legal_actions": 22,
+          "reference_fingerprint": "31f2cdd1afccaeb5f224a1916fa0510edbfd413d453df5d66139b7e2d0dac38b",
+          "seed": 2900131,
+          "split": "development",
+          "state_sha256": "3f03e0fdebe967df8cd02f007b7939b92d322f531efe4b68e1dc23ffc56e0999",
+          "step": 14,
+          "target": 30000,
+          "terminal_rollouts": 88
+        },
+        "mode": "attack",
+        "seed": 2900131,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 90
+      },
+      {
+        "battles": 94,
+        "initial": "491ce9064d7947fe925a8ff27fa9b10c8796be029538fbc4b2385426315fd6c5",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 18,
+            "3": 3,
+            "4": 0
+          },
+          "baseline_action": 508,
+          "complete": true,
+          "id": "N2900132",
+          "initial_sha256": "491ce9064d7947fe925a8ff27fa9b10c8796be029538fbc4b2385426315fd6c5",
+          "label_sha256": "f72c8f0a6e22eefc471ffc75dc1d406fe1391e92523d0ec8619cd89d2796506b",
+          "legal_actions": 23,
+          "reference_fingerprint": "b3ed8615cb631c4a1a7788776ea4f69ca12d776e6ef77a4218767b0bd849c426",
+          "seed": 2900132,
+          "split": "development",
+          "state_sha256": "fa4c656be05453282c9bbb2b8b076ce3671540bd9351ad936f74a4683acf05a3",
+          "step": 6,
+          "target": 30000,
+          "terminal_rollouts": 92
+        },
+        "mode": "attack",
+        "seed": 2900132,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 94
+      },
+      {
+        "battles": 82,
+        "initial": "c05aa0eb16a88ebcdb49465f5cc6f6a02f6c75ddd74e301e36e870d1a705a508",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 16,
+            "3": 2,
+            "4": 0
+          },
+          "baseline_action": 680,
+          "complete": true,
+          "id": "N2900133",
+          "initial_sha256": "c05aa0eb16a88ebcdb49465f5cc6f6a02f6c75ddd74e301e36e870d1a705a508",
+          "label_sha256": "aaf1a6654a0c2d4df761a82bf3a928c3cbf27ef1fe7189ef98f19b852f0d456f",
+          "legal_actions": 20,
+          "reference_fingerprint": "cc29c17ebb3a3960d22a8bc139bfdf3603c50117e46ae788f8f621e69d78d9fa",
+          "seed": 2900133,
+          "split": "development",
+          "state_sha256": "d74e6f699d325a6c78b949cfda4570191ce39730ffc86a755eef310f47830bdd",
+          "step": 11,
+          "target": 100000,
+          "terminal_rollouts": 80
+        },
+        "mode": "attack",
+        "seed": 2900133,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 82
+      },
+      {
+        "battles": 1,
+        "initial": "f05ba0e85ff1f47d265b8037b264d67587e2a4b3f96d3b52b79e87ec34b00cfd",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900134,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 98,
+        "initial": "16bbaa9a3ac8efd6e16cdd12122a6a0c4fe122fbbb43f4a7f7996b391097a6ce",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 20,
+            "3": 2,
+            "4": 0
+          },
+          "baseline_action": 351,
+          "complete": true,
+          "id": "N2900135",
+          "initial_sha256": "16bbaa9a3ac8efd6e16cdd12122a6a0c4fe122fbbb43f4a7f7996b391097a6ce",
+          "label_sha256": "8a72e9839f429b88cb5ab93050de2b2c8d6e7c28314c3a62f91853c39c79d2d7",
+          "legal_actions": 24,
+          "reference_fingerprint": "a33a58a43716105ba400230fcd3961153b11137448bdc0777e7e546204ddff83",
+          "seed": 2900135,
+          "split": "validation",
+          "state_sha256": "da832c8d3feaed3db3faa6dad4a163d0e9d959d4429109960b07e0a2b91bf97a",
+          "step": 19,
+          "target": 100000,
+          "terminal_rollouts": 96
+        },
+        "mode": "attack",
+        "seed": 2900135,
+        "selected_root": true,
+        "split": "validation",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 98
+      },
+      {
+        "battles": 102,
+        "initial": "1c41a82024bea27fa32ba1073326b58bdc4f401de6ada726d337c950426975d1",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 22,
+            "3": 0,
+            "4": 1
+          },
+          "baseline_action": 104,
+          "complete": true,
+          "id": "N2900136",
+          "initial_sha256": "1c41a82024bea27fa32ba1073326b58bdc4f401de6ada726d337c950426975d1",
+          "label_sha256": "70c1369e6526e67277e35cf8a131fc43664e4acb499f83538799ea106a11f1d8",
+          "legal_actions": 25,
+          "reference_fingerprint": "17fad4a781e2164049402036e19fffab037d26486a551248d2272c27f876a77a",
+          "seed": 2900136,
+          "split": "development",
+          "state_sha256": "d2f03cbd53439ba5139a265271abde1876ee461f0df61b14684b2351925270e4",
+          "step": 24,
+          "target": 100000,
+          "terminal_rollouts": 100
+        },
+        "mode": "attack",
+        "seed": 2900136,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 102
+      }
+    ],
+    "mode": "attack",
+    "quarantined_roots": 0,
+    "selected_roots": 6,
+    "status": "PASS",
+    "systemic_failure": false,
+    "terminal": 574,
+    "worker_failed": 0,
+    "worker_passed": 574,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "33a580d018ed838d912a259a5064213c6c9863dc271e8b57da14f15462f4f957",
+  "next_mode": "wait",
+  "original_data_unchanged": true,
+  "qwen": {
+    "next_mode": "wait",
+    "reason": "\u0420\u0435\u0436\u0438\u043c attack \u043e\u0442\u0440\u0430\u0431\u043e\u0442\u0430\u043d \u0448\u0442\u0430\u0442\u043d\u043e: 574/574 \u0431\u043e\u044f \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u044b, worker_failed=0, \u043a\u0430\u0440\u0430\u043d\u0442\u0438\u043d \u043f\u0443\u0441\u0442, systemic_failure=false, 6 \u043f\u043e\u043b\u043d\u044b\u0445 \u043a\u043e\u0440\u043d\u0435\u0439 \u0440\u0430\u0437\u043c\u0435\u0447\u0435\u043d\u043e (140 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439). \u0414\u0435\u0444\u0435\u043a\u0442\u043e\u0432 \u043a\u043e\u043d\u0432\u0435\u0439\u0435\u0440\u0430 \u043d\u0435\u0442, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u043d\u043e\u0432\u044b\u0445 \u0432\u044b\u0447\u0438\u0441\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0448\u0430\u0433\u043e\u0432 \u043d\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u2014 \u043b\u043e\u0433\u0438\u0447\u043d\u043e \u0437\u0430\u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0438 \u043f\u043e\u0434\u043e\u0436\u0434\u0430\u0442\u044c. \u0417\u0430\u043c\u0435\u0447\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0433\u043e \u0446\u0438\u043a\u043b\u0430: \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u0442\u0438\u043f\u043e\u0432 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439 \u043a\u0440\u0430\u0439\u043d\u0435 \u043d\u0435\u0441\u0431\u0430\u043b\u0430\u043d\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u043e (\u0442\u0438\u043f 2 \u2014 113 \u0438\u0437 140, \u0442\u0438\u043f 0 \u0438 1 \u2014 \u043f\u043e 6, \u0442\u0438\u043f 4 \u2014 1), \u0442.\u0435. \u0440\u0435\u0434\u043a\u0438\u0435 \u0432\u0435\u0442\u043a\u0438 \u043f\u043e\u0447\u0442\u0438 \u043d\u0435 \u043f\u043e\u043a\u0440\u044b\u0442\u044b; 2 \u0441\u0438\u0434\u0430 (2900129, 2900134) \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u043a\u0430\u043a nonterminal_or_no_eligible_root. \u041f\u0440\u0438 \u0432\u043e\u0437\u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0438 \u0438\u043c\u0435\u0435\u0442 \u0441\u043c\u044b\u0441\u043b \u043d\u0430\u0431\u0438\u0440\u0430\u0442\u044c \u0431\u043e\u043b\u044c\u0448\u0435 \u043a\u043e\u0440\u043d\u0435\u0432\u044b\u0445 \u043f\u043e\u0437\u0438\u0446\u0438\u0439 \u0440\u0430\u0434\u0438 \u043f\u043e\u043a\u0440\u044b\u0442\u0438\u044f \u0440\u0435\u0434\u043a\u0438\u0445 \u0442\u0438\u043f\u043e\u0432 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439, \u0430 \u043d\u0435 \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0442\u044c \u043e\u0431\u044a\u0451\u043c \u0443\u0436\u0435 \u043e\u0441\u0432\u043e\u0435\u043d\u043d\u043e\u0439 \u043e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u0432\u0435\u0442\u043a\u0438. \u0421\u0435\u0439\u0447\u0430\u0441 \u0434\u043e\u043f\u0443\u0441\u0442\u0438\u043c \u0442\u043e\u043b\u044c\u043a\u043e wait.",
+    "status": "accepted"
+  },
+  "schema": 4,
+  "seed_range": [
+    2900129,
+    2900130,
+    2900131,
+    2900132,
+    2900133,
+    2900134,
+    2900135,
+    2900136
+  ],
+  "session": "20261221T213021Z-1251373",
+  "task_commit": "b61d4fdd2d9e00bf7dacb081cc8d95aefc6a0253"
+}
