@@ -1,0 +1,936 @@
+{
+  "archive_name": "vcmi-029B1-20261221T191804Z-1130630.tar.gz",
+  "archive_sha256": "aed1f47f07da1097bebd74941b372ec50cacaf00611d1145ec8c1a525d6670c2",
+  "attempted": 16,
+  "base_map_sha256": "a12f0e0d1a4ac51c587b7ffd5d62a837e396e680a0adadcc27f9a04ec05a92f8",
+  "base_map_unchanged": true,
+  "experiment": "029B1",
+  "maps": [
+    {
+      "armies": {
+        "blue": [
+          {
+            "amount": 50,
+            "type": "core:swordsman"
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "red": [
+          {
+            "amount": 40,
+            "type": "core:marksman"
+          },
+          {
+            "amount": 60,
+            "type": "core:pikeman"
+          },
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "name": "gym/lesson-t01-n0.vmap",
+      "sha256": "09d06ee34e79b9dcee4ad931a53d36496f2b6a569913653e25e346662559691f",
+      "split": 0
+    },
+    {
+      "armies": {
+        "blue": [
+          {
+            "amount": 50,
+            "type": "core:swordsman"
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "red": [
+          {
+            "amount": 40,
+            "type": "core:marksman"
+          },
+          {
+            "amount": 59,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "name": "gym/lesson-t01-n1.vmap",
+      "sha256": "fa718ce0ce84e9eb64896172fe18ef0e31968be20d2e5cca78afd3ce683b56df",
+      "split": 1
+    },
+    {
+      "armies": {
+        "blue": [
+          {
+            "amount": 50,
+            "type": "core:swordsman"
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "red": [
+          {
+            "amount": 40,
+            "type": "core:marksman"
+          },
+          {
+            "amount": 57,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {},
+          {}
+        ]
+      },
+      "name": "gym/lesson-t01-n3.vmap",
+      "sha256": "4d09c2f1ac41e68f6bb9c1e571d7d7860a83f82c4adce36aadec17e6dae3bbf2",
+      "split": 3
+    },
+    {
+      "armies": {
+        "blue": [
+          {
+            "amount": 50,
+            "type": "core:swordsman"
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "red": [
+          {
+            "amount": 40,
+            "type": "core:marksman"
+          },
+          {
+            "amount": 55,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          },
+          {
+            "amount": 1,
+            "type": "core:pikeman"
+          }
+        ]
+      },
+      "name": "gym/lesson-t01-n5.vmap",
+      "sha256": "2e75ca517dc062776f37f58486956cb8905004d4ac780f6ab5f1b5425eb65209",
+      "split": 5
+    }
+  ],
+  "original_data_unchanged": true,
+  "passed": 16,
+  "planned_runs": 16,
+  "prior_failed_archive_sha256": "b3e29a9afca94fba7e63beb4ae185514de7de9b04f0272c17bf0216a140b3d4b",
+  "runs": [
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 32.125984251968504,
+      "fingerprint": "3fc0de792ff4c597e6a930bece39197404b6ea8dc066ef8ebbbb896fdec4b921",
+      "forced_cleanup": false,
+      "frames": 7,
+      "initial": "c014609efc220686acb1f6102c2ea655a5bc84b315008740fb0cf66fc927cd38",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 0,
+      "status": "PASS",
+      "steps": 6,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 32.125984251968504,
+      "fingerprint": "3fc0de792ff4c597e6a930bece39197404b6ea8dc066ef8ebbbb896fdec4b921",
+      "forced_cleanup": false,
+      "frames": 7,
+      "initial": "c014609efc220686acb1f6102c2ea655a5bc84b315008740fb0cf66fc927cd38",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 0,
+      "status": "PASS",
+      "steps": 6,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 50.07874015748032,
+      "fingerprint": "a9bb50522dcbab4125ffe4066dca83bd2712be3ff1090991b46b1fe1512191c4",
+      "forced_cleanup": false,
+      "frames": 9,
+      "initial": "c014609efc220686acb1f6102c2ea655a5bc84b315008740fb0cf66fc927cd38",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 0,
+      "status": "PASS",
+      "steps": 8,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 50.07874015748032,
+      "fingerprint": "a9bb50522dcbab4125ffe4066dca83bd2712be3ff1090991b46b1fe1512191c4",
+      "forced_cleanup": false,
+      "frames": 9,
+      "initial": "c014609efc220686acb1f6102c2ea655a5bc84b315008740fb0cf66fc927cd38",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 0,
+      "status": "PASS",
+      "steps": 8,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 22.04724409448819,
+      "fingerprint": "53f0e1d05585a7399254f42c794eb1e260574275a98d4d636951d784ce61488e",
+      "forced_cleanup": false,
+      "frames": 10,
+      "initial": "30e07632abae45dc9d390c21bca6f7ee9f942c6325018ef1ac8ff65390e572db",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          59,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 1,
+      "status": "PASS",
+      "steps": 9,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 22.04724409448819,
+      "fingerprint": "53f0e1d05585a7399254f42c794eb1e260574275a98d4d636951d784ce61488e",
+      "forced_cleanup": false,
+      "frames": 10,
+      "initial": "30e07632abae45dc9d390c21bca6f7ee9f942c6325018ef1ac8ff65390e572db",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          59,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 1,
+      "status": "PASS",
+      "steps": 9,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 32.125984251968504,
+      "fingerprint": "344f712605c5d8cf32c2b588da095f6a297121118b9e9c833dd92b75323fd099",
+      "forced_cleanup": false,
+      "frames": 11,
+      "initial": "30e07632abae45dc9d390c21bca6f7ee9f942c6325018ef1ac8ff65390e572db",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          59,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 1,
+      "status": "PASS",
+      "steps": 10,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 32.125984251968504,
+      "fingerprint": "344f712605c5d8cf32c2b588da095f6a297121118b9e9c833dd92b75323fd099",
+      "forced_cleanup": false,
+      "frames": 11,
+      "initial": "30e07632abae45dc9d390c21bca6f7ee9f942c6325018ef1ac8ff65390e572db",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          59,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 1,
+      "status": "PASS",
+      "steps": 10,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 28.031496062992126,
+      "fingerprint": "471ade03217a347b3588a344a7e4b6de71e2a883bd73660ee1edbc47b0de9104",
+      "forced_cleanup": false,
+      "frames": 19,
+      "initial": "7354f944332c8e81614d12657305631d74aba2d684150cb804192c5dbd4b2e1f",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          57,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 3,
+      "status": "PASS",
+      "steps": 18,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 28.031496062992126,
+      "fingerprint": "471ade03217a347b3588a344a7e4b6de71e2a883bd73660ee1edbc47b0de9104",
+      "forced_cleanup": false,
+      "frames": 19,
+      "initial": "7354f944332c8e81614d12657305631d74aba2d684150cb804192c5dbd4b2e1f",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          57,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 3,
+      "status": "PASS",
+      "steps": 18,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 36.06299212598425,
+      "fingerprint": "a6d6d6d8a50fdb87b1a7413dbb52371fbe566904f887b4bb77ba4f160efcaa36",
+      "forced_cleanup": false,
+      "frames": 19,
+      "initial": "7354f944332c8e81614d12657305631d74aba2d684150cb804192c5dbd4b2e1f",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          57,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 3,
+      "status": "PASS",
+      "steps": 18,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 36.06299212598425,
+      "fingerprint": "a6d6d6d8a50fdb87b1a7413dbb52371fbe566904f887b4bb77ba4f160efcaa36",
+      "forced_cleanup": false,
+      "frames": 19,
+      "initial": "7354f944332c8e81614d12657305631d74aba2d684150cb804192c5dbd4b2e1f",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          57,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 3,
+      "status": "PASS",
+      "steps": 18,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 18.11023622047244,
+      "fingerprint": "b60adbd1d633b7c2b93d0262fdeb3476e609c4a4efca4d67f9488eefe93cc9d2",
+      "forced_cleanup": false,
+      "frames": 29,
+      "initial": "4a2f4a8f46c2ebfc94d409e2c2484045e68f59996590b4c520d46bc7e6de6406",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          55,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 5,
+      "status": "PASS",
+      "steps": 28,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 18.11023622047244,
+      "fingerprint": "b60adbd1d633b7c2b93d0262fdeb3476e609c4a4efca4d67f9488eefe93cc9d2",
+      "forced_cleanup": false,
+      "frames": 29,
+      "initial": "4a2f4a8f46c2ebfc94d409e2c2484045e68f59996590b4c520d46bc7e6de6406",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "attack_first",
+      "quantities": [
+        [
+          40,
+          55,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 5,
+      "status": "PASS",
+      "steps": 28,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 36.06299212598425,
+      "fingerprint": "b0e61a5c3afe677a4574ba1c3bf99a4a48085bcc48f58441e06f4a5f080cf38d",
+      "forced_cleanup": false,
+      "frames": 31,
+      "initial": "4a2f4a8f46c2ebfc94d409e2c2484045e68f59996590b4c520d46bc7e6de6406",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          55,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 1,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 5,
+      "status": "PASS",
+      "steps": 30,
+      "timeout": false,
+      "win": false
+    },
+    {
+      "completion": "terminal",
+      "enemy_loss_pct": 36.06299212598425,
+      "fingerprint": "b0e61a5c3afe677a4574ba1c3bf99a4a48085bcc48f58441e06f4a5f080cf38d",
+      "forced_cleanup": false,
+      "frames": 31,
+      "initial": "4a2f4a8f46c2ebfc94d409e2c2484045e68f59996590b4c520d46bc7e6de6406",
+      "initial_enemy_value": 635,
+      "initial_own_value": 364,
+      "leftover_group": false,
+      "own_loss_pct": 100.0,
+      "policy": "retaliation_aware",
+      "quantities": [
+        [
+          40,
+          55,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repeat": 2,
+      "returncode": 0,
+      "seed": 275001,
+      "split": 5,
+      "status": "PASS",
+      "steps": 30,
+      "timeout": false,
+      "win": false
+    }
+  ],
+  "schema": 1,
+  "seed": 275001,
+  "stage": "complete",
+  "task_commit": "c4f3c91b31796e2014ca71347bdc00ca95cfddc1",
+  "technical_pass": true
+}
