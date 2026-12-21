@@ -134,3 +134,6 @@ Report e8e4e591: 8 baselines pass, one control worker failure seed2900007, 15 ve
 
 ## 2026-12-21 — NIGHT029R1
 User log confirms pre-root transition mismatch after step9, same initial and eight preceding transitions, exit1 clean. Exact causal source unknown. [R1 protocol](research/029-learning/NIGHT029R1-fix.md): only verified explicit transition divergence quarantined, entire root excluded; systemic or other errors stop. No engine/weight changes.
+
+## 2026-12-21 — NIGHT029R1 first full cycle PASS
+Remote report b6f71226: 542/542 terminal, zero failures, 6 complete roots/132 actions, 9653 decisions,10195 frames. Qwen accepted mandatory WAIT mode; absent SHOOT labels noted. Compact counts and coverage independently verified; full raw data local. [Evidence](research/029-learning/NIGHT029R1-first-pass.md). No new training.

@@ -87,3 +87,5 @@
 - NIGHT029 first batch FAILED at seed2900007 control; 15 terminal/16 attempts, zero accepted roots, Qwen skipped, originals unchanged. Await local worker diagnostic; no blind retry. [Partial report](research/029-learning/NIGHT029-first-batch.md).
 
 - NIGHT029 failure diagnosed: pre-root transition mismatch step9 seed2900007, no lifecycle error. R1 prepared strict root quarantine with systemic stop, detailed attempt counts and Qwen markers. [Fix](research/029-learning/NIGHT029R1-fix.md). Runtime pending.
+
+- NIGHT029R1 first complete cycle PASS: 542 terminal, 9653 decisions, 6 fully labeled roots/132 actions, Qwen accepted, next WAIT. [Report](research/029-learning/NIGHT029R1-first-pass.md). No code changes, allow overnight run to continue.
