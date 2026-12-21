@@ -1,0 +1,153 @@
+{
+  "accepted_session_totals": {
+    "batches": 4,
+    "battles": 1791,
+    "complete_roots": 17,
+    "decisions": 39201,
+    "labeled_actions": 433,
+    "terminal": 1791
+  },
+  "batch_id": "batch-000005",
+  "elapsed_seconds": 6.167145678773522,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "attempted": 17,
+    "battles": 16,
+    "complete_roots": 0,
+    "decisions": 387,
+    "excluded": 2,
+    "frames": 403,
+    "labeled_actions": 0,
+    "lanes": [
+      {
+        "battles": 2,
+        "initial": "e919d4db00edd818de4ebe72c233ee0d4f82ab0777256ab090558981aa941cb8",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900041,
+        "selected_root": true,
+        "split": "development",
+        "status": "partial",
+        "target": 30000,
+        "terminal": 2
+      },
+      {
+        "battles": 1,
+        "initial": "4d254fcd84372eb8a9502030b3bdcaacf65b7d9154443905157eb949ac481ae5",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900042,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 3,
+        "initial": "30a3a6ca9d6dc11672b4fce1054095bd596694ac88b304793436efd61315f038",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900043,
+        "selected_root": true,
+        "split": "development",
+        "status": "partial",
+        "target": 30000,
+        "terminal": 3
+      },
+      {
+        "battles": 1,
+        "initial": "c79259d9af8b653c44c770fa676b56dae070205a44dd2464ff4fdacb12fc22e9",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900044,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 2,
+        "initial": "9b31e7cff7965234e86e568833a99de5ccbd32089ce232a2c47538165ed4590e",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900045,
+        "selected_root": true,
+        "split": "validation",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 2
+      },
+      {
+        "battles": 3,
+        "initial": "509f5c9170bd67298779b08735b95d654f22af1a46dcd445f6371270f5f78683",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900046,
+        "selected_root": true,
+        "split": "development",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 3
+      },
+      {
+        "battles": 1,
+        "error_type": "RuntimeError",
+        "initial": "978c6f6ac6cfc8895b06003091bea6883f48f99f618945df95eb030b79cba8c9",
+        "mode": "attack",
+        "seed": 2900047,
+        "selected_root": true,
+        "split": "development",
+        "status": "failed",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 3,
+        "initial": "a3c336eb9bc9ff76d5ddec5117e121657071938597668edaafdca59db6b419f3",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900048,
+        "selected_root": true,
+        "split": "development",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 3
+      }
+    ],
+    "mode": "attack",
+    "quarantined_roots": 0,
+    "selected_roots": 6,
+    "status": "FAILED",
+    "systemic_failure": false,
+    "terminal": 16,
+    "worker_failed": 1,
+    "worker_passed": 16,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "82c79cee5463c27914961c77c9f6c12ab8194b8f4ec082f926d96c23bbbe06fc",
+  "next_mode": "wait",
+  "original_data_unchanged": true,
+  "qwen": {
+    "status": "skipped"
+  },
+  "schema": 2,
+  "seed_range": [
+    2900041,
+    2900042,
+    2900043,
+    2900044,
+    2900045,
+    2900046,
+    2900047,
+    2900048
+  ],
+  "session": "20261221T204118Z-1154687",
+  "task_commit": "6ed2670b1dd1225bbf3730bd8869a03f76a89280"
+}
