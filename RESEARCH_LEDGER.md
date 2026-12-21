@@ -53,3 +53,6 @@ Independently checked 100 traces: 50/50 equal pairs, 1640 legal decisions, no wo
 
 ## 2026-12-21 — 026F PASS / 027A preparation
 96 verified battles, 1572 valid decisions, 105264 legal ID entries, all fingerprints equal to DE references; original inventory unchanged. 1/2/4/8 workers: 2209/4295/8339/15134 battles/hour. [Evidence and branch protocol](research/026-gym-audit/026F-result-027A-plan.md). 027A enumerates 25 actions at one replay-verified state, two repeats; diagnostic quantized net army-value score, no expected-value or training claim. Native shutdown not repaired. Server execution pending.
+
+## 2026-12-21 — 027A PARTIAL / 027A.1
+Eight terminal traces independently verified, 136 legal decisions, original action 101 exact control match; group gate failure on action 98. No pairs or accepted tactical ranking. [Evidence and correction](research/026-gym-audit/027A-result-027A1-plan.md). Added bounded group drain, persistent groups and forced cleanup remain failures. Rerun 50 cases; tests and actual server run pending.
