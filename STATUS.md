@@ -93,3 +93,5 @@
 - NIGHT029R1 first 3 batches PASS: 1230 terminal/1231 attempts, 1 root quarantined, 12 complete roots/296 actions, Qwen accepted x3 and selected attack for batch4. [Snapshot](research/029-learning/NIGHT029R1-three-batches.md). Continue running; no code changes.
 
 - NIGHT029R1 stopped batch005: 4 accepted batches,1791 terminal,17 roots/433 actions, Qwen accepted x4. Seed2900047 control worker failure; exact local error pending. [Snapshot](research/029-learning/NIGHT029R1-four-pass-fifth-failed.md). Preserve prior data; no restart yet.
+
+- NIGHT029R1 fifth failure: first-decision state/legality mismatch seed2900047, clean process exit1. R2 prepared verified initial graph divergence quarantine, raw-frame checks, same-hash legality mismatch fatal. [Fix](research/029-learning/NIGHT029R2-fix.md). Runtime pending.
