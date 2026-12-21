@@ -35,3 +35,5 @@
 - 026F PASS: 96/96 terminal traces matched DE, 15134 battles/hour with 8 isolated workers on ml-mini. 027A: prepared exhaustive 25-action replay-prefix branch pilot, two repeats per action, 8 workers. [Report](research/026-gym-audit/026F-result-027A-plan.md). Not yet run; no weights trained.
 
 - 027A PARTIAL: 8 terminal branches, 7 accepted, 1 group cleanup gate failure; exact prefix and original action control verified. 027A.1 prepared bounded group drain, same 50 cases; [report](research/026-gym-audit/027A-result-027A1-plan.md).
+
+- 027A.1 PASS: 50/50 terminal, 25/25 matched pairs, 858 legal selected IDs. 027B: 25 legacy controls and 400 continuation trials prepared; [report](research/026-gym-audit/027A1-result-027B-plan.md). No training yet.

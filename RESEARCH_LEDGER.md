@@ -56,3 +56,6 @@ Independently checked 100 traces: 50/50 equal pairs, 1640 legal decisions, no wo
 
 ## 2026-12-21 — 027A PARTIAL / 027A.1
 Eight terminal traces independently verified, 136 legal decisions, original action 101 exact control match; group gate failure on action 98. No pairs or accepted tactical ranking. [Evidence and correction](research/026-gym-audit/027A-result-027A1-plan.md). Added bounded group drain, persistent groups and forced cleanup remain failures. Rerun 50 cases; tests and actual server run pending.
+
+## 2026-12-21 — 027A.1 PASS
+50 terminal traces, 25 matched pairs, 858 selected legal IDs; original control exact. Two actions 214/215 give 23 permille net enemy value loss, others 0, all losses; one seed only. [Evidence and 027B protocol](research/026-gym-audit/027A1-result-027B-plan.md). 425 runs prepared, fixed engine seed, eight continuation seeds per policy, separate rankings. No server execution yet.
