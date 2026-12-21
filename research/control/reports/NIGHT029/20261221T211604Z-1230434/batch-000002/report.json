@@ -1,0 +1,150 @@
+{
+  "accepted_session_totals": {
+    "batches": 1,
+    "battles": 481,
+    "complete_roots": 5,
+    "decisions": 10521,
+    "labeled_actions": 117,
+    "terminal": 481
+  },
+  "batch_id": "batch-000002",
+  "elapsed_seconds": 5.649795609060675,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "attempted": 13,
+    "battles": 12,
+    "complete_roots": 0,
+    "decisions": 209,
+    "excluded": 5,
+    "frames": 221,
+    "labeled_actions": 0,
+    "lanes": [
+      {
+        "battles": 1,
+        "initial": "977812886a34d293fdd7505bd2e9d8ff0b32725a1334b1a230ba67bf9936c584",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900057,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "5f5a126d380baf9e4e07b9b45d828befef3374c0ef966fbece626e7122272de2",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900058,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "fcd0b8f28f5b391ceb5f6161d099c84f16ae76dbdff649de47de2bbaf0a5ac6f",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900059,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 3,
+        "initial": "4c95dc693d862912cff5939365b4059f24f90493a77b3f4620ad68e7c0e1547b",
+        "mode": "wait",
+        "reason": "batch halted",
+        "seed": 2900060,
+        "selected_root": true,
+        "split": "validation",
+        "status": "partial",
+        "target": 30000,
+        "terminal": 3
+      },
+      {
+        "battles": 3,
+        "initial": "88cd37c5520a1e702ddce1c15786a45c009942c234f56a1eea49acdc0fb16256",
+        "mode": "wait",
+        "reason": "batch halted",
+        "seed": 2900061,
+        "selected_root": true,
+        "split": "development",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 3
+      },
+      {
+        "battles": 1,
+        "initial": "100b8ababe4b229b00286a155a5522fe92a98c0eefd3b2b35fd6f00ad105bb6a",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900062,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "9befba3f1be3cda02a4d445ea4824d6bc67f8c8bcc5b4ec5b4fe094aea026a2a",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900063,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "error_type": "RuntimeError",
+        "initial": "adb17dc9e336e947a733d39756f6bbf26050c6d4bb099d19d81409520f4b8785",
+        "mode": "wait",
+        "seed": 2900064,
+        "selected_root": true,
+        "split": "development",
+        "status": "failed",
+        "target": 100000,
+        "terminal": 1
+      }
+    ],
+    "mode": "wait",
+    "quarantined_roots": 0,
+    "selected_roots": 3,
+    "status": "FAILED",
+    "systemic_failure": false,
+    "terminal": 12,
+    "worker_failed": 1,
+    "worker_passed": 12,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "38f0e446a0c577fd71b726f5aa7832dfd7c5d82612c488ee37ef84523c71a15c",
+  "next_mode": "guard",
+  "original_data_unchanged": true,
+  "qwen": {
+    "status": "skipped"
+  },
+  "schema": 3,
+  "seed_range": [
+    2900057,
+    2900058,
+    2900059,
+    2900060,
+    2900061,
+    2900062,
+    2900063,
+    2900064
+  ],
+  "session": "20261221T211604Z-1230434",
+  "task_commit": "4d46000e92e568a1d9f072308a4fa7bc4904fa8f"
+}
