@@ -85,3 +85,5 @@
 - 029E PASS: 44 exact replays, 897 decisions, 941 frames, no strict T02 candidates; one extra SHOOT action correlated with +10.08pp enemy loss. NIGHT029 autonomous local bounded campaign prepared (8 workers, fresh seeds, guarded Qwen mode selection, stop file, no training). [Plan](research/029-learning/NIGHT029-plan.md). Runtime pending.
 
 - NIGHT029 first batch FAILED at seed2900007 control; 15 terminal/16 attempts, zero accepted roots, Qwen skipped, originals unchanged. Await local worker diagnostic; no blind retry. [Partial report](research/029-learning/NIGHT029-first-batch.md).
+
+- NIGHT029 failure diagnosed: pre-root transition mismatch step9 seed2900007, no lifecycle error. R1 prepared strict root quarantine with systemic stop, detailed attempt counts and Qwen markers. [Fix](research/029-learning/NIGHT029R1-fix.md). Runtime pending.

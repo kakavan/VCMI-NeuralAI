@@ -131,3 +131,6 @@ Remote report 5505a1c9: 68 terminal, 1467 decisions, 1535 frames, 32 pairs enemy
 
 ## 2026-12-21 — NIGHT029 first batch partial
 Report e8e4e591: 8 baselines pass, one control worker failure seed2900007, 15 verified terminal/16 attempts, 319 decisions/334 frames, no accepted labels, Qwen skipped. Original data unchanged per report. [Diagnosis pending](research/029-learning/NIGHT029-first-batch.md).
+
+## 2026-12-21 — NIGHT029R1
+User log confirms pre-root transition mismatch after step9, same initial and eight preceding transitions, exit1 clean. Exact causal source unknown. [R1 protocol](research/029-learning/NIGHT029R1-fix.md): only verified explicit transition divergence quarantined, entire root excluded; systemic or other errors stop. No engine/weight changes.
