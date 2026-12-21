@@ -9,6 +9,7 @@ BIN="$GYM/vcmi/rel/bin"
 PY="$LAB/venv313/bin/python"
 SELF="$(cd "$(dirname "$0")" && pwd)"
 CONTROL="$ROOT/data/gym026/026C1-y5RdBRZ6/results/run-01/battle"
+BATCH="$SELF/batch-pilot.py"
 test -x "$PY"
 test "$(git -C "$GYM" rev-parse HEAD)" = 9cdfe841ba9aa6f72a9508ec0c2eafff97efd99b
 test "$(git -C "$GYM/vcmi" rev-parse HEAD)" = d5b2e438f2096acf8d9a23002c5e41459c1419ad
@@ -24,16 +25,26 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 unset PYTHONHOME VCMIGYM_DEBUG
 RUN="$(mktemp -d "$ROOT/data/gym026/026DE-XXXXXXXX")"
 echo "RUN_DIR=$RUN"
-"$PY" -m py_compile "$SELF/smoke-process.py" "$SELF/batch-pilot.py"
+"$PY" -m py_compile "$SELF/smoke-process.py" "$BATCH"
 cd "$GYM"
 set +e
-"$PY" -u "$SELF/supervise.py" --out "$RUN/results" --control "$CONTROL"
+"$PY" -u "$BATCH" --out "$RUN/results" --control "$CONTROL"
 rc=$?
 set -e
 echo "=== Report archive ==="
 mkdir -p "$ROOT/archives"
 ARCHIVE="$ROOT/archives/vcmi-026DE-$(basename "$RUN").tar.gz"
-tar -czf "$ARCHIVE" -C "$RUN" results
+if [[ "$rc" -eq 0 && ! -s "$RUN/results/summary.json" ]]; then
+    echo "Missing summary after successful exit" >&2
+    rc=24
+fi
+printf "batch_exit=%s\nrunner=batch-pilot.py\n" "$rc" > "$RUN/launch-status.txt"
+if [[ -d "$RUN/results" ]]; then
+    tar -czf "$ARCHIVE" -C "$RUN" launch-status.txt results
+else
+    echo "No results directory; archiving launch status only" >&2
+    tar -czf "$ARCHIVE" -C "$RUN" launch-status.txt
+fi
 sha256sum "$ARCHIVE"
 echo "REPORT_ARCHIVE=$ARCHIVE"
 echo "RESULT batch_pilot_exit=$rc"
