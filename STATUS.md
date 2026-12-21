@@ -63,3 +63,5 @@
 - 028B server PASS / compact report checked: 331 terminal, 10792 decisions, 11123 frames reported, all 82 action aggregates internally consistent. MOVE/WAIT best on three selected positions. 028C fixed confirmation 243 runs prepared; [report and limits](research/028-tactics/028B-result-028C-plan.md). Raw 028B frames not independently checked this turn; no training.
 
 - 028C server PASS / remote report checked: 243 terminal, 7739 decisions, 7982 frames reported. Fixed movement candidates improved both continuations; WAIT S02 mixed. 028D fresh scenario dataset pilot prepared, up to 2080 runs. [Report](research/028-tactics/028C-result-028D-plan.md). Raw C archive not independently checked; no training.
+
+- 028D PARTIAL: 8/9 attempted baselines PASS, 1 failed, 7 not attempted; no labels. Remote failure report verified, root cause missing from compact report. [Diagnosis](research/028-tactics/028D-partial.md). Await failed worker evidence before patch.

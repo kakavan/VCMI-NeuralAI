@@ -98,3 +98,6 @@ Server report 89610471: 331 terminal, 10792 decisions, 11123 frames. Recalculate
 
 ## 2026-12-21 — 028C remote review / 028D preparation
 Server report c9daa613: 243 terminal; per-seed published aggregates recalculated, no discrepancies. S01/S03 movement supported, S02 WAIT depends on continuation; S01 WAIT exploratory +17.75pp under Retaliation Aware. [Evidence, limitations and 028D plan](research/028-tactics/028C-result-028D-plan.md). Fresh 16 seeds, bounded all-action labels, explicit split and provenance. No weights trained.
+
+## 2026-12-21 — 028D PARTIAL
+Publication PASS, experiment FAIL at new-baselines. 3 tests passed; 8 of 9 attempted baseline checks passed, 1 failed; 7 unattempted. No labels or training. Compact failure report missing diagnostic detail. [Evidence and next step](research/028-tactics/028D-partial.md).
