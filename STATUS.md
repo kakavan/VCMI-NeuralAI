@@ -91,3 +91,5 @@
 - NIGHT029R1 first complete cycle PASS: 542 terminal, 9653 decisions, 6 fully labeled roots/132 actions, Qwen accepted, next WAIT. [Report](research/029-learning/NIGHT029R1-first-pass.md). No code changes, allow overnight run to continue.
 
 - NIGHT029R1 first 3 batches PASS: 1230 terminal/1231 attempts, 1 root quarantined, 12 complete roots/296 actions, Qwen accepted x3 and selected attack for batch4. [Snapshot](research/029-learning/NIGHT029R1-three-batches.md). Continue running; no code changes.
+
+- NIGHT029R1 stopped batch005: 4 accepted batches,1791 terminal,17 roots/433 actions, Qwen accepted x4. Seed2900047 control worker failure; exact local error pending. [Snapshot](research/029-learning/NIGHT029R1-four-pass-fifth-failed.md). Preserve prior data; no restart yet.

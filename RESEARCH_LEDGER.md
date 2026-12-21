@@ -140,3 +140,6 @@ Remote report b6f71226: 542/542 terminal, zero failures, 6 complete roots/132 ac
 
 ## 2026-12-21 — NIGHT029R1 three batches
 Snapshot d40cdd13: 1230 terminal, 23889 decisions, 25119 frames; one verified-by-server quarantine with campaign continuation. Qwen accepted attack for fourth batch. Guard no enemy loss gains, one own loss improvement0.749pp. [Details](research/029-learning/NIGHT029R1-three-batches.md). Compact checks only, no code or weight changes.
+
+## 2026-12-22 — NIGHT029R1 fourth PASS, fifth FAILED
+Report ba7a2b98: four accepted batches 1791 terminal,39201 decisions,40992 frames,17 roots/433 actions, four Qwen analyses. Fifth failed seed2900047 control; 16 terminal/17 attempts not accepted, original unchanged. [Evidence and pending diagnosis](research/029-learning/NIGHT029R1-four-pass-fifth-failed.md). No code changes.
