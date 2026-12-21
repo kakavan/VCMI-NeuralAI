@@ -57,3 +57,5 @@
 - RC001 r2 PASS: remote acknowledgement 1f4a74b1, facts unchanged, corrected tactical priority accepted. Manual two-way GitHub exchange verified. [Review](research/research-control/RC001-r2-result.md). 028A local feature audit: 398 decision frames, 2564 legal attack entries all joined to owner, primary target and damage estimate; [audit](research/028-tactics/028A-feature-audit.md). No new battles or trained weights.
 
 - 028A prepared: 136 runs, four fixed legal-action policies, 8 legacy controls and 16 previous Attack First controls, separate development/fresh seeds, full graphs and choice replay. [Plan](research/028-tactics/028A-plan.md). Server run pending; no new policy benefit or weights yet.
+
+- 028A PASS: 136 terminal, 3337 decisions, 3473 frames; all 32 paired groups verified. Retaliation Aware fresh seeds +9.89pp mean enemy loss vs Attack First, all +3.57pp with 12 better/8 equal/12 worse. 028B prepared: 3 pinned states, all 82 root actions x4 continuations +3 controls, compact GitHub report. [Report](research/028-tactics/028A-result-028B-plan.md). Server run pending; no weights trained.

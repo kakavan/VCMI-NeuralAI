@@ -89,3 +89,6 @@ Remote revision 2 confirms correction with unchanged facts and exact prior commi
 
 ## 2026-12-21 — 028A prepared
 Pinned V15 signed HP/net-value estimates and primary-target edges support four fixed scoring policies. 136 runs planned, StupidAI, 30K/100K, 16 development and 16 fresh scenario cases, exact initial/legacy/Attack First gates. [Protocol](research/028-tactics/028A-plan.md). No runtime result or training yet.
+
+## 2026-12-21 — 028A PASS / 028B preparation
+136 terminal traces, 3337 decisions, 3473 observation hashes, 241064 legal entries independently verified. Retaliation Aware fresh seeds 79.36% vs Attack First 69.47%; overall 77.89% vs 74.32%, heterogeneous results. Kill Priority lowest own loss overall. Preserve candidates and baseline. [Results and 028B design](research/028-tactics/028A-result-028B-plan.md): 3 development states, 331 planned trials, exact prefix gate, compact report to results branch. No training yet.
