@@ -47,3 +47,5 @@
 - 027C2 technical PASS, reproducibility FAIL: 40 terminal, 821 decisions, 861 frames; BattleAI seed 272006 varies even with one worker. Found uncontrolled default RNG in BattleAI source; causal link not proved. 027C3 native log diagnostic prepared (20 runs). [Report](research/026-gym-audit/027C2-result-027C3-plan.md). No training yet.
 
 - 027C3 PARTIAL: 8/8 control battles, 120 decisions, 128 frames; first diagnostic job stopped before worker due to RNG logger configuration. 027C3.1 structural settings correction and 6 tests prepared; [report](research/026-gym-audit/027C3-result-027C31-plan.md). No new RNG evidence or training.
+
+- 027C3.1 technical PASS / reproducibility FAIL: 20 terminal, 398 decisions, 418 verified frames; native prefix logs confirm varying extra RNG seeds in BattleAI activeStack thread, exact causal mechanism not proved. [Report](research/026-gym-audit/027C31-result.md). User proposed GitHub-mediated Qwen collaboration; [Research Control R1 design](research/research-control/PROTOCOL.md), not installed or running. Keep deterministic tactical work unblocked, no weights trained.

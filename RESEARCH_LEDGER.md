@@ -74,3 +74,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027C3 PARTIAL
 8 verified control battles, 120 legal decisions, 128 frames. RNG configuration regex gate failed before first traced battle; original inventory unchanged. [Evidence and 027C3.1 correction](research/026-gym-audit/027C3-result-027C31-plan.md). Structural private settings edit, six tests prepared; same 20-case plan. No new RNG evidence or trained weights.
+
+## 2026-12-21 — 027C3.1 technical PASS / reproducibility FAIL
+20 verified terminal traces, 398 legal decisions, 418 observation hashes; 12 native traces. Six BattleAI runs at seed 272006 yield distinct activeStack RNG seeds before first Python action; six distinct battle fingerprints, three initial states. [Evidence and limits](research/026-gym-audit/027C31-result.md). Close bounded diagnostic, keep BattleAI nonreproducibility visible. User proposed GitHub two-way Qwen task/report/correction exchange; [Research Control R1 protocol](research/research-control/PROTOCOL.md) proposed only, no active runner or training.
