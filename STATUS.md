@@ -75,3 +75,5 @@
 - 029A technical learning PASS: 91,558 parameters, 100 epochs, training MSE .009741, validation .175537 worse than constant .113148; checkpoint reload verified by server. No trained gameplay. 029B controlled-map T01 smoke 16 runs prepared. [Report](research/029-learning/029A-result-029B-plan.md).
 
 - 029B PARTIAL: BadZipFile at map creation, 0/16 battles; original map/data unchanged. 029B1 fixes reproducible ZipInfo reuse defect and private map symlink safety, same scenario budget. [Fix](research/029-learning/029B1-fix.md). Runtime pending.
+
+- 029B1 server PASS: 4 controlled maps, 16 terminal, 8 exact repeat pairs, 254 decisions/270 frames; all defeats, simple splitting reduced damage. 029C singleton-root action study prepared (max387), exact renderer quantity and replay. [Report](research/029-learning/029B1-result-029C-plan.md). No training changes.
