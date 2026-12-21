@@ -31,3 +31,5 @@
 - 026DE.1: исправлен запуск ошибочного entrypoint, 0/100 боёв в неудачной попытке; добавлен тест launcher и архив диагностики. Ожидается повторный запуск.
 
 - 026DE PASS: 100/100 terminal processes, 50/50 paired traces, 1640 valid decisions, all five action types exercised; 2224 battles/hour sequential. 026F: prepared namespace-isolated parallel benchmark, awaiting execution. [Report](research/026-gym-audit/026DE-result-026F-plan.md).
+
+- 026F PASS: 96/96 terminal traces matched DE, 15134 battles/hour with 8 isolated workers on ml-mini. 027A: prepared exhaustive 25-action replay-prefix branch pilot, two repeats per action, 8 workers. [Report](research/026-gym-audit/026F-result-027A-plan.md). Not yet run; no weights trained.

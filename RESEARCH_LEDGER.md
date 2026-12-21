@@ -50,3 +50,6 @@ B9: первая попытка 494 потерь AI Value, вторая 340, к�
 
 ## 2026-12-21 — 026DE PASS
 Independently checked 100 traces: 50/50 equal pairs, 1640 legal decisions, no worker failures. One initial observation, 50 distinct endings, random policy 0 wins. 161.88 s. [Evidence hash and parallel plan](research/026-gym-audit/026DE-result-026F-plan.md). 026F uses mount namespace isolation, 24 matched seeds per width 1/2/4/8; no server result yet. Native shutdown not repaired; no trained weights.
+
+## 2026-12-21 — 026F PASS / 027A preparation
+96 verified battles, 1572 valid decisions, 105264 legal ID entries, all fingerprints equal to DE references; original inventory unchanged. 1/2/4/8 workers: 2209/4295/8339/15134 battles/hour. [Evidence and branch protocol](research/026-gym-audit/026F-result-027A-plan.md). 027A enumerates 25 actions at one replay-verified state, two repeats; diagnostic quantized net army-value score, no expected-value or training claim. Native shutdown not repaired. Server execution pending.
