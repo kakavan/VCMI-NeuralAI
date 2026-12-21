@@ -1,0 +1,50 @@
+{
+  "acknowledged_revision": 2,
+  "facts": {
+    "causal_intervention_performed": false,
+    "decisions": 398,
+    "frames": 418,
+    "groups": {
+      "BattleAI": {
+        "initial_variants": 3,
+        "runs": 6,
+        "trace_variants": {
+          "attack_first": 3,
+          "uniform": 3
+        }
+      },
+      "StupidAI": {
+        "initial_variants": 1,
+        "runs": 6,
+        "trace_variants": {
+          "attack_first": 1,
+          "uniform": 1
+        }
+      }
+    },
+    "legal_id_entries": 25634,
+    "native_rng_trace_runs": 12,
+    "original_data_unchanged": true,
+    "runs": 20,
+    "terminal": 20
+  },
+  "model_classification": {
+    "causal_status": "NOT_PROVED",
+    "priority": "reproducible_tactics",
+    "recommended_action": "continue_stupidai",
+    "repeatability": "FAIL",
+    "technical": "PASS"
+  },
+  "new_battles": 0,
+  "provenance": {
+    "archive_sha256": "ce8719c4e50dda992b5bf2f874ec7399652f870697fa9e5e5d36040ea8bcdafd",
+    "previous_report_commit": "bc5ce305d15a5e9f3a86ecb9cbc43ed00b8a726a",
+    "previous_report_sha256": "f21dec9fb9294a2b33cb5f1c31caaee8d065bba28036b0ab6a8370343e9ab941",
+    "revision": 2,
+    "task_commit": "051367df7b1062583d4331b8f2d07e7f7a149407",
+    "task_id": "RC001",
+    "task_sha256": "0802cf9bb4fa9a09ff19a99d9d8a55ad15ca68eaba8025de89274458e611128a"
+  },
+  "review_status": "pending",
+  "schema": 1
+}
