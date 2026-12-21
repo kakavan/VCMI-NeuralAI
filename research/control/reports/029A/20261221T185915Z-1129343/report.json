@@ -1,0 +1,87 @@
+{
+  "actions": 299,
+  "dataset_audit": true,
+  "edge_schema": {
+    "('Action', 'Blocks', 'Unit')": 0,
+    "('Action', 'By', 'Unit')": 0,
+    "('Action', 'EndsAt', 'Hex')": 1,
+    "('Global', 'To', 'Action')": 0,
+    "('Global', 'To', 'Hex')": 0,
+    "('Global', 'To', 'Player')": 0,
+    "('Global', 'To', 'Unit')": 0,
+    "('Hex', 'Adjacent', 'Hex')": 6,
+    "('Hex', 'BecomesMeleeTargetAfter', 'Action')": 0,
+    "('Hex', 'BecomesShootTargetAfter', 'Action')": 1,
+    "('Hex', 'IsEndOf', 'Action')": 1,
+    "('Hex', 'OccupiedBy', 'Unit')": 0,
+    "('Hex', 'To', 'Global')": 0,
+    "('Player', 'Owns', 'Unit')": 0,
+    "('Player', 'To', 'Global')": 0,
+    "('Unit', 'ActsBefore', 'Unit')": 1,
+    "('Unit', 'BecomesMeleeTargetAfter', 'Action')": 0,
+    "('Unit', 'BecomesMeleeThreatAfter', 'Action')": 0,
+    "('Unit', 'BecomesShootTargetAfter', 'Action')": 1,
+    "('Unit', 'BecomesShootThreatAfter', 'Action')": 1,
+    "('Unit', 'BlockedBy', 'Action')": 0,
+    "('Unit', 'Blocks', 'Unit')": 0,
+    "('Unit', 'Has', 'Action')": 0,
+    "('Unit', 'IsMeleedBy', 'Action')": 2,
+    "('Unit', 'IsShotBy', 'Action')": 2,
+    "('Unit', 'MeleeDmg', 'Unit')": 5,
+    "('Unit', 'Occupies', 'Hex')": 0,
+    "('Unit', 'OwnedBy', 'Player')": 0,
+    "('Unit', 'ShootDmg', 'Unit')": 5,
+    "('Unit', 'To', 'Global')": 0
+  },
+  "experiment": "029A",
+  "learning": {
+    "checkpoint_roundtrip": true,
+    "checkpoint_sha256": "5e6fed2b6d5da3c2262ccc56ca84df70020baf3a3cc48182a65c4f8abc0e3c2a",
+    "constant": {
+      "development": {
+        "enemy_regret_mean_pp": 5.227281491864812,
+        "mse": 0.11994356966831467
+      },
+      "validation": {
+        "enemy_regret_mean_pp": 5.008110497146845,
+        "mse": 0.11314814165234566
+      }
+    },
+    "elapsed_seconds": 17.396202936768532,
+    "epochs": 100,
+    "final": {
+      "development": {
+        "enemy_regret_mean_pp": 3.3160321414470673,
+        "mse": 0.009740988835057413
+      },
+      "validation": {
+        "enemy_regret_mean_pp": 4.234472848474979,
+        "mse": 0.17553692869842052
+      }
+    },
+    "initial_train": {
+      "enemy_regret_mean_pp": 5.920587141405452,
+      "mse": 0.5188479044220664
+    },
+    "parameter_count": 91558,
+    "torch_version": "2.12.1+cpu",
+    "train_loss_decreased": true
+  },
+  "new_battles": 0,
+  "node_schema": {
+    "Action": 7,
+    "Global": 10,
+    "Hex": 34,
+    "Player": 10,
+    "Unit": 35
+  },
+  "positions": 15,
+  "run_id": "20261221T185915Z-1129343",
+  "schema": 1,
+  "source_archive_sha256": "b1491ba93665ddbd0ad434d4f0d10faeb22e06984439fda55e2722693f621433",
+  "status": "SMOKE_COMPLETE",
+  "task_commit": "fff4b25ab98c0bbd0d1ef3a0c96cc12e2b126c7f",
+  "train_positions": 11,
+  "training_completed": true,
+  "validation_positions": 4
+}
