@@ -151,3 +151,6 @@ User diagnostic confirms first-decision state/legality assertion, no native cras
 
 ## 2026-12-22 — NIGHT029R2 first PASS, R3 full-control quarantine
 R2 14/14 startup tests,481 accepted terminal/5 roots/117 actions. Second batch failed seed2900064 full baseline fingerprint mismatch; original unchanged. R3 validates divergent full control independently before quarantine, no label accepted. Local helper tests8/8 PASS; runtime pending. [Details](research/029-learning/NIGHT029R3-fix.md).
+
+## 2026-12-22 — NIGHT029R3 three batches
+Snapshot d2d34958: 944 terminal,27953 decisions,28897 frames,9 roots/225 actions including first SHOOT label of night. Two quarantines, no fatal failures; Qwen fallback once, continued. R3 full-control quarantine remains untested with engine. [Details](research/029-learning/NIGHT029R3-three-batches.md). No training or code changes.
