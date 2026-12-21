@@ -1,0 +1,299 @@
+{
+  "accepted_session_totals": {
+    "batches": 2,
+    "battles": 928,
+    "complete_roots": 9,
+    "decisions": 27579,
+    "labeled_actions": 225,
+    "terminal": 928
+  },
+  "batch_id": "batch-000002",
+  "elapsed_seconds": 334.7598291509785,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 6,
+      "1": 6,
+      "2": 131,
+      "3": 5,
+      "4": 1
+    },
+    "attempted": 612,
+    "battles": 611,
+    "complete_roots": 6,
+    "decisions": 20392,
+    "excluded": 1,
+    "frames": 21003,
+    "labeled_actions": 149,
+    "lanes": [
+      {
+        "battles": 110,
+        "initial": "82e35b72884b3b725400e2667560d3d581fe4a36891c4b0d2e62b67bdc5a3137",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 25,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 544,
+          "complete": true,
+          "id": "N2900073",
+          "initial_sha256": "82e35b72884b3b725400e2667560d3d581fe4a36891c4b0d2e62b67bdc5a3137",
+          "label_sha256": "233a27a3f101ddf6cbd2f28b55d75c6417a41285f7b344301908da8c961b1913",
+          "legal_actions": 27,
+          "reference_fingerprint": "cc848cf3c31c060518b06fddbefa1805062d1a26d469fe313bf85692645a0e75",
+          "seed": 2900073,
+          "split": "development",
+          "state_sha256": "e710c2ff30b48d9cb3b3dde734e807804af36a1acb171a7a4997e1f3a529248e",
+          "step": 4,
+          "target": 30000,
+          "terminal_rollouts": 108
+        },
+        "mode": "wait",
+        "seed": 2900073,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 110
+      },
+      {
+        "battles": 90,
+        "initial": "453a165fc10af8f320614e066552e219749368df1e0ab1eb0fe3934409fdd972",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 19,
+            "3": 0,
+            "4": 1
+          },
+          "baseline_action": 344,
+          "complete": true,
+          "id": "N2900074",
+          "initial_sha256": "453a165fc10af8f320614e066552e219749368df1e0ab1eb0fe3934409fdd972",
+          "label_sha256": "0cfd41b97f76d00e1d3138b30309e8f1d9138390de7822ba2945ab661a97ff32",
+          "legal_actions": 22,
+          "reference_fingerprint": "868a7c41f6cf893f1e03f9ea147d17491b5ecdf869b56c1da2c0a528ba7e1d7e",
+          "seed": 2900074,
+          "split": "development",
+          "state_sha256": "cf6ce4e71a95516c32ed0eb84bcff42c7cfa94d70eed62914258a13286e7c32b",
+          "step": 30,
+          "target": 30000,
+          "terminal_rollouts": 88
+        },
+        "mode": "wait",
+        "seed": 2900074,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 90
+      },
+      {
+        "battles": 2,
+        "diagnostic": {
+          "actual": {
+            "reward": 45.0,
+            "sha256": "17b2bf37227b724086952f9c078cf0abf6371f7a476c30d32e29f5d93dc4d5e0",
+            "terminated": false,
+            "truncated": false
+          },
+          "branch_step": 6,
+          "category": "prefix_transition_mismatch",
+          "expected": {
+            "reward": 45.0,
+            "sha256": "9422e8bc5ab340b0b045faf8d94feca34254f6fa068ee6677a644233b0446e27",
+            "terminated": false,
+            "truncated": false
+          },
+          "schema": 1,
+          "step": 2
+        },
+        "initial": "7ef8cf18524c67994a543e67d2fa8c081cd594143eaf62e38e648e4a81cf7ae9",
+        "mode": "wait",
+        "reason": "prefix_transition_mismatch",
+        "seed": 2900075,
+        "selected_root": true,
+        "split": "validation",
+        "status": "quarantined",
+        "target": 30000,
+        "terminal": 2
+      },
+      {
+        "battles": 90,
+        "initial": "ae99c17606fe544be0f44348c8034f34e723a7eea017c04d7888521d3baf827d",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 20,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 287,
+          "complete": true,
+          "id": "N2900076",
+          "initial_sha256": "ae99c17606fe544be0f44348c8034f34e723a7eea017c04d7888521d3baf827d",
+          "label_sha256": "65023a8132e916450cb48c5465295000d2526d808f9d1c1561aa40541c9ef82a",
+          "legal_actions": 22,
+          "reference_fingerprint": "ac911356a9cdc38c6b76c2e0cba109ff8be7af51790364701a028a42a108f57d",
+          "seed": 2900076,
+          "split": "development",
+          "state_sha256": "2cdd398fb3732c73dcb9a58aa75431177a34badd2bb6832a129812b90c466e8c",
+          "step": 4,
+          "target": 30000,
+          "terminal_rollouts": 88
+        },
+        "mode": "wait",
+        "seed": 2900076,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 90
+      },
+      {
+        "battles": 78,
+        "initial": "93f0a86798c29f3a3b274c1bd7d3e02f95f1d105530d85044142ea40b336b212",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 17,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 538,
+          "complete": true,
+          "id": "N2900077",
+          "initial_sha256": "93f0a86798c29f3a3b274c1bd7d3e02f95f1d105530d85044142ea40b336b212",
+          "label_sha256": "6aed8e8acc91aa1f30b1238e6577e3bb17b2d5a1c693b72400f6f00056990ff6",
+          "legal_actions": 19,
+          "reference_fingerprint": "fc59f31f9fa2f647210e7344b072c5dea15602a2e04cd598a740080756575a68",
+          "seed": 2900077,
+          "split": "development",
+          "state_sha256": "acd8fcec10d3d6fb541417b0ba5389c31e52eed6fb77c8703d986715c01d43cb",
+          "step": 7,
+          "target": 100000,
+          "terminal_rollouts": 76
+        },
+        "mode": "wait",
+        "seed": 2900077,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 78
+      },
+      {
+        "battles": 114,
+        "initial": "200ff066cd5a83a85873da9bfc304535e294125937d55675744bee2cca50dbde",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 26,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 528,
+          "complete": true,
+          "id": "N2900078",
+          "initial_sha256": "200ff066cd5a83a85873da9bfc304535e294125937d55675744bee2cca50dbde",
+          "label_sha256": "acf30eb1020f6ce71e24ed51bf055d82fd03a4851f402a072026c5b1d770b461",
+          "legal_actions": 28,
+          "reference_fingerprint": "8f115ca906235951dbaf429616ec6bb9e4e985fba2c21bfb78c13e11b17a584a",
+          "seed": 2900078,
+          "split": "development",
+          "state_sha256": "4f9c904697b7ebca2836f1c443cc0e69ce236c33897267b88577e5e89bd724ad",
+          "step": 6,
+          "target": 100000,
+          "terminal_rollouts": 112
+        },
+        "mode": "wait",
+        "seed": 2900078,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 114
+      },
+      {
+        "battles": 1,
+        "initial": "6f925ef679f71b11798cc56be885f90b8f78ece736303da8f6e8d4ff9ffc9ed6",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900079,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 126,
+        "initial": "67d50d5f551f74628eae369c31c101770c8bc3f0b1dd9c9550900d82c0e67c04",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 24,
+            "3": 5,
+            "4": 0
+          },
+          "baseline_action": 229,
+          "complete": true,
+          "id": "N2900080",
+          "initial_sha256": "67d50d5f551f74628eae369c31c101770c8bc3f0b1dd9c9550900d82c0e67c04",
+          "label_sha256": "d75fdc7eedb8c8e13b1be158c19f33683b3fd81753a68822b79b66cfc86010c0",
+          "legal_actions": 31,
+          "reference_fingerprint": "08cffa9ed2108713446e069999440ca29b53fb8390e655eaaeb012e4e665c2e8",
+          "seed": 2900080,
+          "split": "validation",
+          "state_sha256": "0cc0320aef973237ea0ae4144ef43fe08fc463527532b6fcd94e93cbfec19aad",
+          "step": 27,
+          "target": 100000,
+          "terminal_rollouts": 124
+        },
+        "mode": "wait",
+        "seed": 2900080,
+        "selected_root": true,
+        "split": "validation",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 126
+      }
+    ],
+    "mode": "wait",
+    "quarantined_roots": 1,
+    "selected_roots": 7,
+    "status": "PASS",
+    "systemic_failure": false,
+    "terminal": 611,
+    "worker_failed": 0,
+    "worker_passed": 611,
+    "worker_quarantined": 1
+  },
+  "manifest_sha256": "58231c87259c7c6ec437ecb6bbfb7ead46cf2c42221f2589ec2b47685f1d4439",
+  "next_mode": "guard",
+  "original_data_unchanged": true,
+  "qwen": {
+    "error_type": "ValueError",
+    "status": "fallback"
+  },
+  "schema": 4,
+  "seed_range": [
+    2900073,
+    2900074,
+    2900075,
+    2900076,
+    2900077,
+    2900078,
+    2900079,
+    2900080
+  ],
+  "session": "20261221T213021Z-1251373",
+  "task_commit": "b61d4fdd2d9e00bf7dacb081cc8d95aefc6a0253"
+}
