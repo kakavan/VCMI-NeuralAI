@@ -1,0 +1,140 @@
+{
+  "accepted_session_totals": {
+    "batches": 0,
+    "battles": 0,
+    "complete_roots": 0,
+    "decisions": 0,
+    "labeled_actions": 0,
+    "terminal": 0
+  },
+  "batch_id": "batch-000001",
+  "elapsed_seconds": 6.3839143719524145,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "battles": 15,
+    "complete_roots": 0,
+    "decisions": 319,
+    "excluded": 4,
+    "frames": 334,
+    "labeled_actions": 0,
+    "lanes": [
+      {
+        "battles": 4,
+        "initial": "c880e60c5553d0a8266d9658aaf040fdad25139867bd1765915320935d47a7ce",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900001,
+        "split": "development",
+        "status": "partial",
+        "target": 30000,
+        "terminal": 4
+      },
+      {
+        "battles": 1,
+        "initial": "2465205c8a7399fb8eb6842941c59e6496b3defb2d7bfe69f1816e93d598d2e5",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900002,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "accebe27be0b860a05127374a35681fd37d59f8b30ba4cf6b6681c703d2299d0",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900003,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 3,
+        "initial": "65691e7058974c6be3a5d3339c2da188b70b267175ac4d4859bcfafaad7ef2ca",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900004,
+        "split": "development",
+        "status": "partial",
+        "target": 30000,
+        "terminal": 3
+      },
+      {
+        "battles": 1,
+        "initial": "dee63fccb8a5f24c4d878e79f00b71d26d49fdcf087730f951c067ccd2ce9db7",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900005,
+        "split": "validation",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 3,
+        "initial": "3480c68b510e26c1ceaa8ee40578382038813277c672136aaba217d347be43a0",
+        "mode": "attack",
+        "reason": "batch halted",
+        "seed": 2900006,
+        "split": "development",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 3
+      },
+      {
+        "battles": 1,
+        "error_type": "RuntimeError",
+        "initial": "25c58257700876f1803ecc54e3886e7739366e57ae0259b3c049242cacff6b7e",
+        "mode": "attack",
+        "seed": 2900007,
+        "split": "development",
+        "status": "failed",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "09c8b37a1781a345cb9c6e47c2ac3059dee3fa9fe42783b50344c9244ac54c6c",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900008,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      }
+    ],
+    "mode": "attack",
+    "status": "FAILED",
+    "terminal": 15
+  },
+  "manifest_sha256": "b55055ec8433fc3b4f2dac7786f27052808a90fb2e1ddd11d34b5649c74d08ef",
+  "next_mode": "wait",
+  "original_data_unchanged": true,
+  "qwen": {
+    "status": "skipped"
+  },
+  "schema": 1,
+  "seed_range": [
+    2900001,
+    2900002,
+    2900003,
+    2900004,
+    2900005,
+    2900006,
+    2900007,
+    2900008
+  ],
+  "session": "20261221T203115Z-1153544",
+  "task_commit": "063049aebed99a6c05a54019184f3199a47ca0cd"
+}
