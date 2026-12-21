@@ -1,0 +1,149 @@
+{
+  "accepted_session_totals": {
+    "batches": 12,
+    "battles": 3967,
+    "complete_roots": 37,
+    "decisions": 104075,
+    "labeled_actions": 846,
+    "terminal": 3965
+  },
+  "batch_id": "batch-000012",
+  "elapsed_seconds": 212.10239636385813,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "attempted": 227,
+    "battles": 227,
+    "complete_roots": 0,
+    "decisions": 6507,
+    "excluded": 6,
+    "frames": 6734,
+    "labeled_actions": 0,
+    "lanes": [
+      {
+        "battles": 1,
+        "initial": "231b0f286f0f713d1517c11c323ec793a614da8e9c919d9c6f47846024af405e",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900153,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "a7e2a349fba0337bdb7fe631b287d852c71f5856b90ca978bab8ecef0dbdeae4",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900154,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "fa907b941685bc3e1aff543b613a0f2a624676649fc15fa13b8ce9b9cc0ee7c9",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900155,
+        "split": "validation",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "ac2f5019564bd57bfb2761ac2be760db017e6f2efd2067d28f1232914a672257",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900156,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "b37fefaf6b1b2ba483415de3853d7764833e61d5567c3f4d78f745a674a2ffe2",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900157,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 109,
+        "initial": "c395d1240f2274affcbc52cb0c0553641aca3e346b9f6dc824bff39115f252e3",
+        "mode": "attack",
+        "reason": "stop requested",
+        "seed": 2900158,
+        "selected_root": true,
+        "split": "development",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 109
+      },
+      {
+        "battles": 1,
+        "initial": "8bda4c5b0f42857fcf42420c2412fc14f1df63506e98c74ebe7225012e2b6437",
+        "mode": "attack",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900159,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 112,
+        "initial": "b788a366c6f248eb51a08ee5de854b5ca30e409d41f177cabfcf893ae0b5410c",
+        "mode": "attack",
+        "reason": "stop requested",
+        "seed": 2900160,
+        "selected_root": true,
+        "split": "validation",
+        "status": "partial",
+        "target": 100000,
+        "terminal": 112
+      }
+    ],
+    "mode": "attack",
+    "quarantined_roots": 0,
+    "selected_roots": 2,
+    "status": "STOPPED",
+    "systemic_failure": false,
+    "terminal": 227,
+    "worker_failed": 0,
+    "worker_passed": 227,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "9b703c124ee794e60bf0c57974e6afe3d32f00b76ae4567d53b45e2ca66ee589",
+  "next_mode": "attack",
+  "original_data_unchanged": true,
+  "qwen": {
+    "status": "skipped"
+  },
+  "schema": 4,
+  "seed_range": [
+    2900153,
+    2900154,
+    2900155,
+    2900156,
+    2900157,
+    2900158,
+    2900159,
+    2900160
+  ],
+  "session": "20261221T213021Z-1251373",
+  "task_commit": "b61d4fdd2d9e00bf7dacb081cc8d95aefc6a0253"
+}
