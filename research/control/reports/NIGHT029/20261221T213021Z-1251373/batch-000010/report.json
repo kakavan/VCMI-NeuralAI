@@ -1,0 +1,281 @@
+{
+  "accepted_session_totals": {
+    "batches": 10,
+    "battles": 3724,
+    "complete_roots": 37,
+    "decisions": 97249,
+    "labeled_actions": 846,
+    "terminal": 3722
+  },
+  "batch_id": "batch-000010",
+  "elapsed_seconds": 250.06884660199285,
+  "experiment": "NIGHT029",
+  "facts": {
+    "action_types": {
+      "0": 6,
+      "1": 6,
+      "2": 107,
+      "3": 2,
+      "4": 0
+    },
+    "attempted": 498,
+    "battles": 498,
+    "complete_roots": 6,
+    "decisions": 13028,
+    "excluded": 2,
+    "frames": 13526,
+    "labeled_actions": 121,
+    "lanes": [
+      {
+        "battles": 130,
+        "initial": "2e416864db1c5c40f11b69baad24b7671317a15f784f0bd8509104a7d2f9a7d4",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 30,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 409,
+          "complete": true,
+          "id": "N2900137",
+          "initial_sha256": "2e416864db1c5c40f11b69baad24b7671317a15f784f0bd8509104a7d2f9a7d4",
+          "label_sha256": "ca715242e83696c26477171f1c0895dcfad87f23735ee19c481b0c1d15775ee6",
+          "legal_actions": 32,
+          "reference_fingerprint": "36f68645debdc306ff05c76df38f11c599fbc9c836e329b22a8ec723c1cb01da",
+          "seed": 2900137,
+          "split": "development",
+          "state_sha256": "f22fccab446cab7cd9276b55b38e19b42b7f7bf7724a0c9817f70c9017186f62",
+          "step": 4,
+          "target": 30000,
+          "terminal_rollouts": 128
+        },
+        "mode": "wait",
+        "seed": 2900137,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 130
+      },
+      {
+        "battles": 1,
+        "initial": "bb3eafca344d2f8ef1e0d5d418db21ca73aabed9b0c1509aac4d63911f3f6c5a",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900138,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 90,
+        "initial": "d545b32c94e3408ce30dd3a7cf2b1e18ead39088ce095e767953598d9ceeac07",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 20,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 257,
+          "complete": true,
+          "id": "N2900139",
+          "initial_sha256": "d545b32c94e3408ce30dd3a7cf2b1e18ead39088ce095e767953598d9ceeac07",
+          "label_sha256": "ecb9d1d4323cf7973d9bcf1a93ba477d80233ef79b1ce3c2678a407be701454a",
+          "legal_actions": 22,
+          "reference_fingerprint": "c010a1e861ca653dbe56d86750aa0183061216cdf56c0e0bd1518a1872410944",
+          "seed": 2900139,
+          "split": "development",
+          "state_sha256": "3824faa0fd143e93a744992940f852a089e9f4fcb2c112495515e61a1f95241f",
+          "step": 4,
+          "target": 30000,
+          "terminal_rollouts": 88
+        },
+        "mode": "wait",
+        "seed": 2900139,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 90
+      },
+      {
+        "battles": 1,
+        "initial": "0517c7a6250b72bd145cecb5c6a5610937dca4799f696c5f407e828f551b6508",
+        "mode": "wait",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900140,
+        "split": "validation",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 74,
+        "initial": "6b3767a1d5524380de968fad073d8e3f1c845bdde36e835a0b5c0e95ebb19fb6",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 16,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 148,
+          "complete": true,
+          "id": "N2900141",
+          "initial_sha256": "6b3767a1d5524380de968fad073d8e3f1c845bdde36e835a0b5c0e95ebb19fb6",
+          "label_sha256": "fb9e705c6d3dbd28af034938e65cf95679a8dbdd837222cba32e50d86ba0034a",
+          "legal_actions": 18,
+          "reference_fingerprint": "4c2f963964322114793253d2808c5fd0c5d93877bb6ff3207b42c6fd1d016500",
+          "seed": 2900141,
+          "split": "development",
+          "state_sha256": "7fbfe0cbd472a5be4b2cb4a5cf20a11b037ed810fd003b9015b4fee4eb4500d3",
+          "step": 5,
+          "target": 100000,
+          "terminal_rollouts": 72
+        },
+        "mode": "wait",
+        "seed": 2900141,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 74
+      },
+      {
+        "battles": 18,
+        "initial": "55c8a85e11391f5d69b51e964dfdde8e138d7682b287183cf7944c0299ac3fca",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 0,
+            "3": 2,
+            "4": 0
+          },
+          "baseline_action": 710,
+          "complete": true,
+          "id": "N2900142",
+          "initial_sha256": "55c8a85e11391f5d69b51e964dfdde8e138d7682b287183cf7944c0299ac3fca",
+          "label_sha256": "3d5a3bfc19ecde500e843807cbbd68f5e7eed31569472f11ca1a722142151a51",
+          "legal_actions": 4,
+          "reference_fingerprint": "721e5fe4231b007ea6f5d5b8d120195a0c494ec72a29577d03f2ca1b598b391e",
+          "seed": 2900142,
+          "split": "development",
+          "state_sha256": "f4436638342bc5d5a16a2d350c315598055429a9680faa688bb7a16d88b701fa",
+          "step": 2,
+          "target": 100000,
+          "terminal_rollouts": 16
+        },
+        "mode": "wait",
+        "seed": 2900142,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 18
+      },
+      {
+        "battles": 86,
+        "initial": "08097f9010cf5d914756200d4a722502b97187940475aafd5597bfdb8d8891aa",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 19,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 264,
+          "complete": true,
+          "id": "N2900143",
+          "initial_sha256": "08097f9010cf5d914756200d4a722502b97187940475aafd5597bfdb8d8891aa",
+          "label_sha256": "4b92f3c4832db96a5fe66727d2a78dac8e2abd8243d46fdd6cfae24c74bdf7e5",
+          "legal_actions": 21,
+          "reference_fingerprint": "74b3af919c6be9bb0dfdf263414307900f0412072832477ba6cd3e967f26bc4c",
+          "seed": 2900143,
+          "split": "development",
+          "state_sha256": "9c229f10df914e748cdebe28f13771c17e5c74737237a1b5529757831454c73d",
+          "step": 6,
+          "target": 100000,
+          "terminal_rollouts": 84
+        },
+        "mode": "wait",
+        "seed": 2900143,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 86
+      },
+      {
+        "battles": 98,
+        "initial": "3ffaf789bb5bc3778eed1ebe366773f1a98d3203d6b8a11d4d1e765e86a84694",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 22,
+            "3": 0,
+            "4": 0
+          },
+          "baseline_action": 379,
+          "complete": true,
+          "id": "N2900144",
+          "initial_sha256": "3ffaf789bb5bc3778eed1ebe366773f1a98d3203d6b8a11d4d1e765e86a84694",
+          "label_sha256": "8dc09d7b198933d615d03cdfa1287976f4ebaed6f48c5c6d529521d37adbafea",
+          "legal_actions": 24,
+          "reference_fingerprint": "cfb7b99ec797c3c41184bbec3cddf5541a81d2de5e6411dfeb92a29ad115382a",
+          "seed": 2900144,
+          "split": "development",
+          "state_sha256": "bd464b76ad8906f9eacee3f378fe3a6185482ec0b5a115d00e8b0566a55096c0",
+          "step": 7,
+          "target": 100000,
+          "terminal_rollouts": 96
+        },
+        "mode": "wait",
+        "seed": 2900144,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 98
+      }
+    ],
+    "mode": "wait",
+    "quarantined_roots": 0,
+    "selected_roots": 6,
+    "status": "PASS",
+    "systemic_failure": false,
+    "terminal": 498,
+    "worker_failed": 0,
+    "worker_passed": 498,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "7e719e5a689b32309f94a35fc0bf48be53ecd29772467e50f66ccfb3b42d7bd5",
+  "next_mode": "guard",
+  "original_data_unchanged": true,
+  "qwen": {
+    "next_mode": "guard",
+    "reason": "\u041f\u0440\u043e\u0433\u043e\u043d \u0432 \u0440\u0435\u0436\u0438\u043c\u0435 wait \u043f\u0440\u043e\u0448\u0451\u043b \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e: 498/498 \u0431\u043e\u0435\u0432 \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u044b, worker_failed=0, quarantined=0, systemic_failure=false, \u0432\u0441\u0435 6 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u043a\u043e\u0440\u043d\u0435\u0439 complete. \u0414\u0435\u0433\u0440\u0430\u0434\u0430\u0446\u0438\u0438 \u043d\u0435\u0442 \u2014 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438\u0442\u044c \u043a \u043d\u043e\u0432\u044b\u043c \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u0430\u043c \u0440\u0430\u043d\u043e. \u041e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u0437\u0430\u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043f\u043e\u0434 \u043d\u0430\u0431\u043b\u044e\u0434\u0435\u043d\u0438\u0435\u043c: \u0432\u044b\u0431\u043e\u0440\u043a\u0430 \u043c\u0430\u043b\u0430 (6 \u043a\u043e\u0440\u043d\u0435\u0439, 121 \u0440\u0430\u0437\u043c\u0435\u0447\u0435\u043d\u043d\u043e\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435), \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439 \u0441\u0438\u043b\u044c\u043d\u043e \u043f\u0435\u0440\u0435\u043a\u043e\u0448\u0435\u043d\u043e (\u0442\u0438\u043f 2 \u2014 107, \u0442\u0438\u043f 3 \u2014 2, \u0442\u0438\u043f 4 \u2014 0, \u0442\u0438\u043f\u044b 0/1 \u043f\u043e 6), 2 \u0438\u0437 8 \u043b\u0435\u0439\u043d\u043e\u0432 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u043a\u0430\u043a nonterminal_or_no_eligible_root, \u0442\u043e \u0435\u0441\u0442\u044c \u043f\u043e\u043a\u0440\u044b\u0442\u0438\u0435 \u0440\u0435\u0434\u043a\u0438\u0445 \u0432\u0435\u0442\u0432\u0435\u0439 \u0442\u0430\u043a\u0442\u0438\u043a\u0438 \u043f\u043e\u0447\u0442\u0438 \u043d\u0443\u043b\u0435\u0432\u043e\u0435. \u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u2014 \u0443\u0440\u043e\u043d \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0432\u0440\u0430\u0436\u0435\u0441\u043a\u043e\u0433\u043e \u0441\u0442\u0435\u043a\u0430; \u0442\u0435\u043a\u0443\u0449\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u044d\u0442\u043e\u0433\u043e \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u044e\u0442 \u0438 \u043d\u0435 \u043e\u043f\u0440\u043e\u0432\u0435\u0440\u0433\u0430\u044e\u0442, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0440\u0435\u0436\u0438\u043c guard: \u0437\u0430\u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b (label_sha256, reference_fingerprint), \u0441\u043b\u0435\u0434\u0438\u0442\u044c \u0437\u0430 \u0441\u0442\u0430\u0431\u0438\u043b\u044c\u043d\u043e\u0441\u0442\u044c\u044e \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u0438 \u0438 \u0434\u043e\u043b\u0435\u0439 \u0438\u0441\u043a\u043b\u044e\u0447\u0451\u043d\u043d\u044b\u0445 \u043b\u0435\u0439\u043d\u043e\u0432, \u043a\u043e\u043f\u0438\u0442\u044c \u0432\u044b\u0431\u043e\u0440\u043a\u0443 \u0434\u043e \u043f\u043e\u044f\u0432\u043b\u0435\u043d\u0438\u044f \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043a\u0438 \u043f\u043e \u0440\u0435\u0434\u043a\u0438\u043c \u0442\u0438\u043f\u0430\u043c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439.",
+    "status": "accepted"
+  },
+  "schema": 4,
+  "seed_range": [
+    2900137,
+    2900138,
+    2900139,
+    2900140,
+    2900141,
+    2900142,
+    2900143,
+    2900144
+  ],
+  "session": "20261221T213021Z-1251373",
+  "task_commit": "b61d4fdd2d9e00bf7dacb081cc8d95aefc6a0253"
+}
