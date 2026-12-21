@@ -1,0 +1,530 @@
+[
+  {
+    "section": "0",
+    "title": "Предисловие и оглавление",
+    "chapter": "Введение",
+    "page_start": 1,
+    "page_end": 4,
+    "path": "sections/p001-004.md"
+  },
+  {
+    "section": "1.1",
+    "title": "Классы",
+    "chapter": "I. Герои",
+    "page_start": 5,
+    "page_end": 7,
+    "path": "sections/p005-007.md"
+  },
+  {
+    "section": "1.2",
+    "title": "Стартовые параметры",
+    "chapter": "I. Герои",
+    "page_start": 8,
+    "page_end": 36,
+    "path": "sections/p008-036.md"
+  },
+  {
+    "section": "1.3",
+    "title": "Специализации",
+    "chapter": "I. Герои",
+    "page_start": 37,
+    "page_end": 52,
+    "path": "sections/p037-052.md"
+  },
+  {
+    "section": "1.4",
+    "title": "Удача и боевой дух",
+    "chapter": "I. Герои",
+    "page_start": 53,
+    "page_end": 57,
+    "path": "sections/p053-057.md"
+  },
+  {
+    "section": "1.5",
+    "title": "Первичные навыки и мана",
+    "chapter": "I. Герои",
+    "page_start": 58,
+    "page_end": 60,
+    "path": "sections/p058-060.md"
+  },
+  {
+    "section": "1.6",
+    "title": "Вторичные навыки",
+    "chapter": "I. Герои",
+    "page_start": 61,
+    "page_end": 77,
+    "path": "sections/p061-077.md"
+  },
+  {
+    "section": "1.7",
+    "title": "Биографии, пол и раса",
+    "chapter": "I. Герои",
+    "page_start": 78,
+    "page_end": 115,
+    "path": "sections/p078-115.md"
+  },
+  {
+    "section": "1.8",
+    "title": "Опыт и уровень",
+    "chapter": "I. Герои",
+    "page_start": 116,
+    "page_end": 118,
+    "path": "sections/p116-118.md"
+  },
+  {
+    "section": "2.1",
+    "title": "Заклинания",
+    "chapter": "II. Магия",
+    "page_start": 119,
+    "page_end": 136,
+    "path": "sections/p119-136.md"
+  },
+  {
+    "section": "2.2",
+    "title": "Особенности заклинаний",
+    "chapter": "II. Магия",
+    "page_start": 137,
+    "page_end": 160,
+    "path": "sections/p137-160.md"
+  },
+  {
+    "section": "2.3",
+    "title": "Вероятности появления в гильдии",
+    "chapter": "II. Магия",
+    "page_start": 161,
+    "page_end": 165,
+    "path": "sections/p161-165.md"
+  },
+  {
+    "section": "2.4",
+    "title": "Исследование заклинаний",
+    "chapter": "II. Магия",
+    "page_start": 166,
+    "page_end": 167,
+    "path": "sections/p166-167.md"
+  },
+  {
+    "section": "3.1",
+    "title": "Существа",
+    "chapter": "III. Армия",
+    "page_start": 168,
+    "page_end": 194,
+    "path": "sections/p168-194.md"
+  },
+  {
+    "section": "3.2",
+    "title": "Способности существ",
+    "chapter": "III. Армия",
+    "page_start": 195,
+    "page_end": 208,
+    "path": "sections/p195-208.md"
+  },
+  {
+    "section": "3.3",
+    "title": "Прирост существ",
+    "chapter": "III. Армия",
+    "page_start": 209,
+    "page_end": 211,
+    "path": "sections/p209-211.md"
+  },
+  {
+    "section": "3.4",
+    "title": "Неделя и месяц существ",
+    "chapter": "III. Армия",
+    "page_start": 212,
+    "page_end": 214,
+    "path": "sections/p212-214.md"
+  },
+  {
+    "section": "3.5",
+    "title": "Описания существ",
+    "chapter": "III. Армия",
+    "page_start": 215,
+    "page_end": 220,
+    "path": "sections/p215-220.md"
+  },
+  {
+    "section": "4.1",
+    "title": "Артефакты",
+    "chapter": "IV. Снаряжение героя",
+    "page_start": 221,
+    "page_end": 249,
+    "path": "sections/p221-249.md"
+  },
+  {
+    "section": "4.2",
+    "title": "Покупка и продажа артефактов",
+    "chapter": "IV. Снаряжение героя",
+    "page_start": 250,
+    "page_end": 250,
+    "path": "sections/p250-250.md"
+  },
+  {
+    "section": "4.3",
+    "title": "Типы использования артефактов",
+    "chapter": "IV. Снаряжение героя",
+    "page_start": 251,
+    "page_end": 252,
+    "path": "sections/p251-252.md"
+  },
+  {
+    "section": "4.4",
+    "title": "Грааль",
+    "chapter": "IV. Снаряжение героя",
+    "page_start": 253,
+    "page_end": 267,
+    "path": "sections/p253-267.md"
+  },
+  {
+    "section": "4.5",
+    "title": "Боевые машины",
+    "chapter": "IV. Снаряжение героя",
+    "page_start": 268,
+    "page_end": 271,
+    "path": "sections/p268-271.md"
+  },
+  {
+    "section": "4.6",
+    "title": "Особые условия взятия артефактов",
+    "chapter": "IV. Снаряжение героя",
+    "page_start": 272,
+    "page_end": 273,
+    "path": "sections/p272-273.md"
+  },
+  {
+    "section": "5.1",
+    "title": "Объекты карты",
+    "chapter": "V. Карта приключений",
+    "page_start": 274,
+    "page_end": 361,
+    "path": "sections/p274-361.md"
+  },
+  {
+    "section": "5.2",
+    "title": "Механика посещения объектов",
+    "chapter": "V. Карта приключений",
+    "page_start": 362,
+    "page_end": 365,
+    "path": "sections/p362-365.md"
+  },
+  {
+    "section": "5.3",
+    "title": "Нейтральные существа",
+    "chapter": "V. Карта приключений",
+    "page_start": 366,
+    "page_end": 369,
+    "path": "sections/p366-369.md"
+  },
+  {
+    "section": "5.4",
+    "title": "Ландшафты и типы земли",
+    "chapter": "V. Карта приключений",
+    "page_start": 370,
+    "page_end": 373,
+    "path": "sections/p370-373.md"
+  },
+  {
+    "section": "5.5",
+    "title": "Логистика и перемещение",
+    "chapter": "V. Карта приключений",
+    "page_start": 374,
+    "page_end": 398,
+    "path": "sections/p374-398.md"
+  },
+  {
+    "section": "6.1",
+    "title": "Строения",
+    "chapter": "VI. Города",
+    "page_start": 399,
+    "page_end": 429,
+    "path": "sections/p399-429.md"
+  },
+  {
+    "section": "6.2",
+    "title": "Дерево отстройки",
+    "chapter": "VI. Города",
+    "page_start": 430,
+    "page_end": 447,
+    "path": "sections/p430-447.md"
+  },
+  {
+    "section": "6.3",
+    "title": "Внешний вид городов",
+    "chapter": "VI. Города",
+    "page_start": 448,
+    "page_end": 454,
+    "path": "sections/p448-454.md"
+  },
+  {
+    "section": "7.1",
+    "title": "Основы игры за города",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 455,
+    "page_end": 471,
+    "path": "sections/p455-471.md"
+  },
+  {
+    "section": "7.2",
+    "title": "Тактические особенности существ",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 472,
+    "page_end": 498,
+    "path": "sections/p472-498.md"
+  },
+  {
+    "section": "7.3",
+    "title": "Фортификация и штурм городов",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 499,
+    "page_end": 513,
+    "path": "sections/p499-513.md"
+  },
+  {
+    "section": "7.4",
+    "title": "Расчёт урона существ",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 514,
+    "page_end": 518,
+    "path": "sections/p514-518.md"
+  },
+  {
+    "section": "7.5",
+    "title": "Сложность и стартовые условия",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 519,
+    "page_end": 522,
+    "path": "sections/p519-522.md"
+  },
+  {
+    "section": "7.6",
+    "title": "Основы сражений и порядок ходов",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 523,
+    "page_end": 539,
+    "path": "sections/p523-539.md"
+  },
+  {
+    "section": "7.7",
+    "title": "Игра с союзником",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 540,
+    "page_end": 544,
+    "path": "sections/p540-544.md"
+  },
+  {
+    "section": "7.8",
+    "title": "Цвет игрока",
+    "chapter": "VII. Тактика и стратегия",
+    "page_start": 545,
+    "page_end": 546,
+    "path": "sections/p545-546.md"
+  },
+  {
+    "section": "8.1",
+    "title": "Основы ГСК",
+    "chapter": "VIII. Генератор случайных карт",
+    "page_start": 547,
+    "page_end": 550,
+    "path": "sections/p547-550.md"
+  },
+  {
+    "section": "8.2",
+    "title": "Шаблоны",
+    "chapter": "VIII. Генератор случайных карт",
+    "page_start": 551,
+    "page_end": 554,
+    "path": "sections/p551-554.md"
+  },
+  {
+    "section": "8.3",
+    "title": "Ценность объектов и охраны",
+    "chapter": "VIII. Генератор случайных карт",
+    "page_start": 555,
+    "page_end": 561,
+    "path": "sections/p555-561.md"
+  },
+  {
+    "section": "8.4",
+    "title": "Редактор шаблонов",
+    "chapter": "VIII. Генератор случайных карт",
+    "page_start": 562,
+    "page_end": 568,
+    "path": "sections/p562-568.md"
+  },
+  {
+    "section": "9.1",
+    "title": "Ценность заклинаний",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 569,
+    "page_end": 570,
+    "path": "sections/p569-570.md"
+  },
+  {
+    "section": "9.2",
+    "title": "Ценность существ",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 571,
+    "page_end": 574,
+    "path": "sections/p571-574.md"
+  },
+  {
+    "section": "9.3",
+    "title": "Ценность вторичных навыков",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 575,
+    "page_end": 578,
+    "path": "sections/p575-578.md"
+  },
+  {
+    "section": "9.4",
+    "title": "Ценность артефактов",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 579,
+    "page_end": 580,
+    "path": "sections/p579-580.md"
+  },
+  {
+    "section": "9.5",
+    "title": "Расстановка существ",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 581,
+    "page_end": 583,
+    "path": "sections/p581-583.md"
+  },
+  {
+    "section": "9.6",
+    "title": "Стрелковые башни",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 584,
+    "page_end": 585,
+    "path": "sections/p584-585.md"
+  },
+  {
+    "section": "9.7",
+    "title": "Поведение ИИ в бою",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 586,
+    "page_end": 591,
+    "path": "sections/p586-591.md"
+  },
+  {
+    "section": "9.8",
+    "title": "Поведение ИИ на карте",
+    "chapter": "IX. Искусственный интеллект",
+    "page_start": 592,
+    "page_end": 596,
+    "path": "sections/p592-596.md"
+  },
+  {
+    "section": "10.1",
+    "title": "Очки и ранги",
+    "chapter": "X. Прочее",
+    "page_start": 597,
+    "page_end": 602,
+    "path": "sections/p597-602.md"
+  },
+  {
+    "section": "10.2",
+    "title": "Рейтинги существ",
+    "chapter": "X. Прочее",
+    "page_start": 603,
+    "page_end": 616,
+    "path": "sections/p603-616.md"
+  },
+  {
+    "section": "10.3",
+    "title": "Чит-коды",
+    "chapter": "X. Прочее",
+    "page_start": 617,
+    "page_end": 619,
+    "path": "sections/p617-619.md"
+  },
+  {
+    "section": "10.4",
+    "title": "Известные баги",
+    "chapter": "X. Прочее",
+    "page_start": 620,
+    "page_end": 640,
+    "path": "sections/p620-640.md"
+  },
+  {
+    "section": "10.5",
+    "title": "Терминология и переводы",
+    "chapter": "X. Прочее",
+    "page_start": 641,
+    "page_end": 683,
+    "path": "sections/p641-683.md"
+  },
+  {
+    "section": "10.6",
+    "title": "Горячие кнопки",
+    "chapter": "X. Прочее",
+    "page_start": 684,
+    "page_end": 689,
+    "path": "sections/p684-689.md"
+  },
+  {
+    "section": "10.7",
+    "title": "Турнирные правила",
+    "chapter": "X. Прочее",
+    "page_start": 690,
+    "page_end": 697,
+    "path": "sections/p690-697.md"
+  },
+  {
+    "section": "10.8",
+    "title": "HD-мод",
+    "chapter": "X. Прочее",
+    "page_start": 698,
+    "page_end": 703,
+    "path": "sections/p698-703.md"
+  },
+  {
+    "section": "10.9",
+    "title": "Современные функции",
+    "chapter": "X. Прочее",
+    "page_start": 704,
+    "page_end": 714,
+    "path": "sections/p704-714.md"
+  },
+  {
+    "section": "10.10",
+    "title": "Шестнадцатеричный код",
+    "chapter": "X. Прочее",
+    "page_start": 715,
+    "page_end": 724,
+    "path": "sections/p715-724.md"
+  },
+  {
+    "section": "10.11",
+    "title": "Отличия RoE",
+    "chapter": "X. Прочее",
+    "page_start": 725,
+    "page_end": 727,
+    "path": "sections/p725-727.md"
+  },
+  {
+    "section": "10.12",
+    "title": "Нереализованное",
+    "chapter": "X. Прочее",
+    "page_start": 728,
+    "page_end": 732,
+    "path": "sections/p728-732.md"
+  },
+  {
+    "section": "10.13",
+    "title": "Изменения HotA",
+    "chapter": "X. Прочее",
+    "page_start": 733,
+    "page_end": 741,
+    "path": "sections/p733-741.md"
+  },
+  {
+    "section": "10.14",
+    "title": "Помощь проекту и благодарности",
+    "chapter": "X. Прочее",
+    "page_start": 742,
+    "page_end": 743,
+    "path": "sections/p742-743.md"
+  }
+]
