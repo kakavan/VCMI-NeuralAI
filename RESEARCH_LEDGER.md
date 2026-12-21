@@ -137,3 +137,6 @@ User log confirms pre-root transition mismatch after step9, same initial and eig
 
 ## 2026-12-21 — NIGHT029R1 first full cycle PASS
 Remote report b6f71226: 542/542 terminal, zero failures, 6 complete roots/132 actions, 9653 decisions,10195 frames. Qwen accepted mandatory WAIT mode; absent SHOOT labels noted. Compact counts and coverage independently verified; full raw data local. [Evidence](research/029-learning/NIGHT029R1-first-pass.md). No new training.
+
+## 2026-12-21 — NIGHT029R1 three batches
+Snapshot d40cdd13: 1230 terminal, 23889 decisions, 25119 frames; one verified-by-server quarantine with campaign continuation. Qwen accepted attack for fourth batch. Guard no enemy loss gains, one own loss improvement0.749pp. [Details](research/029-learning/NIGHT029R1-three-batches.md). Compact checks only, no code or weight changes.
