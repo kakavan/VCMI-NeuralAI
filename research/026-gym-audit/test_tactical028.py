@@ -27,8 +27,27 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError): features(obs,[10],{10:3})
     def test_bad_damage(self):
         obs=example()
-        obs["edges"][str(("Unit","MeleeDmg","Unit"))]["attrs"][0][2]=.5
+        obs["edges"][str(("Unit","MeleeDmg","Unit"))]["attrs"][0][2]=1.5
         with self.assertRaises(ValueError): features(obs,[10],{10:3})
+
+    def test_signed_health_gain(self):
+        obs=example()
+        data=obs["edges"][str(("Unit","MeleeDmg","Unit"))]["attrs"]
+        data[0]=[.5,.1,-.8,-.4,.2]
+        data[1]=[-.2,-.1,.3,.1,-.1]
+        f=features(obs,[10,11],{10:3,11:3})
+        self.assertEqual(f[10]["attacker_self_hp"],-500)
+        self.assertEqual(f[11]["defender_self_hp"],-300)
+        self.assertEqual(choose(obs,[10,11],{10:3,11:3},"maximum_damage",1,1),10)
+        self.assertEqual(choose(obs,[10,11],{10:3,11:3},"retaliation_aware",1,1),10)
+        from opening_policy027 import choose as old
+        self.assertEqual(choose(obs,[10,11],{10:3,11:3},"attack_first",1,1),old([10,11],{10:3,11:3},"attack_first",1,1))
+
+    def test_nonfinite_and_nonquantized(self):
+        for bad in (float("nan"),float("inf"),.12345):
+            obs=example()
+            obs["edges"][str(("Unit","MeleeDmg","Unit"))]["attrs"][0][0]=bad
+            with self.assertRaises(ValueError): features(obs,[10],{10:3})
 
 if __name__=="__main__":
     unittest.main()

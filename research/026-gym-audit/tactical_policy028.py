@@ -52,8 +52,10 @@ def features(obs,ids,kind):
         require(0<=u<unit_count and 0<=v<unit_count and u!=v,"unit index")
         require(len(sides[u])==len(sides[v])==1 and sides[u]!=sides[v],"not an enemy target")
         values=tuple(quant(x) for x in damage[(kind[a],u,v)])
-        # HP differences are signed (after minus before).
-        require(values[0]<=0 and values[1]<=0 and values[2]<=0 and values[3]<=0,"unexpected HP gain")
+        # HP differences are signed (after minus before). LIFE_DRAIN and
+        # SOUL_STEAL can increase HP on either side of the simulated exchange.
+        # Negation below intentionally keeps net HP loss negative for a gain.
+        # Quantization, range, schema, owner and target gates remain unchanged.
         result[a]={"owner":u,"target":v,"attacker_self_hp":-values[0],"attacker_bf_hp":-values[1],
                    "defender_self_hp":-values[2],"defender_bf_hp":-values[3],"net_value":values[4]}
     return result

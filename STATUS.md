@@ -65,3 +65,5 @@
 - 028C server PASS / remote report checked: 243 terminal, 7739 decisions, 7982 frames reported. Fixed movement candidates improved both continuations; WAIT S02 mixed. 028D fresh scenario dataset pilot prepared, up to 2080 runs. [Report](research/028-tactics/028C-result-028D-plan.md). Raw C archive not independently checked; no training.
 
 - 028D PARTIAL: 8/9 attempted baselines PASS, 1 failed, 7 not attempted; no labels. Remote failure report verified, root cause missing from compact report. [Diagnosis](research/028-tactics/028D-partial.md). Await failed worker evidence before patch.
+
+- 028D1 prepared: D08 failure step15 due to invalid nonpositive HP assumption. Pinned source supports healing; signed gain accepted without loosening other gates. Require 8 prior fingerprints and D08 exact prefix/positive gain reproduction, structured failure report. [Fix](research/028-tactics/028D1-fix.md). Run pending.

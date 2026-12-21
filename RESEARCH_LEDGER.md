@@ -101,3 +101,6 @@ Server report c9daa613: 243 terminal; per-seed published aggregates recalculated
 
 ## 2026-12-21 — 028D PARTIAL
 Publication PASS, experiment FAIL at new-baselines. 3 tests passed; 8 of 9 attempted baseline checks passed, 1 failed; 7 unattempted. No labels or training. Compact failure report missing diagnostic detail. [Evidence and next step](research/028-tactics/028D-partial.md).
+
+## 2026-12-21 — 028D diagnosis and D1
+D08 seed274008, 14 completed decisions, unexpected HP gain at next decision. Engine supports healing in exchange, sign restriction invalid; exact effect unverified. Eight accepted baseline rows reported 145 decisions,153 frames,9768 legal entries. [Fix and controls](research/028-tactics/028D1-fix.md). Same seeds/budget, no training.
