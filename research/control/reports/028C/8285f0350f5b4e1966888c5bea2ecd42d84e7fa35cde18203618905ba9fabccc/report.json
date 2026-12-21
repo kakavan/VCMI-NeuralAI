@@ -1,0 +1,2308 @@
+{
+  "archive_name": "vcmi-028C-20261221T180333Z-1065747.tar.gz",
+  "archive_sha256": "8285f0350f5b4e1966888c5bea2ecd42d84e7fa35cde18203618905ba9fabccc",
+  "confirmation_source_sha256": "a0c1cf5ece332fb152b7689c13fade60b733f28b19399c7090337ff4cf871576",
+  "continuation_policies": [
+    "attack_first",
+    "retaliation_aware"
+  ],
+  "continuation_seeds": [
+    88101,
+    88102,
+    88103,
+    88104,
+    88105,
+    88106,
+    88107,
+    88108
+  ],
+  "control_count": 3,
+  "decisions": 7739,
+  "experiment": "028C",
+  "frames": 7982,
+  "original_data_unchanged": true,
+  "runs": 243,
+  "schema": 1,
+  "source_archive_sha256": "4ff416ff206310485f0deaeda4efec698a0ca37c6fc6106a9f298b766498a0aa",
+  "states": [
+    {
+      "baseline_action": 752,
+      "candidate_action": 519,
+      "continuations": [
+        {
+          "actions": [
+            {
+              "action": 501,
+              "complete": true,
+              "enemy_better": 3,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 77.62287334593573,
+              "enemy_worse": 5,
+              "mean_enemy_diff_pct": 3.4026465028355384,
+              "mean_own_diff_pct": -2.5175644028103044,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 72.96786389413988,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 77.31568998109641,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 70.51039697542534,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 54.253308128544425,
+                  "own_loss_pct": 100.0,
+                  "seed": 88106,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 93.95085066162571,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 66.5406427221172,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 97.48243559718969,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 1,
+              "wins": 1
+            },
+            {
+              "action": 519,
+              "complete": true,
+              "enemy_better": 5,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 84.16824196597354,
+              "enemy_worse": 3,
+              "mean_enemy_diff_pct": 9.948015122873345,
+              "mean_own_diff_pct": -5.035128805620609,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 68.05293005671078,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 67.10775047258979,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 69.94328922495274,
+                  "own_loss_pct": 100.0,
+                  "seed": 88106,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 93.95085066162571,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 74.29111531190927,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 94.96487119437938,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 2,
+              "wins": 3
+            },
+            {
+              "action": 752,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 74.22022684310019,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.0,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 52.55198487712666,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 87.33459357277883,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 72.58979206049149,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 60.113421550094515,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 87.71266540642722,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 75.04725897920605,
+                  "own_loss_pct": 100.0,
+                  "seed": 88106,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 86.01134215500946,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 72.4007561436673,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 100.0,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 3,
+              "wins": 0
+            },
+            {
+              "action": 753,
+              "complete": true,
+              "enemy_better": 5,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 78.26086956521739,
+              "enemy_worse": 3,
+              "mean_enemy_diff_pct": 4.040642722117203,
+              "mean_own_diff_pct": -1.2587822014051522,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 74.48015122873346,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 64.08317580340265,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 65.97353497164461,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 74.66918714555766,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 86.20037807183365,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 75.23629489603024,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 98.74121779859485,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 3,
+              "wins": 1
+            },
+            {
+              "action": 773,
+              "complete": true,
+              "enemy_better": 5,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 84.07372400756144,
+              "enemy_worse": 3,
+              "mean_enemy_diff_pct": 9.853497164461247,
+              "mean_own_diff_pct": -2.5175644028103044,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 69.56521739130434,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 69.18714555765595,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 89.60302457466919,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 90.92627599243856,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 81.85255198487712,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 86.01134215500946,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 97.48243559718969,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 0,
+              "wins": 1
+            }
+          ],
+          "continuation_policy": "attack_first"
+        },
+        {
+          "actions": [
+            {
+              "action": 501,
+              "complete": true,
+              "enemy_better": 4,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 80.90737240075615,
+              "enemy_worse": 4,
+              "mean_enemy_diff_pct": 6.190926275992439,
+              "mean_own_diff_pct": -3.7763466042154565,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 77.882797731569,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 70.69943289224953,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 70.69943289224953,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 57.088846880907376,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 96.22365339578454,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 1,
+              "wins": 2
+            },
+            {
+              "action": 519,
+              "complete": true,
+              "enemy_better": 5,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 78.9461247637051,
+              "enemy_worse": 3,
+              "mean_enemy_diff_pct": 4.2296786389414,
+              "mean_own_diff_pct": -3.7763466042154565,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 77.882797731569,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 83.3648393194707,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 70.69943289224953,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 57.088846880907376,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 57.088846880907376,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 96.22365339578454,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 2,
+              "wins": 2
+            },
+            {
+              "action": 752,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 74.7164461247637,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.0,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 60.30245746691872,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 89.98109640831758,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 79.39508506616257,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 79.96219281663517,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 77.882797731569,
+                  "own_loss_pct": 100.0,
+                  "seed": 88105,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 79.39508506616257,
+                  "own_loss_pct": 100.0,
+                  "seed": 88106,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 72.2117202268431,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 58.60113421550095,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 100.0,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 3,
+              "wins": 0
+            },
+            {
+              "action": 753,
+              "complete": true,
+              "enemy_better": 5,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 81.9234404536862,
+              "enemy_worse": 3,
+              "mean_enemy_diff_pct": 7.2069943289224945,
+              "mean_own_diff_pct": -3.7763466042154565,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 74.85822306238185,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88102,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 71.07750472589792,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 57.84499054820416,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 80.71833648393195,
+                  "own_loss_pct": 100.0,
+                  "seed": 88107,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 96.22365339578454,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 3,
+              "wins": 2
+            },
+            {
+              "action": 773,
+              "complete": true,
+              "enemy_better": 8,
+              "enemy_equal": 0,
+              "enemy_mean_pct": 92.46219281663517,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 17.745746691871453,
+              "mean_own_diff_pct": -7.552693208430913,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88101,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88103,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 83.3648393194707,
+                  "own_loss_pct": 100.0,
+                  "seed": 88104,
+                  "win": false
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 79.85948477751757,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 89.92974238875878,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 85.44423440453686,
+                  "own_loss_pct": 100.0,
+                  "seed": 88108,
+                  "win": false
+                }
+              ],
+              "own_mean_pct": 92.44730679156909,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 0,
+              "wins": 4
+            }
+          ],
+          "continuation_policy": "retaliation_aware"
+        }
+      ],
+      "id": "S01",
+      "legal_actions": 24,
+      "seed": 272006,
+      "shortlist": [
+        501,
+        519,
+        752,
+        753,
+        773
+      ],
+      "state_sha256": "92e60586fe8d39fdb1231e3726f1b7362c7e6e10b7e2f739004051aa38e509b8",
+      "step": 9,
+      "target": 30000
+    },
+    {
+      "baseline_action": 529,
+      "candidate_action": 531,
+      "continuations": [
+        {
+          "actions": [
+            {
+              "action": 477,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -2.1918402777777772,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 31.25,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.03472222222222,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 33.333333333333336,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.729166666666668,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.28472222222222,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 26.041666666666668,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 31.770833333333332,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.80555555555556,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 32.03125,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 2,
+              "wins": 8
+            },
+            {
+              "action": 488,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -0.23871527777777812,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.326388888888886,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 31.07638888888889,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.625,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.729166666666668,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.451388888888886,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 26.041666666666668,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.638888888888886,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.986111111111114,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 33.984375,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 1,
+              "wins": 8
+            },
+            {
+              "action": 529,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.0,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.80555555555556,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 28.645833333333332,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.145833333333336,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.256944444444443,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 42.88194444444444,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 23.61111111111111,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 34.895833333333336,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.541666666666664,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 34.22309027777778,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 530,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -2.7777777777777786,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 33.50694444444444,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 28.819444444444443,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.541666666666664,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 28.29861111111111,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.84722222222222,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 23.78472222222222,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.03472222222222,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.729166666666668,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 31.4453125,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 531,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 1.9531250000000004,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 28.125,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.451388888888886,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 33.15972222222222,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.458333333333336,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.15277777777778,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.729166666666668,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 46.18055555555556,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.15277777777778,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 36.17621527777778,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 0,
+              "wins": 8
+            }
+          ],
+          "continuation_policy": "attack_first"
+        },
+        {
+          "actions": [
+            {
+              "action": 477,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -0.7595486111111112,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 28.993055555555557,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 29.166666666666668,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 34.375,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 29.34027777777778,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.75694444444444,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.604166666666668,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.8125,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.020833333333336,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 32.50868055555556,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 2,
+              "wins": 8
+            },
+            {
+              "action": 488,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 2.7126736111111116,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.8125,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.381944444444443,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 42.708333333333336,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.798611111111114,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.93055555555556,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.604166666666668,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.59027777777778,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.020833333333336,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 35.98090277777778,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 1,
+              "wins": 8
+            },
+            {
+              "action": 529,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.0,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.729166666666668,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 29.34027777777778,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.458333333333336,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.40972222222222,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.93055555555556,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 25.0,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.03472222222222,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.24305555555556,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 33.268229166666664,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 530,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.9548611111111103,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.90277777777778,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.95138888888889,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.84027777777778,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.71527777777778,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.75694444444444,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.604166666666668,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.638888888888886,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 34.375,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 34.22309027777778,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 531,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -6.163194444444445,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 21.70138888888889,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.020833333333336,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 23.26388888888889,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 22.916666666666668,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 26.21527777777778,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 25.694444444444443,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 31.770833333333332,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.256944444444443,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 27.10503472222222,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 0,
+              "wins": 8
+            }
+          ],
+          "continuation_policy": "retaliation_aware"
+        }
+      ],
+      "id": "S02",
+      "legal_actions": 26,
+      "seed": 272007,
+      "shortlist": [
+        477,
+        488,
+        529,
+        530,
+        531
+      ],
+      "state_sha256": "1df3ca66ba13cff787396c9b5ac4565603e92125a04e2b16c468e935ae0c99f4",
+      "step": 6,
+      "target": 30000
+    },
+    {
+      "baseline_action": 510,
+      "candidate_action": 463,
+      "continuations": [
+        {
+          "actions": [
+            {
+              "action": 463,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -2.3003472222222223,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 43.40277777777778,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.80555555555556,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.63194444444444,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.236111111111114,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.888888888888886,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.020833333333336,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.84722222222222,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.145833333333336,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 38.997395833333336,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 2,
+              "wins": 8
+            },
+            {
+              "action": 471,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -0.26041666666666785,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.541666666666664,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.27777777777778,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.49305555555556,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.666666666666664,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 33.68055555555556,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.31944444444444,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 46.18055555555556,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 45.138888888888886,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 41.037326388888886,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 1,
+              "wins": 8
+            },
+            {
+              "action": 510,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.0,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 42.361111111111114,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.93055555555556,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.541666666666664,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.97222222222222,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.5,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.236111111111114,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 43.923611111111114,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 47.916666666666664,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 41.29774305555556,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 511,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -2.690972222222225,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 42.1875,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.326388888888886,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.63194444444444,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.888888888888886,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.638888888888886,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.63194444444444,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.451388888888886,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 44.09722222222222,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 38.60677083333333,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 512,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 1.7795138888888875,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 46.00694444444444,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 43.40277777777778,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.416666666666664,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 45.486111111111114,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 54.861111111111114,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.451388888888886,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 37.326388888888886,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 41.666666666666664,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 43.07725694444444,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 0,
+              "wins": 8
+            }
+          ],
+          "continuation_policy": "attack_first"
+        },
+        {
+          "actions": [
+            {
+              "action": 463,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": -2.6475694444444438,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 34.201388888888886,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 26.041666666666668,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 29.34027777777778,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 24.65277777777778,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.256944444444443,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 34.72222222222222,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 31.770833333333332,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.90277777777778,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 29.86111111111111,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 2,
+              "wins": 8
+            },
+            {
+              "action": 471,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 1.1067708333333335,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 34.02777777777778,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.979166666666664,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.763888888888886,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.256944444444443,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 27.77777777777778,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.979166666666664,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 30.208333333333332,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 39.93055555555556,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 33.615451388888886,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 1,
+              "wins": 8
+            },
+            {
+              "action": 510,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.0,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.111111111111114,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 33.854166666666664,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.416666666666664,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 25.694444444444443,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 26.5625,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.63194444444444,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 25.34722222222222,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.451388888888886,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 32.50868055555556,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 511,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 8.881784197001252e-16,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.71527777777778,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 33.15972222222222,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.458333333333336,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 25.17361111111111,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 26.90972222222222,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 36.979166666666664,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 23.958333333333332,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 38.71527777777778,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 32.50868055555556,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 4,
+              "wins": 8
+            },
+            {
+              "action": 512,
+              "complete": true,
+              "enemy_better": 0,
+              "enemy_equal": 8,
+              "enemy_mean_pct": 100.0,
+              "enemy_worse": 0,
+              "mean_enemy_diff_pct": 0.0,
+              "mean_own_diff_pct": 0.6076388888888888,
+              "outcomes": [
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.416666666666664,
+                  "seed": 88101,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.59027777777778,
+                  "seed": 88102,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 28.29861111111111,
+                  "seed": 88103,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 40.451388888888886,
+                  "seed": 88104,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 32.46527777777778,
+                  "seed": 88105,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 35.763888888888886,
+                  "seed": 88106,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 25.17361111111111,
+                  "seed": 88107,
+                  "win": true
+                },
+                {
+                  "completion": "terminal",
+                  "enemy_loss_pct": 100.0,
+                  "own_loss_pct": 31.770833333333332,
+                  "seed": 88108,
+                  "win": true
+                }
+              ],
+              "own_mean_pct": 33.11631944444444,
+              "paired_count": 8,
+              "terminal": 8,
+              "type": 0,
+              "wins": 8
+            }
+          ],
+          "continuation_policy": "retaliation_aware"
+        }
+      ],
+      "id": "S03",
+      "legal_actions": 32,
+      "seed": 272007,
+      "shortlist": [
+        463,
+        471,
+        510,
+        511,
+        512
+      ],
+      "state_sha256": "bce02b4e02338a7165c2f2d52e4187d87377caa9d7ea1a0ae85203e20995cf42",
+      "step": 6,
+      "target": 100000
+    }
+  ],
+  "task_commit": "6b202c0e7d0f26d747ceb5f147887e9b094816a3",
+  "terminal_runs": 243
+}
