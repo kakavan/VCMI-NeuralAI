@@ -81,3 +81,5 @@
 - 029C server PASS: 359 terminal, 6921 decisions/7280 frames, 89 root actions; all losses, n1 move +17.95pp conditional enemy loss. No attack roots. 029D guard hypothesis on 25/50 swordsmen, 4 layouts and 4 fresh seeds (68 runs including controls) prepared. [Plan](research/029-learning/029C-result-029D-plan.md). No training changes.
 
 - 029D technical PASS, Guard Approach not promoted: 32 pairs, +0.443pp mean enemy loss, no extra wins. User tactical refinement recorded; 029E exact replay diagnostic 44 old battles, shooter actions and retaliation opportunities. [Plan](research/029-learning/029D-result-029E-plan.md).
+
+- 029E PASS: 44 exact replays, 897 decisions, 941 frames, no strict T02 candidates; one extra SHOOT action correlated with +10.08pp enemy loss. NIGHT029 autonomous local bounded campaign prepared (8 workers, fresh seeds, guarded Qwen mode selection, stop file, no training). [Plan](research/029-learning/NIGHT029-plan.md). Runtime pending.

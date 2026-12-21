@@ -125,3 +125,6 @@ Remote report 1cc5ef1b: all 356 branch outcome joins and means checked, 359 term
 
 ## 2026-12-21 — 029D PASS / tactical refinement / 029E
 Remote report 5505a1c9: 68 terminal, 1467 decisions, 1535 frames, 32 pairs enemy 2 better/30 equal/0 worse, mean +0.443pp, 12 wins each. Guard proxy not promoted. User clarified terminal damage priority, corner/full-stack guard, wait tempo and conditional retaliation consumption. [Principles](research/028-tactics/TACTICAL-PRINCIPLES.md), [results and instrumented replay plan](research/029-learning/029D-result-029E-plan.md). No new weights.
+
+## 2026-12-21 — 029E PASS / NIGHT029
+44 exact instrumented replays, zero strict retaliation opportunities; n5 extra SHOOT and +10.08pp correlated, mechanism not proved. User requested overnight accumulation with Qwen. [Campaign](research/029-learning/NIGHT029-plan.md) prepared: bounded batches, deterministic coverage, strict model menu, local evidence and compact publication. No new training, first runtime pilot pending.
