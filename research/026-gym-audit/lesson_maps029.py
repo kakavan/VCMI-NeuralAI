@@ -49,14 +49,35 @@ def make_map(src,dst,n):
         require(set(header["players"])=={"red","blue"},"unexpected players")
         obj=json.loads(z.read("objects.json"))
         new=patch_objects(obj,n)
+        # ZipFile.writestr mutates ZipInfo (CRC, sizes, header_offset).
+        # Never pass metadata belonging to the source reader to the writer.
+        entries=[(copy.copy(info),z.read(info)) for info in z.infolist()]
+        payload={info.filename:raw for info,raw in entries}
         with zipfile.ZipFile(dst,"x") as w:
-            for info in z.infolist():
-                w.writestr(info,json.dumps(new,ensure_ascii=False,indent=2).encode() if info.filename=="objects.json" else z.read(info))
-        with zipfile.ZipFile(dst) as w:
-            require(w.testzip() is None and w.namelist()==names,"new map integrity")
-            require(all(w.read(k)==z.read(k) for k in names if k!="objects.json"),"non-object bytes changed")
-            require(json.loads(w.read("objects.json"))==new,"map readback")
+            for info,raw in entries:
+                w.writestr(info,json.dumps(new,ensure_ascii=False,indent=2).encode() if info.filename=="objects.json" else raw)
+    # Reopen both independently; verify unchanged source and exact other members.
+    with zipfile.ZipFile(dst) as w, zipfile.ZipFile(src) as z:
+        require(w.testzip() is None and z.testzip() is None and w.namelist()==names,"map integrity")
+        require(all(z.read(k)==payload[k] for k in names),"source member changed")
+        require(all(w.read(k)==payload[k] for k in names if k!="objects.json"),"non-object bytes changed")
+        require(json.loads(w.read("objects.json"))==new,"map readback")
+    require(digest(src)==BASE_SHA,"base map changed")
     return {"split":n,"sha256":digest(dst),"armies":armies(n)}
+
+def private_map_dir(slot):
+    # cp -a preserves symlinks. Never write through a copied Maps/gym link
+    # to the original repository. Only replace links inside the private slot.
+    slot=Path(slot)
+    require(slot.is_dir() and not slot.is_symlink(),"private slot is not a real directory")
+    cur=slot
+    for part in ("Maps","gym"):
+        cur=cur/part
+        if cur.is_symlink():
+            cur.unlink()
+        cur.mkdir(exist_ok=True)
+        require(cur.is_dir() and not cur.is_symlink() and cur.resolve().is_relative_to(slot.resolve()),"unsafe private map path")
+    return cur
 
 def expected_quantities(n):
     a=armies(n)

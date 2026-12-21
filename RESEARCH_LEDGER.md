@@ -113,3 +113,6 @@ Server confirmed local archive, root graphs, labels and outcomes audit for 15 po
 
 ## 2026-12-21 — 029A technical learning PASS / 029B
 Server report 570a181d: CPU PyTorch GNN trained 100 epochs in 17.4 s, train loss decreased 98.12%, validation MSE worse than constant. Preserve first weights, no generalization claim. [Controlled-map lesson pilot](research/029-learning/029A-result-029B-plan.md) prepared: same creature totals, 0/1/3/5 singletons, exact runtime quantity and repeat gates; 16 runs pending. No G001 promotion.
+
+## 2026-12-21 — 029B partial / 029B1
+Server report d25dacb6: maps stage BadZipFile, no battles, originals unchanged. Old ZIP reuse locally reproduced; copied metadata passes minimal reproduction. Source map header/objects CRC checked. [Fix and regression tests](research/029-learning/029B1-fix.md). T01 unchanged; no new training.
