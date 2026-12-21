@@ -1,0 +1,47 @@
+{
+  "facts": {
+    "causal_intervention_performed": false,
+    "decisions": 398,
+    "frames": 418,
+    "groups": {
+      "BattleAI": {
+        "initial_variants": 3,
+        "runs": 6,
+        "trace_variants": {
+          "attack_first": 3,
+          "uniform": 3
+        }
+      },
+      "StupidAI": {
+        "initial_variants": 1,
+        "runs": 6,
+        "trace_variants": {
+          "attack_first": 1,
+          "uniform": 1
+        }
+      }
+    },
+    "legal_id_entries": 25634,
+    "native_rng_trace_runs": 12,
+    "original_data_unchanged": true,
+    "runs": 20,
+    "terminal": 20
+  },
+  "model_classification": {
+    "causal_status": "NOT_PROVED",
+    "priority": "battleai_rng_research",
+    "recommended_action": "defer_battleai_comparison",
+    "repeatability": "FAIL",
+    "technical": "PASS"
+  },
+  "new_battles": 0,
+  "provenance": {
+    "archive_sha256": "ce8719c4e50dda992b5bf2f874ec7399652f870697fa9e5e5d36040ea8bcdafd",
+    "revision": 1,
+    "task_commit": "aacc1e6f39d5c5cb0d09c83b0ba6daf2655bcbe8",
+    "task_id": "RC001",
+    "task_sha256": "6f11c41f5a48a732294019195b81246c7ae0523127813a5ae187331b3a82173e"
+  },
+  "review_status": "pending",
+  "schema": 1
+}
