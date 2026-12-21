@@ -77,3 +77,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027C3.1 technical PASS / reproducibility FAIL
 20 verified terminal traces, 398 legal decisions, 418 observation hashes; 12 native traces. Six BattleAI runs at seed 272006 yield distinct activeStack RNG seeds before first Python action; six distinct battle fingerprints, three initial states. [Evidence and limits](research/026-gym-audit/027C31-result.md). Close bounded diagnostic, keep BattleAI nonreproducibility visible. User proposed GitHub two-way Qwen task/report/correction exchange; [Research Control R1 protocol](research/research-control/PROTOCOL.md) proposed only, no active runner or training.
+
+## 2026-12-21 — Research Control R1a preparation
+Role clarification: ChatGPT studies tactics/FizMiG and designs experiments, Python verifies metrics, Qwen classifies technical reports, VCMI simulates, separate GNN training later. RC001 r1 pinned 027C3.1 archive, no new battles, one model call, bounded report to research-results. Six gate tests prepared; real execution not verified. [R1a](research/research-control/R1A.md). Next 028A target selection after feature audit.

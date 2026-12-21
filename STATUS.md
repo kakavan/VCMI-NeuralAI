@@ -49,3 +49,5 @@
 - 027C3 PARTIAL: 8/8 control battles, 120 decisions, 128 frames; first diagnostic job stopped before worker due to RNG logger configuration. 027C3.1 structural settings correction and 6 tests prepared; [report](research/026-gym-audit/027C3-result-027C31-plan.md). No new RNG evidence or training.
 
 - 027C3.1 technical PASS / reproducibility FAIL: 20 terminal, 398 decisions, 418 verified frames; native prefix logs confirm varying extra RNG seeds in BattleAI activeStack thread, exact causal mechanism not proved. [Report](research/026-gym-audit/027C31-result.md). User proposed GitHub-mediated Qwen collaboration; [Research Control R1 design](research/research-control/PROTOCOL.md), not installed or running. Keep deterministic tactical work unblocked, no weights trained.
+
+- Research Control R1a: RC001 revision 1 prepared, manual archive audit and Qwen categorical report to separate research-results branch. ChatGPT leads tactics, Qwen technical reporting; no new battles or weights. [Implementation](research/research-control/R1A.md). Server execution pending.

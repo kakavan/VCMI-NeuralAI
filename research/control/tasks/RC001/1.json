@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "RC001",
+  "revision": 1,
+  "command": "START",
+  "operation": "audit_027C31",
+  "archive": "vcmi-027C31-20261221T163432Z-1039613.tar.gz",
+  "archive_sha256": "ce8719c4e50dda992b5bf2f874ec7399652f870697fa9e5e5d36040ea8bcdafd",
+  "max_model_calls": 1,
+  "max_new_battles": 0,
+  "expected_runs": 20
+}
