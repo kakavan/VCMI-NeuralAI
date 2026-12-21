@@ -89,24 +89,24 @@ def main():
                    shapes={k:list(v.shape) for k,v in obs["nodes"].items()})
             print("INITIAL_STATE",initial,flush=True)
             def quarantine(diagnostic):
-            # No successful result is emitted. Close raw partial evidence
-            # and publish an explicit diagnostic before distinct exit.
-            frames.close()
-            f.flush()
-            os.fsync(f.fileno())
-            with (out/"observations.jsonl.gz").open("rb") as bf:
-                os.fsync(bf.fileno())
-            tmp=out/"prefix-mismatch.tmp"
-            with tmp.open("xb") as df:
-                df.write(encoded(diagnostic)+b"\n")
-                df.flush()
-                os.fsync(df.fileno())
-            os.replace(tmp,out/"prefix-mismatch.json")
-            fd=os.open(out,os.O_RDONLY | os.O_DIRECTORY)
-            try:os.fsync(fd)
-            finally:os.close(fd)
-            print("REPLAY_MISMATCH",encoded(diagnostic).decode(),flush=True)
-            os._exit(EXIT_MISMATCH)
+                # No successful result is emitted. Close raw partial evidence
+                # and publish an explicit diagnostic before distinct exit.
+                frames.close()
+                f.flush()
+                os.fsync(f.fileno())
+                with (out/"observations.jsonl.gz").open("rb") as bf:
+                    os.fsync(bf.fileno())
+                tmp=out/"prefix-mismatch.tmp"
+                with tmp.open("xb") as df:
+                    df.write(encoded(diagnostic)+b"\n")
+                    df.flush()
+                    os.fsync(df.fileno())
+                os.replace(tmp,out/"prefix-mismatch.json")
+                fd=os.open(out,os.O_RDONLY | os.O_DIRECTORY)
+                try:os.fsync(fd)
+                finally:os.close(fd)
+                print("REPLAY_MISMATCH",encoded(diagnostic).decode(),flush=True)
+                os._exit(EXIT_MISMATCH)
             reward=0.0
             term=trunc=False
             info={}

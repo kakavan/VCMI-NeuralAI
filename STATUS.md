@@ -95,3 +95,5 @@
 - NIGHT029R1 stopped batch005: 4 accepted batches,1791 terminal,17 roots/433 actions, Qwen accepted x4. Seed2900047 control worker failure; exact local error pending. [Snapshot](research/029-learning/NIGHT029R1-four-pass-fifth-failed.md). Preserve prior data; no restart yet.
 
 - NIGHT029R1 fifth failure: first-decision state/legality mismatch seed2900047, clean process exit1. R2 prepared verified initial graph divergence quarantine, raw-frame checks, same-hash legality mismatch fatal. [Fix](research/029-learning/NIGHT029R2-fix.md). Runtime pending.
+
+- R2 preflight IndentationError fixed; no battles started. Corrected worker syntax locally compiled. Server tests pending.

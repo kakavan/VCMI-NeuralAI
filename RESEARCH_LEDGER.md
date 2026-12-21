@@ -146,3 +146,5 @@ Report ba7a2b98: four accepted batches 1791 terminal,39201 decisions,40992 frame
 
 ## 2026-12-22 — NIGHT029R2
 User diagnostic confirms first-decision state/legality assertion, no native crash; exact failing conjunct unknown. R2 only quarantines explicit different initial hashes with both raw frames and metadata verified; R1 transition handling unchanged. [Protocol](research/029-learning/NIGHT029R2-fix.md). Preserve prior four batches, no new weights.
+
+- R2 initial launch blocked at compile: incorrect quarantine indentation, no runtime. Syntax-only hotfix; local worker compile PASS.
