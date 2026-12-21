@@ -62,3 +62,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027B PASS / 027C preparation
 425 terminal traces independently validated, 7338 legal decisions, 25 controls exactly match A1. Fixed state and engine seed: Attack First 24.31% mean enemy net value loss vs 8.79% uniform; 133 better/67 equal/0 worse, all losses. [Evidence, limits and next test](research/026-gym-audit/027B-result-027C-plan.md). Preserve provisional heuristic, not universal rule. 027C: 104 runs with 48 pairs across maps/opponents, full observations, server test pending. No weights trained.
+
+## 2026-12-21 — 027C PARTIAL / 027C1
+40 terminal traces and 846 frames verified; Attack First improves all 16 matched pairs on ML Mini against two opponents, one win StupidAI. Eight map startup failures owner=2, no result; 56 not started. [Evidence, fault and next plan](research/026-gym-audit/027C-result-027C1-plan.md). 027C1 uses native random armies with target 30K/100K, paired smoke gate, 8 controls and 64 new runs. Previous evidence preserved; server test pending, no weights trained.

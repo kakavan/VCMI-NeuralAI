@@ -39,3 +39,5 @@
 - 027A.1 PASS: 50/50 terminal, 25/25 matched pairs, 858 legal selected IDs. 027B: 25 legacy controls and 400 continuation trials prepared; [report](research/026-gym-audit/027A1-result-027B-plan.md). No training yet.
 
 - 027B PASS: 425/425 terminal, 25 controls match A1, 7338 legal decisions. Attack First improves mean net enemy loss 8.79%→24.31% on one state, 133/200 paired improvements, 67 ties, 0 worse; no wins. 027C prepared 104 opening-policy runs on 3 maps and 2 opponents with full observation recording. [Report](research/026-gym-audit/027B-result-027C-plan.md). Real server run pending; weights not trained.
+
+- 027C PARTIAL: 40/48 attempted terminal verified, 806 decisions and 846 full observations. ML Mini Attack First 61.37% vs 11.94% StupidAI, 49.95% vs 11.94% BattleAI, 16/16 paired improvements. Generated map failed owner=2 before battle; remaining 56 not run. 027C1 prepared native random armies on proven map, 72 runs; [report](research/026-gym-audit/027C-result-027C1-plan.md). Not yet run; no training.
