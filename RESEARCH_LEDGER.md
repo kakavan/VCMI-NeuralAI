@@ -83,3 +83,6 @@ Role clarification: ChatGPT studies tactics/FizMiG and designs experiments, Pyth
 
 ## 2026-12-21 — RC001 r1 GitHub transport PASS
 Remote report bc5ce305, only report file changed, task SHA verified, main unchanged by server. Metrics match prior archive audit. Qwen classifications accepted; priority revised to reproducible_tactics, continue_stupidai. [Review and r2](research/research-control/RC001-review.md). r2 manual acknowledgement prepared; no new battles or weights, server run pending.
+
+## 2026-12-21 — RC001 r2 PASS / 028A initial feature audit
+Remote revision 2 confirms correction with unchanged facts and exact prior commit; manual two-way exchange verified, automation not demonstrated. [Review](research/research-control/RC001-r2-result.md). Local archive audit joins all 2564 attack entries in 398 decision frames to owner, primary target and damage estimate. [Feature audit and limits](research/028-tactics/028A-feature-audit.md). Next validate encoding and tactical policy. No weights trained.

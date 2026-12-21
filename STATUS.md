@@ -53,3 +53,5 @@
 - Research Control R1a: RC001 revision 1 prepared, manual archive audit and Qwen categorical report to separate research-results branch. ChatGPT leads tactics, Qwen technical reporting; no new battles or weights. [Implementation](research/research-control/R1A.md). Server execution pending.
 
 - RC001 r1 remote report verified: transport PASS, 20/398/418 metrics match; accepted classifications, revised priority to reproducible_tactics. r2 manual acknowledgement prepared, no new battles. [Review](research/research-control/RC001-review.md). r2 server run pending.
+
+- RC001 r2 PASS: remote acknowledgement 1f4a74b1, facts unchanged, corrected tactical priority accepted. Manual two-way GitHub exchange verified. [Review](research/research-control/RC001-r2-result.md). 028A local feature audit: 398 decision frames, 2564 legal attack entries all joined to owner, primary target and damage estimate; [audit](research/028-tactics/028A-feature-audit.md). No new battles or trained weights.
