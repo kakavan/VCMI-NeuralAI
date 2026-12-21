@@ -45,3 +45,5 @@
 - 027C1 PARTIAL: 72/72 terminal, 1692 legal decisions, 1764 verified frame hashes; one of 32 pairs has different initial observation. 31 matched pairs: Attack First 66.42% vs 23.68% enemy loss, 31 improvements, 9 vs 0 wins. 027C2 diagnostic prepared: 40 runs, widths 1/8, same worker. [Report](research/026-gym-audit/027C1-result-027C2-plan.md). No training yet.
 
 - 027C2 technical PASS, reproducibility FAIL: 40 terminal, 821 decisions, 861 frames; BattleAI seed 272006 varies even with one worker. Found uncontrolled default RNG in BattleAI source; causal link not proved. 027C3 native log diagnostic prepared (20 runs). [Report](research/026-gym-audit/027C2-result-027C3-plan.md). No training yet.
+
+- 027C3 PARTIAL: 8/8 control battles, 120 decisions, 128 frames; first diagnostic job stopped before worker due to RNG logger configuration. 027C3.1 structural settings correction and 6 tests prepared; [report](research/026-gym-audit/027C3-result-027C31-plan.md). No new RNG evidence or training.

@@ -71,3 +71,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027C2 technical PASS / reproducibility FAIL
 40/40 terminal, 821 legal decisions, 861 frame hashes; three groups reproducible, BattleAI seed 272006 5 initial variants and 8 trace variants, including sequential. [Evidence, source finding and native trace plan](research/026-gym-audit/027C2-result-027C3-plan.md). Default RNG seeded by time/thread is concrete candidate, not established cause. 027C3 20 runs prepared, no engine patch, no trained weights.
+
+## 2026-12-21 — 027C3 PARTIAL
+8 verified control battles, 120 legal decisions, 128 frames. RNG configuration regex gate failed before first traced battle; original inventory unchanged. [Evidence and 027C3.1 correction](research/026-gym-audit/027C3-result-027C31-plan.md). Structural private settings edit, six tests prepared; same 20-case plan. No new RNG evidence or trained weights.
