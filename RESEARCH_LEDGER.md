@@ -68,3 +68,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — 027C1 PARTIAL / 027C2
 72 terminal results, 1692 decisions, 1764 observation hashes independently checked; one material initial-state mismatch at seed 272006 100K BattleAI. Matched-only 31/31 improvements, 66.42% vs 23.68% net enemy loss; 9 vs 0 wins. [Evidence, exclusion and diagnostic plan](research/026-gym-audit/027C1-result-027C2-plan.md). 027C2 fixed repeats, no cherry-picking. No server result yet; no trained weights.
+
+## 2026-12-21 — 027C2 technical PASS / reproducibility FAIL
+40/40 terminal, 821 legal decisions, 861 frame hashes; three groups reproducible, BattleAI seed 272006 5 initial variants and 8 trace variants, including sequential. [Evidence, source finding and native trace plan](research/026-gym-audit/027C2-result-027C3-plan.md). Default RNG seeded by time/thread is concrete candidate, not established cause. 027C3 20 runs prepared, no engine patch, no trained weights.
