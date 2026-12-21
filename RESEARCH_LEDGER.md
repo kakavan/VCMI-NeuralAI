@@ -107,3 +107,6 @@ D08 seed274008, 14 completed decisions, unexpected HP gain at next decision. Eng
 
 ## 2026-12-21 — 028D1 remote PASS / 029A preparation
 Report 403cf0de: 1227 terminal, 15 complete root graphs, 299 legal actions, 1196 labeled continuations. 11 development/4 validation roots, MOVE dominates. D08 fixed, eight prior controls match. Remote summary checked; raw archive not independently revalidated here. [Audit and GNN smoke protocol](research/029-learning/029A-plan.md). No training yet; targeted FizMiG curriculum retained.
+
+## 2026-12-21 — 029A dataset audit PASS / learning blocked
+Server confirmed local archive, root graphs, labels and outcomes audit for 15 positions / 299 actions. TORCH_UNAVAILABLE, no training or new battles. [Result and isolated environment plan](research/029-learning/029A-audit-result.md).
