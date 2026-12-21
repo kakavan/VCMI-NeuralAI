@@ -128,3 +128,6 @@ Remote report 5505a1c9: 68 terminal, 1467 decisions, 1535 frames, 32 pairs enemy
 
 ## 2026-12-21 — 029E PASS / NIGHT029
 44 exact instrumented replays, zero strict retaliation opportunities; n5 extra SHOOT and +10.08pp correlated, mechanism not proved. User requested overnight accumulation with Qwen. [Campaign](research/029-learning/NIGHT029-plan.md) prepared: bounded batches, deterministic coverage, strict model menu, local evidence and compact publication. No new training, first runtime pilot pending.
+
+## 2026-12-21 — NIGHT029 first batch partial
+Report e8e4e591: 8 baselines pass, one control worker failure seed2900007, 15 verified terminal/16 attempts, 319 decisions/334 frames, no accepted labels, Qwen skipped. Original data unchanged per report. [Diagnosis pending](research/029-learning/NIGHT029-first-batch.md).

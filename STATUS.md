@@ -83,3 +83,5 @@
 - 029D technical PASS, Guard Approach not promoted: 32 pairs, +0.443pp mean enemy loss, no extra wins. User tactical refinement recorded; 029E exact replay diagnostic 44 old battles, shooter actions and retaliation opportunities. [Plan](research/029-learning/029D-result-029E-plan.md).
 
 - 029E PASS: 44 exact replays, 897 decisions, 941 frames, no strict T02 candidates; one extra SHOOT action correlated with +10.08pp enemy loss. NIGHT029 autonomous local bounded campaign prepared (8 workers, fresh seeds, guarded Qwen mode selection, stop file, no training). [Plan](research/029-learning/NIGHT029-plan.md). Runtime pending.
+
+- NIGHT029 first batch FAILED at seed2900007 control; 15 terminal/16 attempts, zero accepted roots, Qwen skipped, originals unchanged. Await local worker diagnostic; no blind retry. [Partial report](research/029-learning/NIGHT029-first-batch.md).
