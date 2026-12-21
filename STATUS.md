@@ -61,3 +61,5 @@
 - 028A PASS: 136 terminal, 3337 decisions, 3473 frames; all 32 paired groups verified. Retaliation Aware fresh seeds +9.89pp mean enemy loss vs Attack First, all +3.57pp with 12 better/8 equal/12 worse. 028B prepared: 3 pinned states, all 82 root actions x4 continuations +3 controls, compact GitHub report. [Report](research/028-tactics/028A-result-028B-plan.md). Server run pending; no weights trained.
 
 - 028B server PASS / compact report checked: 331 terminal, 10792 decisions, 11123 frames reported, all 82 action aggregates internally consistent. MOVE/WAIT best on three selected positions. 028C fixed confirmation 243 runs prepared; [report and limits](research/028-tactics/028B-result-028C-plan.md). Raw 028B frames not independently checked this turn; no training.
+
+- 028C server PASS / remote report checked: 243 terminal, 7739 decisions, 7982 frames reported. Fixed movement candidates improved both continuations; WAIT S02 mixed. 028D fresh scenario dataset pilot prepared, up to 2080 runs. [Report](research/028-tactics/028C-result-028D-plan.md). Raw C archive not independently checked; no training.

@@ -95,3 +95,6 @@ Pinned V15 signed HP/net-value estimates and primary-target edges support four f
 
 ## 2026-12-21 — 028B compact report reviewed / 028C
 Server report 89610471: 331 terminal, 10792 decisions, 11123 frames. Recalculated rankings and aggregate consistency; all three selected positions favor MOVE/WAIT on four conditional draws. Selection bias, S01 best loses all four. [Evidence, limits and fixed confirmation plan](research/028-tactics/028B-result-028C-plan.md). 243 fresh continuation trials planned, no new engine seeds, no training. Full evidence local.
+
+## 2026-12-21 — 028C remote review / 028D preparation
+Server report c9daa613: 243 terminal; per-seed published aggregates recalculated, no discrepancies. S01/S03 movement supported, S02 WAIT depends on continuation; S01 WAIT exploratory +17.75pp under Retaliation Aware. [Evidence, limitations and 028D plan](research/028-tactics/028C-result-028D-plan.md). Fresh 16 seeds, bounded all-action labels, explicit split and provenance. No weights trained.
