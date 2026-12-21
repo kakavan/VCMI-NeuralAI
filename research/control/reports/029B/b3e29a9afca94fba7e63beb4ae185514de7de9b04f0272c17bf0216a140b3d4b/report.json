@@ -1,0 +1,19 @@
+{
+  "archive_name": "vcmi-029B-20261221T191249Z-1130410.tar.gz",
+  "archive_sha256": "b3e29a9afca94fba7e63beb4ae185514de7de9b04f0272c17bf0216a140b3d4b",
+  "attempted": 0,
+  "base_map_sha256": "a12f0e0d1a4ac51c587b7ffd5d62a837e396e680a0adadcc27f9a04ec05a92f8",
+  "base_map_unchanged": true,
+  "error_type": "BadZipFile",
+  "experiment": "029B",
+  "maps": [],
+  "original_data_unchanged": true,
+  "passed": 0,
+  "planned_runs": 16,
+  "runs": [],
+  "schema": 1,
+  "seed": 275001,
+  "stage": "maps",
+  "task_commit": "29f41f7d7905308d7bc5d5a766b2cc91e84672f3",
+  "technical_pass": false
+}
