@@ -23,3 +23,5 @@
 - 0.2.6A: ENGINE_BUILT, exit=0, серверный журнал проверен; mlclient и mlclient-cli собраны, ldd без пропусков. 0.2.6B: подготовлен скрипт изолированной сборки Python-коннекторов, ожидается серверный запуск. [Отчёт](research/026-gym-audit/026A-result-026B-plan.md).
 
 - 0.2.6B PASS: 4/4 коннектора, Python 3.13.18, CONNECTORS_READY exit=0. [Отчёт и план C](research/026-gym-audit/026B-result-026C-plan.md). Первый бой ещё не запущен; подготовлены скрипты first-battle.sh и smoke.py.
+
+- 0.2.6C PARTIAL: первый терминальный бой состоялся (15 решений, 8 раундов, 1.455 с до результата), но shutdown SIGSEGV exit=139. 0.2.6C1: подготовлен процессный обход с проверкой trace и тремя повторениями; native shutdown не исправлен. [Отчёт](research/026-gym-audit/026C-result-026C1-plan.md).
