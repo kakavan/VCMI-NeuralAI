@@ -35,3 +35,6 @@ B9: первая попытка 494 потерь AI Value, вторая 340, к�
 
 ## 2026-12-21 — 0.2.6A PASS, 0.2.6B подготовка
 Сборка VCMI fork d5b2e438 на сервере завершена 100%, ENGINE_BUILT exit=0, libmlclient.so 15M, ONNX Runtime найден, ldd без not found. GCC/CMake предупреждения сохранены как ограничение. [Отчёт с хешами доказательств и план B](research/026-gym-audit/026A-result-026B-plan.md). Python 3.13 выбран отдельно от системного 3.14 для pinned pybind11 2.13.6. Скрипт connectors.sh ещё не испытан, боёв и обучения нет.
+
+## 2026-12-21 — 0.2.6B PASS, 0.2.6C подготовка
+4/4 native-модуля собраны и импортированы, pip check OK; V15 пять типов действий, MAX_ROUNDS=30. [Отчёт с SHA256 журнала](research/026-gym-audit/026B-result-026C-plan.md). Пилот C: ml-mini, StupidAI, случайная допустимая политика, trace и терминальный итог, внешний лимит. Реальный бой и replay пока не подтверждены.

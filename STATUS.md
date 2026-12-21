@@ -21,3 +21,5 @@
 - 0.2.6A: план утверждён; проверены upstream vcmi-gym 9cdfe841 и fork d5b2e438. [Аудит и скрипт изолированной сборки](research/026-gym-audit/README.md) опубликованы. Ожидается отчёт сервера. Qwen4, коннекторы, бои и обучение ещё не запускались на этом этапе.
 
 - 0.2.6A: ENGINE_BUILT, exit=0, серверный журнал проверен; mlclient и mlclient-cli собраны, ldd без пропусков. 0.2.6B: подготовлен скрипт изолированной сборки Python-коннекторов, ожидается серверный запуск. [Отчёт](research/026-gym-audit/026A-result-026B-plan.md).
+
+- 0.2.6B PASS: 4/4 коннектора, Python 3.13.18, CONNECTORS_READY exit=0. [Отчёт и план C](research/026-gym-audit/026B-result-026C-plan.md). Первый бой ещё не запущен; подготовлены скрипты first-battle.sh и smoke.py.
