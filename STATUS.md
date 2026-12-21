@@ -77,3 +77,5 @@
 - 029B PARTIAL: BadZipFile at map creation, 0/16 battles; original map/data unchanged. 029B1 fixes reproducible ZipInfo reuse defect and private map symlink safety, same scenario budget. [Fix](research/029-learning/029B1-fix.md). Runtime pending.
 
 - 029B1 server PASS: 4 controlled maps, 16 terminal, 8 exact repeat pairs, 254 decisions/270 frames; all defeats, simple splitting reduced damage. 029C singleton-root action study prepared (max387), exact renderer quantity and replay. [Report](research/029-learning/029B1-result-029C-plan.md). No training changes.
+
+- 029C server PASS: 359 terminal, 6921 decisions/7280 frames, 89 root actions; all losses, n1 move +17.95pp conditional enemy loss. No attack roots. 029D guard hypothesis on 25/50 swordsmen, 4 layouts and 4 fresh seeds (68 runs including controls) prepared. [Plan](research/029-learning/029C-result-029D-plan.md). No training changes.

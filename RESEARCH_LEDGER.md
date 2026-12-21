@@ -119,3 +119,6 @@ Server report d25dacb6: maps stage BadZipFile, no battles, originals unchanged. 
 
 ## 2026-12-21 — 029B1 PASS / 029C
 Remote report d3aedc82: controlled-map generation and 16 repeated battles PASS. All losses; n0 Retaliation Aware best descriptive enemy loss50.08%; splitting without coordinated tactics not helpful here. 029C evaluates every legal action at selected one-creature turns, archived maps and full replay controls. [Evidence and plan](research/029-learning/029B1-result-029C-plan.md). Raw archive local; no new model training.
+
+## 2026-12-21 — 029C PASS / 029D
+Remote report 1cc5ef1b: all 356 branch outcome joins and means checked, 359 terminal, 89 actions (83 moves). Best conditional improvement n1 +17.953pp, all defeats; no attack root or verified guard mechanism. [Results and new guarding hypothesis](research/029-learning/029C-result-029D-plan.md). 68 controlled trials prepared, original weights preserved.

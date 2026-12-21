@@ -15,16 +15,17 @@ ENEMY=50
 def require(ok,msg):
     if not ok: raise ValueError(msg)
 def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def armies(n):
+def armies(n,enemy=ENEMY):
+    require(type(enemy) is int and enemy in (25,50),"invalid enemy count")
     require(type(n) is int and n in SPLITS,"invalid split")
     red=[{"amount":40,"type":"core:marksman"},{"amount":60-n,"type":"core:pikeman"}]+[{"amount":1,"type":"core:pikeman"} for _ in range(n)]
-    blue=[{"amount":ENEMY,"type":"core:swordsman"}]
+    blue=[{"amount":enemy,"type":"core:swordsman"}]
     return {"red":red+[{} for _ in range(7-len(red))],"blue":blue+[{} for _ in range(7-len(blue))]}
 
-def patch_objects(original,n):
+def patch_objects(original,n,enemy=ENEMY):
     require(type(original) is dict,"unexpected objects format")
     out=copy.deepcopy(original)
-    expected=armies(n)
+    expected=armies(n,enemy)
     heroes={k:v for k,v in original.items() if v.get("type")=="hero"}
     require(set(heroes)=={"hero_0","hero_1","hero_2","hero_3"},"unexpected heroes")
     for name in sorted(heroes):
@@ -39,7 +40,7 @@ def patch_objects(original,n):
     require(check==original,"non-army change")
     return out
 
-def make_map(src,dst,n):
+def make_map(src,dst,n,enemy=ENEMY):
     require(digest(src)==BASE_SHA,"base map SHA")
     require(not dst.exists(),"destination exists")
     with zipfile.ZipFile(src) as z:
@@ -48,7 +49,7 @@ def make_map(src,dst,n):
         header=json.loads(z.read("header.json"))
         require(set(header["players"])=={"red","blue"},"unexpected players")
         obj=json.loads(z.read("objects.json"))
-        new=patch_objects(obj,n)
+        new=patch_objects(obj,n,enemy)
         # ZipFile.writestr mutates ZipInfo (CRC, sizes, header_offset).
         # Never pass metadata belonging to the source reader to the writer.
         entries=[(copy.copy(info),z.read(info)) for info in z.infolist()]
@@ -63,7 +64,7 @@ def make_map(src,dst,n):
         require(all(w.read(k)==payload[k] for k in names if k!="objects.json"),"non-object bytes changed")
         require(json.loads(w.read("objects.json"))==new,"map readback")
     require(digest(src)==BASE_SHA,"base map changed")
-    return {"split":n,"sha256":digest(dst),"armies":armies(n)}
+    return {"split":n,"sha256":digest(dst),"armies":armies(n,enemy)}
 
 def private_map_dir(slot):
     # cp -a preserves symlinks. Never write through a copied Maps/gym link
@@ -79,8 +80,8 @@ def private_map_dir(slot):
         require(cur.is_dir() and not cur.is_symlink() and cur.resolve().is_relative_to(slot.resolve()),"unsafe private map path")
     return cur
 
-def expected_quantities(n):
-    a=armies(n)
+def expected_quantities(n,enemy=ENEMY):
+    a=armies(n,enemy)
     return [[x.get("amount",0) for x in a[side]]+[0,0,0] for side in ("red","blue")]
 
 def render_quantities(text):
