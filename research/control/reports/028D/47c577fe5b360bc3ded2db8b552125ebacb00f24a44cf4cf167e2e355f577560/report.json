@@ -1,0 +1,28 @@
+{
+  "archive_name": "vcmi-028D-20261221T182400Z-1076611.tar.gz",
+  "archive_sha256": "47c577fe5b360bc3ded2db8b552125ebacb00f24a44cf4cf167e2e355f577560",
+  "continuation_policies": [
+    "attack_first",
+    "retaliation_aware"
+  ],
+  "continuation_seeds": [
+    88201,
+    88202
+  ],
+  "control_count": 0,
+  "decisions": null,
+  "excluded": [],
+  "experiment": "028D",
+  "frames": null,
+  "max_planned_runs": 2080,
+  "original_data_unchanged": true,
+  "planned_runs": null,
+  "runs": null,
+  "schema": 1,
+  "source_archive_sha256": "4ff416ff206310485f0deaeda4efec698a0ca37c6fc6106a9f298b766498a0aa",
+  "stage": "new-baselines",
+  "states": [],
+  "task_commit": "7ae82751cfe20c3a3f44923d51d0a8850d3ab494",
+  "technical_pass": false,
+  "terminal_runs": null
+}
