@@ -71,3 +71,5 @@
 - 028D1 server PASS: 1227 terminal, 28571 decisions, 29798 frames; 15 roots, 299 actions, 1196 rollouts; 8 prior controls match, D08 gain confirmed. 029A local audit + small CPU GNN smoke prepared; [plan](research/029-learning/029A-plan.md). Torch availability/server execution pending; no G001 yet.
 
 - 029A dataset audit PASS (remote report 35d4a66d), training not started: TORCH_UNAVAILABLE. Separate CPU torch environment planned; [result](research/029-learning/029A-audit-result.md). Same smoke task pinned fff4b25.
+
+- 029A technical learning PASS: 91,558 parameters, 100 epochs, training MSE .009741, validation .175537 worse than constant .113148; checkpoint reload verified by server. No trained gameplay. 029B controlled-map T01 smoke 16 runs prepared. [Report](research/029-learning/029A-result-029B-plan.md).
