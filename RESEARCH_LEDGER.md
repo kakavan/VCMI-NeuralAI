@@ -157,3 +157,6 @@ Snapshot d2d34958: 944 terminal,27953 decisions,28897 frames,9 roots/225 actions
 
 ## 2026-12-22 — NIGHT030 pilot preparation
 User requests own/early damage and initiative/priority target statistics. R3 retained. New family schedule and tempo audit, same terminal objectives/label schema, 12/16 Qwen threads. [Protocol](research/030-learning/NIGHT030-plan.md). No runtime result claimed; bounded pilot pending.
+
+## 2026-12-22 — NIGHT030 first batch PASS
+531 terminal,8542 decisions,3 roots/130 actions,10 SHOOT. Two isolated divergences incl full-control. Exploratory own loss −21.99pp with same enemy100%, enemy gain+9.86pp with same own100% in separate root. No validation roots; no causal claim. Qwen12/16 8.86 tok/s, no proven speedup. [Evidence](research/030-learning/NIGHT030-first-batch.md).

@@ -105,3 +105,5 @@
 - NIGHT030 R0 diversity/tempo pilot prepared. Eight coverage-balanced position families, per-fight and per-root damage trajectories, cumulative evidence for Qwen, 12/16 Qwen threads. R3 retained. Compile/tests and three-batch native pilot pending. [Plan](research/030-learning/NIGHT030-plan.md).
 
 - NIGHT030 preflight hardened: verify decoder on three copied accepted R3 battles (including SHOOT); preserve incomplete/STOPPED data without promotion; prior tactical hypotheses and aggregate outcomes available to Qwen. Runtime not yet verified.
+
+- NIGHT030 SHOOT first batch PASS:531 terminal/533 attempts,3 complete roots/130 actions including10 SHOOT, tempo audit531, full-control quarantine exercised, Qwen accepted TARGET. [Evidence](research/030-learning/NIGHT030-first-batch.md). Continue bounded pilot; no changes.
