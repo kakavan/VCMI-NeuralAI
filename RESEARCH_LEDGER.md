@@ -86,3 +86,6 @@ Remote report bc5ce305, only report file changed, task SHA verified, main unchan
 
 ## 2026-12-21 — RC001 r2 PASS / 028A initial feature audit
 Remote revision 2 confirms correction with unchanged facts and exact prior commit; manual two-way exchange verified, automation not demonstrated. [Review](research/research-control/RC001-r2-result.md). Local archive audit joins all 2564 attack entries in 398 decision frames to owner, primary target and damage estimate. [Feature audit and limits](research/028-tactics/028A-feature-audit.md). Next validate encoding and tactical policy. No weights trained.
+
+## 2026-12-21 — 028A prepared
+Pinned V15 signed HP/net-value estimates and primary-target edges support four fixed scoring policies. 136 runs planned, StupidAI, 30K/100K, 16 development and 16 fresh scenario cases, exact initial/legacy/Attack First gates. [Protocol](research/028-tactics/028A-plan.md). No runtime result or training yet.

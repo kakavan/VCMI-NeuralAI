@@ -55,3 +55,5 @@
 - RC001 r1 remote report verified: transport PASS, 20/398/418 metrics match; accepted classifications, revised priority to reproducible_tactics. r2 manual acknowledgement prepared, no new battles. [Review](research/research-control/RC001-review.md). r2 server run pending.
 
 - RC001 r2 PASS: remote acknowledgement 1f4a74b1, facts unchanged, corrected tactical priority accepted. Manual two-way GitHub exchange verified. [Review](research/research-control/RC001-r2-result.md). 028A local feature audit: 398 decision frames, 2564 legal attack entries all joined to owner, primary target and damage estimate; [audit](research/028-tactics/028A-feature-audit.md). No new battles or trained weights.
+
+- 028A prepared: 136 runs, four fixed legal-action policies, 8 legacy controls and 16 previous Attack First controls, separate development/fresh seeds, full graphs and choice replay. [Plan](research/028-tactics/028A-plan.md). Server run pending; no new policy benefit or weights yet.
