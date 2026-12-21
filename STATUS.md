@@ -97,3 +97,5 @@
 - NIGHT029R1 fifth failure: first-decision state/legality mismatch seed2900047, clean process exit1. R2 prepared verified initial graph divergence quarantine, raw-frame checks, same-hash legality mismatch fatal. [Fix](research/029-learning/NIGHT029R2-fix.md). Runtime pending.
 
 - R2 preflight IndentationError fixed; no battles started. Corrected worker syntax locally compiled. Server tests pending.
+
+- R2 first batch PASS481, second stopped full control mismatch seed2900064. Combined accepted2272 fights/22 roots/550 actions. R3 strict full-control quarantine prepared; eight synthetic tests local PASS; server preflight pending. [Protocol](research/029-learning/NIGHT029R3-fix.md).
