@@ -92,3 +92,6 @@ Pinned V15 signed HP/net-value estimates and primary-target edges support four f
 
 ## 2026-12-21 — 028A PASS / 028B preparation
 136 terminal traces, 3337 decisions, 3473 observation hashes, 241064 legal entries independently verified. Retaliation Aware fresh seeds 79.36% vs Attack First 69.47%; overall 77.89% vs 74.32%, heterogeneous results. Kill Priority lowest own loss overall. Preserve candidates and baseline. [Results and 028B design](research/028-tactics/028A-result-028B-plan.md): 3 development states, 331 planned trials, exact prefix gate, compact report to results branch. No training yet.
+
+## 2026-12-21 — 028B compact report reviewed / 028C
+Server report 89610471: 331 terminal, 10792 decisions, 11123 frames. Recalculated rankings and aggregate consistency; all three selected positions favor MOVE/WAIT on four conditional draws. Selection bias, S01 best loses all four. [Evidence, limits and fixed confirmation plan](research/028-tactics/028B-result-028C-plan.md). 243 fresh continuation trials planned, no new engine seeds, no training. Full evidence local.
