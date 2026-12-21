@@ -51,3 +51,5 @@
 - 027C3.1 technical PASS / reproducibility FAIL: 20 terminal, 398 decisions, 418 verified frames; native prefix logs confirm varying extra RNG seeds in BattleAI activeStack thread, exact causal mechanism not proved. [Report](research/026-gym-audit/027C31-result.md). User proposed GitHub-mediated Qwen collaboration; [Research Control R1 design](research/research-control/PROTOCOL.md), not installed or running. Keep deterministic tactical work unblocked, no weights trained.
 
 - Research Control R1a: RC001 revision 1 prepared, manual archive audit and Qwen categorical report to separate research-results branch. ChatGPT leads tactics, Qwen technical reporting; no new battles or weights. [Implementation](research/research-control/R1A.md). Server execution pending.
+
+- RC001 r1 remote report verified: transport PASS, 20/398/418 metrics match; accepted classifications, revised priority to reproducible_tactics. r2 manual acknowledgement prepared, no new battles. [Review](research/research-control/RC001-review.md). r2 server run pending.

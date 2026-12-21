@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "RC001",
+  "revision": 2,
+  "command": "REVISE",
+  "operation": "acknowledge_review",
+  "previous_report_commit": "bc5ce305d15a5e9f3a86ecb9cbc43ed00b8a726a",
+  "previous_report_blob": "451dacf1e9be3adf2a28a75620f31b00d624bf13",
+  "approved_priority": "reproducible_tactics",
+  "approved_action": "continue_stupidai",
+  "max_model_calls": 1,
+  "max_new_battles": 0
+}

@@ -80,3 +80,6 @@ Eight terminal traces independently verified, 136 legal decisions, original acti
 
 ## 2026-12-21 — Research Control R1a preparation
 Role clarification: ChatGPT studies tactics/FizMiG and designs experiments, Python verifies metrics, Qwen classifies technical reports, VCMI simulates, separate GNN training later. RC001 r1 pinned 027C3.1 archive, no new battles, one model call, bounded report to research-results. Six gate tests prepared; real execution not verified. [R1a](research/research-control/R1A.md). Next 028A target selection after feature audit.
+
+## 2026-12-21 — RC001 r1 GitHub transport PASS
+Remote report bc5ce305, only report file changed, task SHA verified, main unchanged by server. Metrics match prior archive audit. Qwen classifications accepted; priority revised to reproducible_tactics, continue_stupidai. [Review and r2](research/research-control/RC001-review.md). r2 manual acknowledgement prepared; no new battles or weights, server run pending.
