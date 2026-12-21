@@ -103,7 +103,7 @@ def main():
     groups=defaultdict(list);roots=[];n=0
     for lane_path in sorted(a.batch.glob("seed-*/lane.json")):
         lane=json.loads(lane_path.read_text())
-        label=lane.get("label") if lane["status"]=="PASS" else None
+        label=lane.get("label") if lane["status"]=="PASS" and lane.get("label",{}).get("complete") is True else None
         root=label["step"] if label else None
         alternatives=[]
         for row in lane["runs"]:

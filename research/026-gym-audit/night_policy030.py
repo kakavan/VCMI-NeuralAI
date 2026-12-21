@@ -18,6 +18,21 @@ RULES={
     "guard":"existing fixed paired guard maps; not a training-label generator",
 }
 
+def record_outcomes(d,f):
+    out=d.setdefault("outcomes",{"guard_pairs":0,"guard_enemy_gain":0,"guard_enemy_equal":0,"guard_enemy_worse":0,"guard_own_loss_diff_sum":0.0,"exploratory_roots":0,"exploratory_gain_sum_pp":0.0})
+    if f["mode"]=="guard":
+        for lane in f["lanes"]:
+            if not lane.get("complete"):continue
+            out["guard_pairs"]+=1
+            delta=lane["enemy_diff_pct"]
+            out["guard_enemy_gain"]+=int(delta>1e-9)
+            out["guard_enemy_equal"]+=int(abs(delta)<=1e-9)
+            out["guard_enemy_worse"]+=int(delta< -1e-9)
+            out["guard_own_loss_diff_sum"]+=lane["own_diff_pct"]
+    for root in f.get("tempo",{}).get("roots",[]):
+        out["exploratory_roots"]+=1
+        out["exploratory_gain_sum_pp"]+=root["gain_enemy_pp"]
+
 def history(base):
     old={};new={m:{"batches":0,"roots":0,"actions":0,"battles":0,"excluded":0,"quarantined":0,"types":[0]*5} for m in MODES}
     seen=set()
@@ -32,6 +47,7 @@ def history(base):
         for k,source in (("roots","complete_roots"),("actions","labeled_actions"),("battles","battles"),("excluded","excluded"),("quarantined","quarantined_roots")):
             d[k]+=f.get(source,0)
         for t in range(5):d["types"][t]+=f["action_types"].get(str(t),0)
+        record_outcomes(d,f)
         for lane in f["lanes"]:
             if lane.get("initial"):seen.add(lane["initial"])
     return old,new,seen

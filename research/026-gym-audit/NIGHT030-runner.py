@@ -20,7 +20,7 @@ import tempfile
 import threading
 import time
 import traceback
-from night_policy030 import WIDTH, SEED_START, CAP, allowed_modes, choose_mode, select_root, model_choice, history, RULES
+from night_policy030 import WIDTH, SEED_START, CAP, allowed_modes, choose_mode, select_root, model_choice, history, RULES, record_outcomes
 from lesson_maps029 import BASE_SHA, private_map_dir, expected_quantities, render_quantities
 from lesson_tempo029 import snapshot, examine
 from night_quarantine_r2_029 import checked_mismatch, Unrepeatable, systemic
@@ -341,7 +341,7 @@ def main():
                 original_ok=F.inventory(data)==original and F.digest(source)==BASE_SHA
                 if not original_ok:failed=True;status="FAILED";facts["status"]=status
             # On failed batches do not promote any labels to accepted totals.
-            if status!="FAILED":
+            if status=="PASS":
                 totals["batches"]+=1
                 for k in ("battles","terminal","decisions","complete_roots","labeled_actions"):totals[k]+=facts[k]
             # Manifest covers local evidence, without copying bulky traces to GitHub.
@@ -357,6 +357,7 @@ def main():
                 for k,source_key in (("roots","complete_roots"),("actions","labeled_actions"),("battles","battles"),("excluded","excluded"),("quarantined","quarantined_roots")):
                     cov[k]+=facts[source_key]
                 for t in range(5):cov["types"][t]+=facts["action_types"][str(t)]
+                record_outcomes(cov,facts)
             next_allowed=allowed_modes(coverage)
             report["coverage"]={"prior":prior_coverage,"night030":coverage}
             report["qwen_threads"]={"generation":12,"prompt":16} if a.qwen=="owned" else None
@@ -370,7 +371,9 @@ def main():
                     prompt=("You are a VCMI research analyst. Prioritize terminal enemy army damage, own losses secondary. "
                             "These are conditional simulations, not proof of optimal tactics. Compare cumulative coverage, early own/enemy loss, and paired outcomes. Best observed action is exploratory. Same observed interval does not establish exact hit order. Choose next_mode only from allowed_modes. "
                             "Return ONLY JSON with next_mode and reason (brief Russian text <=1000 chars). No commands, no source changes.")
-                    payload={"facts":{k:v for k,v in facts.items() if k!="lanes"},"totals":totals,"prior_coverage":prior_coverage,"night030_coverage":coverage,"family_definitions":RULES,"allowed_modes":next_allowed}
+                    payload={"facts":{k:v for k,v in facts.items() if k!="lanes"},"totals":totals,"prior_coverage":prior_coverage,"night030_coverage":coverage,"family_definitions":RULES,"allowed_modes":next_allowed,
+                             "tactical_hypotheses":(HERE.parent/"028-tactics/TACTICAL-PRINCIPLES.md").read_text(),
+                             "cumulative_outcomes":{k:v.get("outcomes",{}) for k,v in coverage.items()}}
                     qstart=time.monotonic()
                     answer=Q.request("/v1/chat/completions",{"model":Q.ALIAS,"messages":[{"role":"system","content":prompt},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}],"temperature":0.1,"max_tokens":1500,"stream":False},timeout=300)
                     dump(batch/"qwen-raw.json",answer)
