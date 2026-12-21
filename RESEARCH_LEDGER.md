@@ -104,3 +104,6 @@ Publication PASS, experiment FAIL at new-baselines. 3 tests passed; 8 of 9 attem
 
 ## 2026-12-21 — 028D diagnosis and D1
 D08 seed274008, 14 completed decisions, unexpected HP gain at next decision. Engine supports healing in exchange, sign restriction invalid; exact effect unverified. Eight accepted baseline rows reported 145 decisions,153 frames,9768 legal entries. [Fix and controls](research/028-tactics/028D1-fix.md). Same seeds/budget, no training.
+
+## 2026-12-21 — 028D1 remote PASS / 029A preparation
+Report 403cf0de: 1227 terminal, 15 complete root graphs, 299 legal actions, 1196 labeled continuations. 11 development/4 validation roots, MOVE dominates. D08 fixed, eight prior controls match. Remote summary checked; raw archive not independently revalidated here. [Audit and GNN smoke protocol](research/029-learning/029A-plan.md). No training yet; targeted FizMiG curriculum retained.
