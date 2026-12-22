@@ -37,7 +37,7 @@ def module(name,path):
 
 D=module("dataset028d",HERE/"028D1-dataset-pilot.py")
 G=module("guard029d",HERE/"029D-guard-pilot.py")
-Q=module("night_qwen",HERE.parent/"research-control/controller_night030.py")
+Q=module("night_qwen",HERE.parent/"research-control/controller_night031d_cpu4.py")
 F,A,L=D.F,D.A,D.L
 require=F.require
 APPROVED=json.loads((HERE/"029D-approved-report.json").read_text())
@@ -369,7 +369,7 @@ def main():
                 record_outcomes(cov,facts)
             next_allowed=allowed_modes(coverage)
             report["coverage"]={"prior":prior_coverage,"night030":coverage}
-            report["qwen_threads"]={"generation":12,"prompt":16} if a.qwen=="owned" else None
+            report["qwen_threads"]={"generation":4,"prompt":12} if a.qwen=="owned" else None
             proposal=None
             if status=="PASS" and not stopping() and not model_disabled:
                 try:

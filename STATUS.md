@@ -121,3 +121,5 @@
 - G001 first offline training prepared, frozen 104-root NIGHT029/030 snapshot, strict compact join audit and CPU2 thread training; no native matches or human integration yet. NIGHT031D unchanged. [Plan](research/031-learning/G001-plan.md).
 
 - G001 first launch stopped before audit/training due to relative ls-tree filters; --full-tree correction, local Git reproduction verified. Retry unchanged frozen snapshot; NIGHT031D unaffected.
+
+- NIGHT031D six accepted batches (2846 verified fights,18 roots/693 actions). User stopped and requested 4/12 Qwen restart, unchanged simulation and gates; G001 independently on CPU2. [CPU4 restart](research/030-learning/NIGHT031D-cpu4.md).

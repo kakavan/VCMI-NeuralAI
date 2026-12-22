@@ -181,3 +181,6 @@ Freeze published snapshot b413811c, audit 104 roots/2928 actions/11712 continuat
 
 ## 2026-12-22 — G001 first launch fix
 Relative Git path filter returned no root-level reports. Reproduced locally, add --full-tree and counts; do not lower snapshot expectations. Training not yet executed.
+
+## 2026-12-22 — NIGHT031D CPU4
+Published batch6 PASS, cumulative2846 verified fights/18 roots/693 actions. Restore Qwen4 generation/12 prompt threads in separate controller; report metadata updated. No matched speed benchmark or new runtime claim. G001 snapshot unchanged.
