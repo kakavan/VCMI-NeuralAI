@@ -1,0 +1,776 @@
+{
+  "accepted_session_totals": {
+    "accepted_tempo_battles": 4464,
+    "batches": 7,
+    "battles": 4472,
+    "complete_roots": 31,
+    "decisions": 119738,
+    "labeled_actions": 1015,
+    "quarantined_verified_battles": 8,
+    "terminal": 4468
+  },
+  "batch_id": "batch-000007",
+  "coverage": {
+    "night030": {
+      "attack": {
+        "actions": 215,
+        "batches": 3,
+        "battles": 1031,
+        "excluded": 12,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 36.2945203773595,
+          "exploratory_roots": 9,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 9,
+        "types": [
+          9,
+          9,
+          163,
+          28,
+          6
+        ]
+      },
+      "early": {
+        "actions": 1265,
+        "batches": 4,
+        "battles": 5478,
+        "excluded": 1,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 134.85402978751475,
+          "exploratory_roots": 28,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 1,
+        "roots": 28,
+        "types": [
+          28,
+          28,
+          1129,
+          69,
+          11
+        ]
+      },
+      "guard": {
+        "actions": 0,
+        "batches": 3,
+        "battles": 48,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 21,
+          "guard_enemy_gain": 2,
+          "guard_enemy_worse": 1,
+          "guard_own_loss_diff_sum": -150.936329588015,
+          "guard_pairs": 24
+        },
+        "quarantined": 0,
+        "roots": 0,
+        "types": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "late": {
+        "actions": 201,
+        "batches": 3,
+        "battles": 838,
+        "excluded": 14,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 4.890378847689256,
+          "exploratory_roots": 10,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 0,
+        "roots": 10,
+        "types": [
+          10,
+          10,
+          151,
+          27,
+          3
+        ]
+      },
+      "retaliation": {
+        "actions": 142,
+        "batches": 3,
+        "battles": 608,
+        "excluded": 14,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 10.827954867213279,
+          "exploratory_roots": 8,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 8,
+        "types": [
+          8,
+          8,
+          103,
+          23,
+          0
+        ]
+      },
+      "shoot": {
+        "actions": 802,
+        "batches": 4,
+        "battles": 3451,
+        "excluded": 11,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 58.768498713308524,
+          "exploratory_roots": 18,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 18,
+        "types": [
+          18,
+          18,
+          644,
+          47,
+          75
+        ]
+      },
+      "target": {
+        "actions": 340,
+        "batches": 4,
+        "battles": 1410,
+        "excluded": 19,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 43.2556292916732,
+          "exploratory_roots": 12,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 1,
+        "roots": 12,
+        "types": [
+          12,
+          12,
+          255,
+          38,
+          23
+        ]
+      },
+      "wait": {
+        "actions": 441,
+        "batches": 3,
+        "battles": 1804,
+        "excluded": 8,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 44.398678233993024,
+          "exploratory_roots": 16,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 0,
+        "roots": 16,
+        "types": [
+          16,
+          16,
+          376,
+          31,
+          2
+        ]
+      }
+    },
+    "prior": {
+      "attack": {
+        "actions": 885,
+        "batches": 8,
+        "battles": 3758,
+        "excluded": 24,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 37,
+        "types": [
+          37,
+          37,
+          655,
+          149,
+          7
+        ]
+      },
+      "guard": {
+        "actions": 0,
+        "batches": 4,
+        "battles": 64,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 30,
+          "guard_enemy_gain": 2,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 47.00374531835206,
+          "guard_pairs": 32
+        },
+        "quarantined": 0,
+        "roots": 0,
+        "types": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "wait": {
+        "actions": 511,
+        "batches": 4,
+        "battles": 2190,
+        "excluded": 6,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 3,
+        "roots": 22,
+        "types": [
+          22,
+          22,
+          430,
+          36,
+          1
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 622.4294952042401,
+  "experiment": "NIGHT031D",
+  "facts": {
+    "accepted_tempo_battles": 613,
+    "accepted_training_actions": 150,
+    "accepted_training_roots": 5,
+    "action_types": {
+      "0": 5,
+      "1": 5,
+      "2": 115,
+      "3": 15,
+      "4": 10
+    },
+    "attempted": 613,
+    "battles": 613,
+    "complete_roots": 5,
+    "decisions": 15543,
+    "excluded": 3,
+    "frames": 16156,
+    "labeled_actions": 150,
+    "lanes": [
+      {
+        "battles": 130,
+        "initial": "9ee5f420855270ced5222b1c12ef8b2cfec2dbb9af98929ddf9e1e73734bde51",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 28,
+            "3": 0,
+            "4": 2
+          },
+          "baseline_action": 154,
+          "complete": true,
+          "id": "N2900393",
+          "initial_sha256": "9ee5f420855270ced5222b1c12ef8b2cfec2dbb9af98929ddf9e1e73734bde51",
+          "label_sha256": "79354cb70d51c248d8aebac468898467b33a292a26b08799faa041566b4f18d2",
+          "legal_actions": 32,
+          "reference_fingerprint": "7364feb2256e7f2f8ce5f9215f4bd7e9baf597a86627ac7f91f468209fc4e163",
+          "seed": 2900393,
+          "split": "development",
+          "state_sha256": "fec075eaf8930829c4d19a35f3ec3f65397733079dbb07131b5e79eaead7160f",
+          "step": 47,
+          "target": 30000,
+          "terminal_rollouts": 128
+        },
+        "mode": "target",
+        "seed": 2900393,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 130
+      },
+      {
+        "battles": 130,
+        "initial": "503778107c8142de2d91b096cd0dbd4c0558c3567fef1da15bfdc11fa4d2272d",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 23,
+            "3": 2,
+            "4": 5
+          },
+          "baseline_action": 515,
+          "complete": true,
+          "id": "N2900394",
+          "initial_sha256": "503778107c8142de2d91b096cd0dbd4c0558c3567fef1da15bfdc11fa4d2272d",
+          "label_sha256": "fa5c19e5e46d2603167c4dd538a21680f10162e081055886632d957a2718d181",
+          "legal_actions": 32,
+          "reference_fingerprint": "531c0455bf56c0e6ab47fd9d64028d7e027b810ab78f77008ff499e0ac890c79",
+          "seed": 2900394,
+          "split": "development",
+          "state_sha256": "bb78145a28d3024283671bb6a8437533e76b492b0f6ab9e01028fabd8253eb8f",
+          "step": 3,
+          "target": 30000,
+          "terminal_rollouts": 128
+        },
+        "mode": "target",
+        "seed": 2900394,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 30000,
+        "terminal": 130
+      },
+      {
+        "battles": 1,
+        "initial": "05d2584b953749639e6858dac071ecc1a21a1346338c051fb21213b5a0005498",
+        "mode": "target",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900395,
+        "split": "validation",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "55ca1f2972d983462ce1b4eca2697712e5bc00f0facbcbb1c5b82a2ebd90644b",
+        "mode": "target",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900396,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "c7862df1bffcd26a5deed9d81c49b178f32a4149d0bcc16c636dc1df5aa7b545",
+        "mode": "target",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900397,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 106,
+        "initial": "3ce4b397d47c271cdfca3f7ae5c48a52b9af07f856cf804a3c4a787ee0fa6c3b",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 17,
+            "3": 7,
+            "4": 0
+          },
+          "baseline_action": 453,
+          "complete": true,
+          "id": "N2900398",
+          "initial_sha256": "3ce4b397d47c271cdfca3f7ae5c48a52b9af07f856cf804a3c4a787ee0fa6c3b",
+          "label_sha256": "3593707879e1ae1fae769314b093442ab8eb32b7d3e17601bca0b7db1586ba84",
+          "legal_actions": 26,
+          "reference_fingerprint": "793c19e77f3d850f7f91d7a4dad1ecdbff2057c52dab69657e299cc12a41e2b6",
+          "seed": 2900398,
+          "split": "development",
+          "state_sha256": "73c5e9ab321576711bdee2ccf1d764fab54d6ec09095bd276f84b7d11e3c7d8a",
+          "step": 11,
+          "target": 100000,
+          "terminal_rollouts": 104
+        },
+        "mode": "target",
+        "seed": 2900398,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 106
+      },
+      {
+        "battles": 130,
+        "initial": "af107859476f0146d392f1e4debcb195e5b82acd807d6033255967b8a27f185a",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 27,
+            "3": 0,
+            "4": 3
+          },
+          "baseline_action": 361,
+          "complete": true,
+          "id": "N2900399",
+          "initial_sha256": "af107859476f0146d392f1e4debcb195e5b82acd807d6033255967b8a27f185a",
+          "label_sha256": "5115d7106b713ceb71670e19e4e0ad3da9e8907e567c12fab89c844af601a824",
+          "legal_actions": 32,
+          "reference_fingerprint": "1a27513e5e7e3f7b0e87da6914fcc52a48150f9f966af6348f1437d3eb34cc52",
+          "seed": 2900399,
+          "split": "development",
+          "state_sha256": "c58f115b1ef359067fc1ecff4a92e9a9723718fc70b8b2054d6574b2e5c4f748",
+          "step": 14,
+          "target": 100000,
+          "terminal_rollouts": 128
+        },
+        "mode": "target",
+        "seed": 2900399,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 130
+      },
+      {
+        "battles": 114,
+        "initial": "1bb2da23bbf7bfc244cfc3844cb043fb2a2288473a8f6796b6c5a8e93a0ab713",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 20,
+            "3": 6,
+            "4": 0
+          },
+          "baseline_action": 409,
+          "complete": true,
+          "id": "N2900400",
+          "initial_sha256": "1bb2da23bbf7bfc244cfc3844cb043fb2a2288473a8f6796b6c5a8e93a0ab713",
+          "label_sha256": "3a169f66873378566022730569e198134b93f1012ef0c7dbed9d0cd45f24f45d",
+          "legal_actions": 28,
+          "reference_fingerprint": "06df66c811891e14debbc55b6196c9a55db78e0900b7770b96e3db759c5372ef",
+          "seed": 2900400,
+          "split": "validation",
+          "state_sha256": "042982bd7830fa29fbfdc990815af0e1dbdea3d60a488073c6fe373f5a9c92f1",
+          "step": 7,
+          "target": 100000,
+          "terminal_rollouts": 112
+        },
+        "mode": "target",
+        "seed": 2900400,
+        "selected_root": true,
+        "split": "validation",
+        "status": "PASS",
+        "target": 100000,
+        "terminal": 114
+      }
+    ],
+    "mode": "target",
+    "other_noneligible_verified_battles": 0,
+    "quarantined_roots": 0,
+    "quarantined_verified_battles": 0,
+    "selected_roots": 5,
+    "status": "PASS",
+    "systemic_failure": false,
+    "tempo": {
+      "audited_battles": 613,
+      "groups": {
+        "baseline": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                4.265357425021291,
+                6.220327038574229
+              ],
+              "n": 8
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                38.52917110014849,
+                33.03695429347586
+              ],
+              "n": 8
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                10.709658313286127,
+                11.508512179471104
+              ],
+              "n": 8
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                18.218349696207294,
+                16.454161136667693
+              ],
+              "n": 8
+            }
+          },
+          "first_observed_damage": {
+            "both": 6,
+            "enemy": 2
+          },
+          "mean_final_net_loss_pct": [
+            89.7847676620055,
+            73.56364642629052
+          ],
+          "n": 8
+        },
+        "branch": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                6.833942876295818,
+                6.770773268624984
+              ],
+              "n": 600
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                40.23950820459018,
+                34.91569233998225
+              ],
+              "n": 574
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                13.640742913865086,
+                12.756408372909148
+              ],
+              "n": 600
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                21.08156416269735,
+                16.811667573897388
+              ],
+              "n": 600
+            }
+          },
+          "first_observed_damage": {
+            "both": 472,
+            "enemy": 128
+          },
+          "mean_final_net_loss_pct": [
+            84.18888368391615,
+            74.71081286720676
+          ],
+          "n": 600
+        },
+        "control": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                6.824571880034065,
+                7.176564350610826
+              ],
+              "n": 5
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                44.84055465814269,
+                35.87729739412862
+              ],
+              "n": 5
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                13.565303675710915,
+                13.338358710879628
+              ],
+              "n": 5
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                21.37646026595185,
+                17.706539274341655
+              ],
+              "n": 5
+            }
+          },
+          "first_observed_damage": {
+            "both": 4,
+            "enemy": 1
+          },
+          "mean_final_net_loss_pct": [
+            83.65562825920883,
+            77.70753347406557
+          ],
+          "n": 5
+        }
+      },
+      "notes": "Indices are our decisions, not all actions; damage in interval is not attribution or exact hit order. VALUE_REL is current rank, not stable stack identity. Best observed is exploratory, not proof.",
+      "roots": [
+        {
+          "actions": 32,
+          "baseline": {
+            "action": 154,
+            "enemy_mean_pct": 100.0,
+            "own_mean_pct": 72.33201581027669
+          },
+          "best_observed": {
+            "action": 154,
+            "enemy_mean_pct": 100.0,
+            "own_mean_pct": 72.33201581027669
+          },
+          "gain_enemy_pp": 0.0,
+          "id": "N2900393",
+          "step": 47
+        },
+        {
+          "actions": 32,
+          "baseline": {
+            "action": 515,
+            "enemy_mean_pct": 78.09959349593495,
+            "own_mean_pct": 97.09072978303747
+          },
+          "best_observed": {
+            "action": 280,
+            "enemy_mean_pct": 85.11178861788618,
+            "own_mean_pct": 95.41420118343196
+          },
+          "gain_enemy_pp": 7.012195121951223,
+          "id": "N2900394",
+          "step": 3
+        },
+        {
+          "actions": 26,
+          "baseline": {
+            "action": 453,
+            "enemy_mean_pct": 100.0,
+            "own_mean_pct": 44.48529411764706
+          },
+          "best_observed": {
+            "action": 455,
+            "enemy_mean_pct": 100.0,
+            "own_mean_pct": 41.01890756302521
+          },
+          "gain_enemy_pp": 0.0,
+          "id": "N2900398",
+          "step": 11
+        },
+        {
+          "actions": 32,
+          "baseline": {
+            "action": 361,
+            "enemy_mean_pct": 39.5264116575592,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 362,
+            "enemy_mean_pct": 47.58652094717669,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 8.060109289617486,
+          "id": "N2900399",
+          "step": 14
+        },
+        {
+          "actions": 28,
+          "baseline": {
+            "action": 409,
+            "enemy_mean_pct": 70.51971326164875,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 408,
+            "enemy_mean_pct": 78.09139784946237,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 7.571684587813621,
+          "id": "N2900400",
+          "step": 7
+        }
+      ],
+      "schema": 1
+    },
+    "tempo_eligible_battles": 613,
+    "terminal": 613,
+    "verified_battles": 613,
+    "worker_failed": 0,
+    "worker_passed": 613,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "7d3098de3626559a2034697ffe930af32c5fb02729cc34857476bcf851759d09",
+  "next_mode": "retaliation",
+  "original_data_unchanged": true,
+  "qwen": {
+    "error_type": "RuntimeError",
+    "status": "fallback"
+  },
+  "qwen_measurement": {
+    "request_seconds": 223.6280930605717,
+    "timings": {
+      "cache_n": 113,
+      "predicted_ms": 168365.353,
+      "predicted_n": 1500,
+      "predicted_per_second": 8.903256954535058,
+      "predicted_per_token_ms": 112.31844763175451,
+      "prompt_ms": 55167.282,
+      "prompt_n": 5178,
+      "prompt_per_second": 93.85998026873972,
+      "prompt_per_token_ms": 10.654168018539977
+    },
+    "usage": {
+      "completion_tokens": 1500,
+      "prompt_tokens": 5291,
+      "prompt_tokens_details": {
+        "cached_tokens": 113
+      },
+      "total_tokens": 6791
+    }
+  },
+  "qwen_threads": {
+    "generation": 4,
+    "prompt": 12
+  },
+  "schema": 1,
+  "seed_range": [
+    2900393,
+    2900394,
+    2900395,
+    2900396,
+    2900397,
+    2900398,
+    2900399,
+    2900400
+  ],
+  "session": "20261222T111744Z-1907936",
+  "state_schema": "is-shot-by-aligned-record-order-v1",
+  "task_commit": "555f7f00eeae4482dbe792ea7781df4387ba2663"
+}
