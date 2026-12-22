@@ -166,3 +166,6 @@ All13 compact reports reconciled;12 PASS6663 fights/45 unique roots/1532 actions
 
 ## 2026-12-22 — NIGHT031A IsShotBy
 Two saved mismatch frames have 7 and 2 differences exclusively in IsShotBy source-index list. No evidence yet that aligned edge records are equal. Read-only audit and six tests prepared; no new runs or acceptance changes.
+
+## 2026-12-22 — NIGHT031A result / NIGHT031B pilot
+Six tests passed server;13/14 archived discrepancy frames equal except IsShotBy order; 2900214 has additional differences. Narrow canonicalization diagnostic pilot retains raw evidence, replays all14 seeds width1/8, no label promotion. [Protocol](research/030-learning/NIGHT031B-canonical-pilot.md). No engine change or runtime claim.

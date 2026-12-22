@@ -111,3 +111,5 @@
 - NIGHT030 complete review:12 PASS/1 FAILED,6663 verified/6635 terminal,45 complete roots/1532 actions,7 accepted-batch quarantines plus2 last batch,6 Qwen accept/6 fallback. NIGHT031 branch reviewed, not merged; diagnose saved frames, fix accounting and cross-mode guard before bounded pilot. [Review](research/030-learning/NIGHT030-final-NIGHT031-review.md).
 
 - NIGHT031A saved mismatch diff: both last-batch cases differ only in IsShotBy source indices. Order-only hypothesis pending exact edge multiset audit; [diagnostic](research/030-learning/NIGHT031A-edge-diagnosis.md). No runtime change.
+
+- NIGHT031A server audit PASS:13/14 mismatch frames differ only in IsShotBy order, all aligned records equal; seed2900214 other fields differ. NIGHT031B narrow canonical workers/raw proof and matched width1/8 pilot prepared, tests/runtime pending. [Protocol](research/030-learning/NIGHT031B-canonical-pilot.md).
