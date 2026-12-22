@@ -175,3 +175,5 @@
 - CASTLE 0.1a: diagnostic proves one attacking action then defender initial reset failure, mirror stats equal. Fix initial connect and first-terminal acknowledgement protocol; four local helper tests pass, native rerun pending. [Fix](research/035-castle/CASTLE-001a-fix.md).
 
 - CASTLE 0.1a: both sides finished AF/AF, same terminal winner1/[0,24], but worker exit139; no accepted battles. 0.1b retains both envs, parks workers, adds fault diagnostics. Native rerun pending. [Fix](research/035-castle/CASTLE-001b-fix.md).
+
+- CASTLE 0.1b complete 6/6 dual control,360 decisions, RA4/4 vs AF. CASTLE 0.2 bounded G002 compatibility pilot prepared separately, no faction training or promotion. [Evidence/plan](research/035-castle/CASTLE-002-plan.md).

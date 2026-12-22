@@ -265,3 +265,6 @@ Archive SHA3813a157; both mirror armies and stats validated, first action follow
 
 ## 2026-12-22 — CASTLE 0.1b
 Report SHA e61ae297: seven tests pass, actual dual decision stream and matching terminal callbacks, exit139 after11.13s. Suspect secondary env destructor shutting down shared connector; lifetime correction and fault diagnostics prepared, no gate relaxation, zero accepted battles. Native validation pending.
+
+## 2026-12-22 — CASTLE 0.1b result / 0.2
+Report SHA1008a1b5,6/6 PASS,360 decisions,53.409s summed worker time, RA4/4 cross-policy wins on two seeds. Dual terminal/lifecycle checks pass per report. Prepare separate eight-battle G002 compatibility pilot with recorded scores and exact model hash, no faction training. Native 0.2 pending.
