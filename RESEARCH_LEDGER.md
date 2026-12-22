@@ -283,3 +283,6 @@ Report SHA989218f7. 111/111 terminal,7408 decisions,24 complete roots/19 hashes/
 
 ## 2026-12-22 — CASTLE 0.3c / NIGHT004
 Uploaded report SHA38a3ca5e. 221/221 PASS,14210 decisions,48 roots/38 hashes/253 action records. Independent compact checks passed, raw not audited. Opening WAIT7/8 wins vs3/8 original. Night adds movement-only stratum and bounded repeated eight-seed batches with atomic cursor, stop gates and evidence archives. No training/promotion; native integration pending.
+
+## 2026-12-22 — CASTLE SELFPLAY 0.5
+User requests actual neural self-play and overnight learning, not AF/RA collection alone. Separate Castle-only implementation with 396 audited bootstrap samples, four NumPy MLP specialists + learned coordinator, hash-disjoint training groups, frozen weights during battles, selected trajectory and controlled alternative labels, retrain between batches, checkpoint history and resume. Three synthetic tests and archived initial-graph feature calculation passed locally. No native run yet, no strength claim or promotion; active resurrection unsupported, interval labels not causal attribution. [Plan](research/035-castle/CASTLE-SELFPLAY005-plan.md).

@@ -187,3 +187,5 @@
 - CASTLE 0.3b PASS111/111,7408 decisions,24 roots/19 unique hashes/127 action records. Attacker opening WAIT4/4 vs RA baseline2/4, exploratory. 0.3c eight isolated lanes with preassigned AF/RA policy pairs prepared; no training yet. [Result/plan](research/035-castle/CASTLE-003c-plan.md).
 
 - CASTLE 0.3c PASS 221/221, 14210 decisions, 48 roots / 38 hashes, 253 action records. NIGHT 0.4 prepared: eight-seed batches, movement-only stratum, reserve/cursor, compact per-batch audit archives and morning summary. Native preflight pending. [Plan](research/035-castle/CASTLE-NIGHT004-plan.md).
+
+- CASTLE SELFPLAY 0.5 experimental neural night prepared: bootstrap 396 Castle action labels, four specialists + coordinator, both sides frozen neural weights, retrain after each accepted eight-lane batch. Three local synthetic tests passed (labels, train/restore, guard/selection); archived initial graph yields 882 features per action. Native integration pending; no claim of improvement or promotion. [Plan](research/035-castle/CASTLE-SELFPLAY005-plan.md).
