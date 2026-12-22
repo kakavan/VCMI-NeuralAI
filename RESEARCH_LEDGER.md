@@ -298,3 +298,6 @@ Report SHA f09ecf15:64/64 PASS,7921 decisions,16 roots/15 hashes/64 actions,8 co
 
 ## 2026-12-22 — CASTLE publication009
 008 startup confirmed generation6,4301 combined examples, Qwen ready; first batch started, outcomes pending. Add immutable GitHub report after each trained cycle and backfill existing trained entries; measured Qwen vs baseline and prior best, no claims of causal learning benefit. Two local tests pass, preserve 008 state and seed cursor.
+
+## 2026-12-23 — Qwen010 timeout correction
+Published192 battles/12960 decisions/1752 examples, generation9; Qwen0/3 accepted. Native log11710 prompt tokens in130.08s, generation8.75tok/s and cancellation after2000+ generated tokens at360s. Compact prompt, 1024 cap, 600s timeout; local payload test passed. Preserve previous checkpoints and publication. Server validation pending.

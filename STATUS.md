@@ -197,3 +197,5 @@
 - CASTLE AB007 first battle batch PASS64/64,7921 decisions,16 roots/64 actions; training not confirmed by battle report. AB008 adds Qwen choice of up to two extra verified alternatives and imports last committed trained 007 checkpoint. Native validation pending.
 
 - SELFPLAY008 started at generation6 (A2215/B2086 examples),21 tests pass,Qwen ready. Publication update009 prepared, preserves 008 state/cursor, automatic compact reports on research-results. Local Git test passed, server integration pending.
+
+- CASTLE Qwen010: GitHub publication works; 3 published cycles trained through G0009 but all Qwen requests timed out. Compact prompt, 1024 token cap, 600s timeout and explicit no-thinking request prepared; same state and weights, server validation pending.
