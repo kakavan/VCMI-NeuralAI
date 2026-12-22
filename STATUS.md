@@ -135,3 +135,5 @@
 - G001C prepared: dynamic native V15 ONNX export (attacker only), exact 196-decision/392-graph parity against G001B. Old trainer human-attacker role requires separate integration; no game/model changes yet. [Plan](research/031-learning/G001C-plan.md).
 
 - G001C ONNX_PARITY_COMPLETE:196 decisions/392 variants, max score difference4.77e-7, 440677 bytes, attacker-only. G001D PC staging and real trainer/loader audit next. [Result](research/031-learning/G001C-result-G001D.md). Native game test pending; no model promotion.
+
+- G001 PC model transfer PASS. Direct experimental B9 human-attacker vs G001-defender launcher prepared, isolated profile, local syntax/mock tests; native graphical match pending. Correct trained-side role integration remains open. [Plan](research/031-learning/G001D-direct-game.md).

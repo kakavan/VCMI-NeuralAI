@@ -202,3 +202,6 @@ Archived trainer/old V15 loader and pinned V15 ABI reviewed. Prepare attacker-on
 
 ## 2026-12-22 — G001C export complete
 Uploaded report SHA d12c5a90; ONNX SHA0f9b9300,196/196 decisions and392 variants matched per server; model bytes440677. Stage on primary PC via manual verified copy, inspect actual trainer and isolated attacker-role integration. No runtime game claim or weight changes. [Evidence](research/031-learning/G001C-result-G001D.md).
+
+## 2026-12-22 — G001D PC direct game
+Model transfer SHA matched. User requests direct launch; existing trainer forces human attacker, use explicitly experimental defender compatibility trial without metadata change or training import. Isolated MMAI config and log gates; local syntax/mock tests passed, real game pending.
