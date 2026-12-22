@@ -89,10 +89,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--root', type=Path, default=Path.home() / 'Projects/VCMI-NeuralAI')
     p.add_argument('--case', default='B9')
+    p.add_argument('--bin-dir', type=Path, help='Private trainer binary tree with compatible ONNX Runtime')
     a = p.parse_args()
     root = a.root.resolve()
     trainer_dir = root / 'trainer021'
     model = root / 'models/G001' / MODEL
+    binary_dir = a.bin_dir.resolve() if a.bin_dir else trainer_dir / 'bin'
+    require((binary_dir / 'vcmiclient').is_file() and (binary_dir / 'libvcmi.so').is_file(), 'trainer binaries missing')
     spec = importlib.util.spec_from_file_location('trainer021_original', trainer_dir / 'trainer.py')
     trainer = importlib.util.module_from_spec(spec)
     sys.path.insert(0, str(trainer_dir))
@@ -110,9 +113,9 @@ def main():
     print('G001_PROFILE_READY', config, flush=True)
     report = {'case': a.case, 'model_sha256': MODEL_SHA, 'human_side': 'attacker',
               'model_side': 'defender', 'trained_side': 'attacker', 'experimental': True,
-              'status': 'STARTING'}
+              'status': 'STARTING', 'binary_dir': str(binary_dir)}
     try:
-        proc = trainer.start(a.case, 'MMAI', attempt, cases=trainer_dir / 'cases', b=trainer_dir / 'bin')
+        proc = trainer.start(a.case, 'MMAI', attempt, cases=trainer_dir / 'cases', b=binary_dir)
         print('GAME_STARTED', proc.pid, 'log:', attempt / 'console.log', flush=True)
         seen_model = seen_fallback = False
         while proc.poll() is None:

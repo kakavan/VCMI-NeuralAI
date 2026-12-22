@@ -205,3 +205,6 @@ Uploaded report SHA d12c5a90; ONNX SHA0f9b9300,196/196 decisions and392 variants
 
 ## 2026-12-22 — G001D PC direct game
 Model transfer SHA matched. User requests direct launch; existing trainer forces human attacker, use explicitly experimental defender compatibility trial without metadata change or training import. Isolated MMAI config and log gates; local syntax/mock tests passed, real game pending.
+
+## 2026-12-22 — G001D.1 runtime compatibility
+First graphical launch failed at version preflight (ORT ABI VERS_1.29.0 missing). Prepare isolated runtime copy and actual symbol/version checks, no system downgrade. No battle executed.
