@@ -70,7 +70,11 @@ def main():
                 st=L.invoke(F.command(bwrap,data,slot,case,args),env,case/"process.log",timeout=360)
                 row=dict(st,seed=seed,left=left,right=right,status="FAILED");report["rows"].append(row)
                 F.dump(case/"supervisor.json",row)
-                require(st["returncode"]==0 and not any(st[k] for k in ("timeout","leftover_group","forced_cleanup","group_present_after_cleanup")),"dual worker failed: "+str(case))
+                if st["returncode"]!=0 or any(st[k] for k in ("timeout","leftover_group","forced_cleanup","group_present_after_cleanup")):
+                    row["worker_log_tail"]=(case/"process.log").read_text(errors="replace")[-12000:]
+                    F.dump(case/"supervisor.json",row)
+                    print(row["worker_log_tail"],flush=True)
+                    raise RuntimeError("dual worker failed: "+str(case))
                 p=case/"battle";rows=[json.loads(l) for l in (p/"decisions.jsonl").read_text().splitlines()]
                 ends={s:json.loads((p/f"terminal-{s}.json").read_text()) for s in (0,1)}
                 result=validate_records(rows,ends)
@@ -78,7 +82,13 @@ def main():
                     with gzip.open(p/f"graph-{r['turn']:04d}.json.gz","rb") as f:raw=f.read()
                     require(hashlib.sha256(raw).hexdigest()==r["graph_sha256"],"graph digest")
                     require(json.loads(raw)["active_action_ids"]==r["legal_ids"],"graph legality")
+                for side,end in ends.items():
+                    with gzip.open(p/f"terminal-{side}-graph.json.gz","rb") as f:raw=f.read()
+                    require(hashlib.sha256(raw).hexdigest()==end["graph_sha256"],"terminal graph digest")
+                    require(json.loads(raw)["active_action_ids"]==[],"terminal legal actions")
+                    require(end["values"][1-end["winner"]]==0,"loser retains army value")
                 saved=json.loads((p/"result.json").read_text())
+                require(saved["terminal_protocol"]=="initial_connect_observation_then_first_terminal_ack","terminal protocol")
                 require(all(saved[k]==v for k,v in result.items()),"worker result mismatch")
                 require(digest(slot/"Maps/gym/ml-mini.vmap")==sc["map_sha256"],"private map changed")
                 row.update(result,status="PASS",initial_graph_sha256=rows[0]["graph_sha256"])

@@ -10,6 +10,8 @@ import threading
 import traceback
 import numpy as np
 from vcmi_gym.envs.v15.vcmi_env import VcmiEnv
+from vcmi_gym.envs.v15.pyconnector import COMBAT_RESULTS, MAX_ROUNDS
+from castle_protocol import initial_observation, TerminalHandoff
 from tactical_policy028 import choose
 from castle_common import ROWS,cells,validate_initial,validate_records,POLICIES,require
 
@@ -32,16 +34,17 @@ def main():
     p.add_argument("--right",choices=POLICIES,required=True)
     a=p.parse_args()
     out=a.out;out.mkdir(exist_ok=False)
-    rows=[];ends={};lock=threading.Lock()
+    rows=[];lock=threading.Lock();handoff=TerminalHandoff()
     policies=(a.left,a.right)
     def values(env,obs):
         nodes=env.Player.decode_many(obs["nodes"]["Player"])
         return [int(x.ARMY_VALUE_NOW_REL0) for x in sorted(nodes,key=lambda x:x.BATTLE_SIDE)]
     def loop(env,side):
         try:
-            env.connect() # connects and resets once; do not call reset again
-            require(env.side==side,"wrong environment side")
-            obs=env.obs
+            print("CASTLE_CONNECT_BEGIN",side,flush=True)
+            obs=initial_observation(env)
+            require(env.connector.side==side,"wrong environment side")
+            print("CASTLE_CONNECT_OBSERVATION",side,flush=True)
             for n in range(1,501):
                 ids=[int(x) for x in obs["active_action_ids"]]
                 require(ids and len(ids)==len(set(ids)),"legal ids")
@@ -51,7 +54,8 @@ def main():
                 kind={i:int(v.ACTION_TYPE) for i,v in zip(ids,env.Action.decode_many(obs["nodes"]["Action"][ids]))}
                 require(set(kind.values())<=set(range(5)),"unexpected action type")
                 g=env.Global.decode_one(obs["nodes"]["Global"][0])
-                text=env.render()
+                require(g.BATTLE_WINNER==COMBAT_RESULTS['NONE'] and g.BATTLE_ROUND<MAX_ROUNDS,'unexpected terminal before action')
+                text=env.connector.render()
                 payload=encoded(obs)
                 action=choose(obs,ids,kind,policies[side],a.seed,n)
                 row={"side":side,"local_step":n,"round":int(g.BATTLE_ROUND),"policy":policies[side],
@@ -68,15 +72,34 @@ def main():
                         f.write(encoded(row).decode()+"\n");f.flush();os.fsync(f.fileno())
                     rows.append(row)
                     if len(rows)==1 or len(rows)%20==0:print("CASTLE_TURN",len(rows),"side",side,"round",row["round"],flush=True)
-                obs,r,term,trunc,info=env.step(action)
+                obs=env.filter_obs(env.connector.step(action))
+                final=env.Global.decode_one(obs["nodes"]["Global"][0])
+                term=final.BATTLE_WINNER!=COMBAT_RESULTS["NONE"]
+                trunc=final.BATTLE_ROUND>=MAX_ROUNDS
                 if term or trunc:
-                    final=env.Global.decode_one(obs["nodes"]["Global"][0])
+                    require(term and not trunc and final.BATTLE_WINNER in (0,1),"not a normal terminal battle")
+                    require(len(obs["active_action_ids"])==0,"terminal legal actions")
+                    raw=encoded(obs)
                     end={"side":side,"steps":n,"terminal":bool(term),"truncated":bool(trunc),
-                         "winner":int(final.BATTLE_WINNER),"values":values(env,obs)}
-                    with lock:
-                        ends[side]=end
-                        (out/f"terminal-{side}.json").write_bytes(encoded(end)+b"\n")
-                        with gzip.open(out/f"terminal-{side}-graph.json.gz","wb") as f:f.write(encoded(obs))
+                         "winner":int(final.BATTLE_WINNER),"round":int(final.BATTLE_ROUND),"values":values(env,obs),
+                         "graph_sha256":hashlib.sha256(raw).hexdigest()}
+                    require(end["values"][1-end["winner"]]==0,"loser retains army value; reject retreat-like outcome")
+                    def persist():
+                        gp=out/f"terminal-{side}-graph.json.gz"
+                        with gzip.open(gp,"xb") as f:f.write(raw)
+                        with gp.open("rb") as f:os.fsync(f.fileno())
+                        with (out/f"terminal-{side}.json").open("xb") as f:
+                            f.write(encoded(end)+b"\n");f.flush();os.fsync(f.fileno())
+                    first=handoff.record(side,end,persist)
+                    print("CASTLE_TERMINAL",side,end["winner"],end["values"],"first",first,flush=True)
+                    if first:
+                        # BAI::battleEnd requires ACTION_RESET to release the first
+                        # terminal callback. This is NOT a reset of an active battle.
+                        # It blocks until a later observation; the process exits as
+                        # soon as both terminal snapshots have been persisted.
+                        print("CASTLE_TERMINAL_ACK",side,flush=True)
+                        env.connector.reset()
+                        raise RuntimeError("terminal acknowledgement unexpectedly returned")
                     return
             raise RuntimeError("side step limit")
         except BaseException:
@@ -94,12 +117,16 @@ def main():
         except BaseException:
             traceback.print_exc();os._exit(1)
     thread=threading.Thread(target=second,daemon=True);thread.start()
-    loop(main_env,0)
-    thread.join(timeout=120)
-    require(not thread.is_alive(),"second side did not finish")
-    report=validate_records(rows,ends)
+    threading.Thread(target=loop,args=(main_env,0),daemon=True).start()
+    require(handoff.done.wait(timeout=300),"both terminal callbacks not received")
+    report=validate_records(rows,handoff.ends)
+    report["terminal_protocol"]="initial_connect_observation_then_first_terminal_ack"
     report.update(seed=a.seed,policies=list(policies),status="DUAL_CONTROL_COMPLETE",training=False)
-    (out/"result.json").write_bytes(encoded(report)+b"\n")
+    with (out/"result.json").open("xb") as f:
+        f.write(encoded(report)+b"\n");f.flush();os.fsync(f.fileno())
+    fd=os.open(out,os.O_RDONLY | os.O_DIRECTORY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
     print("CASTLE_DUAL_RESULT",encoded(report).decode(),flush=True)
     os._exit(0) # native teardown boundary already used in previous pilots
 

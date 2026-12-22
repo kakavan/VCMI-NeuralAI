@@ -171,3 +171,5 @@
 - CASTLE 0.1 faction-specific mirror pilot prepared: seven upgraded stacks 100/70/50/30/20/10/5, static knowledge14 creatures, actual OTHER_ENV dual control probe with two non-neural reference policies. Native validation pending; no training or existing data changes. [Plan](research/035-castle/CASTLE-001-plan.md).
 
 - CASTLE 0.1 first native attempt FAILED: 3 synthetic tests pass, first AF/AF worker exit1 after61.26s, no accepted battles; exact process.log needed. Original data unchanged per report. [Evidence](research/035-castle/CASTLE-001-first-failure.md).
+
+- CASTLE 0.1a: diagnostic proves one attacking action then defender initial reset failure, mirror stats equal. Fix initial connect and first-terminal acknowledgement protocol; four local helper tests pass, native rerun pending. [Fix](research/035-castle/CASTLE-001a-fix.md).

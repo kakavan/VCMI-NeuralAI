@@ -259,3 +259,6 @@ New faction-specific direction: fixed 285 creatures per side, all seven levels, 
 
 ## 2026-12-22 — CASTLE 0.1 first native failure
 Report SHA7fcdc8ca, first AF/AF worker exit1, external timeout false, no orphan processes; original data unchanged per report. Three synthetic tests pass. Underlying exception unavailable; request process.log before changes. No promotion or training.
+
+## 2026-12-22 — CASTLE 0.1a
+Archive SHA3813a157; both mirror armies and stats validated, first action followed by invalid retreat-like terminal500/464. Defender connect calls reset, native active reset retreats. Correct raw initial connect and terminal handoff, preserve all data. Four synthetic protocol tests passed, native rerun pending.
