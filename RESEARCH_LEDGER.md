@@ -274,3 +274,6 @@ Report SHA e30c50c4,8 tests pass,RA/RA PASS74 decisions; G002/G002 startup fails
 
 ## 2026-12-22 — CASTLE 0.2a / 0.3
 Report SHA6d627706:8/8 PASS,469 decisions,203 neural,RA4/4 cross-policy wins. Prepare dual replay with full canonical controls and per-side forced alternatives, interval/terminal labels; three helper tests pass, native integration pending. Preserve separate compatibility and faction data, no training/promotion.
+
+## 2026-12-22 — CASTLE 0.3 result / 0.3b
+Report SHA4a006224:16/16 PASS,1119 decisions,4 roots/3 hashes/16 action records; initial defender WAIT reverses defeat on both seeds, exploratory. No SHOOT/DEFEND labels. Prepare four independent replay lanes with opening/shoot/later strata and class-balanced candidates. Two local selector tests pass; new runner native validation pending, training_eligible false.

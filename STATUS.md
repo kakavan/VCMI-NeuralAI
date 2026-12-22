@@ -181,3 +181,5 @@
 - CASTLE 0.2 first control PASS (74 decisions), G002 startup failed: NumPy absent in learning venv. 0.2a uses existing export venv and requires offline parity on all74 control graphs before native launch. Server rerun pending.
 
 - CASTLE 0.2a PASS8/8,469 decisions,203 G002; RA4/4 vs G002. 0.3 bounded dual replay pilot prepared on fresh Castle mirror seeds, initial RA control, no training yet. [Result/plan](research/035-castle/CASTLE-003-plan.md).
+
+- CASTLE 0.3 PASS16/16,1119 decisions,4 roots (3 unique graphs),16 action records. WAIT promising on two seeds, no training. 0.3b four isolated stratified collection lanes prepared, native validation pending. [Evidence/plan](research/035-castle/CASTLE-003b-plan.md).
