@@ -211,3 +211,6 @@ First graphical launch failed at version preflight (ORT ABI VERS_1.29.0 missing)
 
 ## 2026-12-22 — G001D.2 rebuild
 PC cached runtime search stopped; user authorized rebuild. Copy exact patched trainer source from mounted server and preserve Git identity; compile on PC with installed ORT1.32, isolated build and direct B9 launch. No native success yet.
+
+## 2026-12-22 — G001D.3
+PC compilation reached662/662. MMAI OBJECT is bundled into facade at 5f7a0bc; correct post-build gate, verify actual link inputs and ORT dependency before game. No native match yet.

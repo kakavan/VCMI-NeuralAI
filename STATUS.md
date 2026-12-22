@@ -141,3 +141,5 @@
 - G001D launch blocked before game by missing ONNX Runtime VERS_1.29.0. Private runtime launcher prepared; no system package changes, no native game evidence yet.
 
 - G001D.1 compatible runtime search did not succeed on PC (ORT1.32.0-1). User approved isolated trainer021 rebuild against installed libraries; auto launch after dependency/version gates, actual build pending.
+
+- G001D.2 PC build completed 662/662; incorrect standalone MMAI file check blocked launch. G001D.3 corrects integrated libvcmi.so checks, no rebuild required for existing binary.

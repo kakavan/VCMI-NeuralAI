@@ -116,13 +116,18 @@ BIN="$BUILD/bin"
 test -x "$BIN/vcmiclient"
 test -x "$BIN/vcmiserver"
 test -f "$BIN/libvcmi.so"
-test -f "$BIN/AI/libMMAI.so"
+# At 5f7a0bc MMAI is an OBJECT library linked into libvcmi.so.
+grep -Fx 'ENABLE_MMAI:BOOL=ON' "$BUILD/CMakeCache.txt"
+ninja -C "$BUILD" -t query bin/libvcmi.so > "$DEST/libvcmi-link-inputs.txt"
+grep -F 'AI/MMAI/CMakeFiles/MMAI.dir/BAI/v15/nn_model_v15.cpp.o' "$DEST/libvcmi-link-inputs.txt"
+readelf -d "$BIN/libvcmi.so" > "$DEST/libvcmi-dynamic.txt"
+grep -F 'libonnxruntime.so' "$DEST/libvcmi-dynamic.txt"
 
 echo "===== CHECK FRESH BINARIES ====="
 (
     cd "$BIN"
     export LD_LIBRARY_PATH="$BIN:$BIN/AI"
-    for FILE in ./vcmiclient ./vcmiserver ./libvcmi.so ./AI/libMMAI.so; do
+    for FILE in ./vcmiclient ./vcmiserver ./libvcmi.so; do
         echo "Dependencies: $FILE"
         ldd "$FILE" > "$DEST/$(basename "$FILE").ldd"
         cat "$DEST/$(basename "$FILE").ldd"
