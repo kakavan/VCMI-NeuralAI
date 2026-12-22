@@ -160,3 +160,6 @@ User requests own/early damage and initiative/priority target statistics. R3 ret
 
 ## 2026-12-22 — NIGHT030 first batch PASS
 531 terminal,8542 decisions,3 roots/130 actions,10 SHOOT. Two isolated divergences incl full-control. Exploratory own loss −21.99pp with same enemy100%, enemy gain+9.86pp with same own100% in separate root. No validation roots; no causal claim. Qwen12/16 8.86 tok/s, no proven speedup. [Evidence](research/030-learning/NIGHT030-first-batch.md).
+
+## 2026-12-22 — NIGHT030 final review and NIGHT031 proposal
+All13 compact reports reconciled;12 PASS6663 fights/45 unique roots/1532 actions. Failed final retaliation batch2/4 selected quarantined, no worker crashes, not causal proof. NIGHT031 isolation useful but accounting and cross-mode repeatability checks require revision; inspect saved frames first. Qwen6 fallback of12. [Review](research/030-learning/NIGHT030-final-NIGHT031-review.md). No code change or promotion.
