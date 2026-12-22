@@ -169,3 +169,6 @@ Two saved mismatch frames have 7 and 2 differences exclusively in IsShotBy sourc
 
 ## 2026-12-22 — NIGHT031A result / NIGHT031B pilot
 Six tests passed server;13/14 archived discrepancy frames equal except IsShotBy order; 2900214 has additional differences. Narrow canonicalization diagnostic pilot retains raw evidence, replays all14 seeds width1/8, no label promotion. [Protocol](research/030-learning/NIGHT031B-canonical-pilot.md). No engine change or runtime claim.
+
+## 2026-12-22 — NIGHT031B replay audit
+Report SHA59c98704: 24/26 known order-only cases pass plus2/2 seed2900214, 68 terminal/69 attempts. Seed2900022 reward71 vs68 at transition13; strict full pilot criterion not met. Keep narrow canonicalization, retain real quarantine; 031C read-only diagnosis. [Details](research/030-learning/NIGHT031B-result-NIGHT031C-plan.md).

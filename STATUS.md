@@ -113,3 +113,5 @@
 - NIGHT031A saved mismatch diff: both last-batch cases differ only in IsShotBy source indices. Order-only hypothesis pending exact edge multiset audit; [diagnostic](research/030-learning/NIGHT031A-edge-diagnosis.md). No runtime change.
 
 - NIGHT031A server audit PASS:13/14 mismatch frames differ only in IsShotBy order, all aligned records equal; seed2900214 other fields differ. NIGHT031B narrow canonical workers/raw proof and matched width1/8 pilot prepared, tests/runtime pending. [Protocol](research/030-learning/NIGHT031B-canonical-pilot.md).
+
+- NIGHT031B 26/28 scenario PASS, 68 terminal/69 jobs,1727 frames (1277 reordered); remaining seed2900022 genuine reward divergence at step13 in both execution modes. Read-only 031C saved-frame comparison prepared; no new runner or weights. [Result](research/030-learning/NIGHT031B-result-NIGHT031C-plan.md).
