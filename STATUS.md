@@ -133,3 +133,5 @@
 - G001B native pilot completed:26/26 terminal,527 decisions,2/2 exact G001 repeats,8 matched seed groups. G001 wins2/8, enemy60.58 own93.13 vs RA73.05/86.87; no promotion. Normal game integration pending. Resume NIGHT031D CPU4. [Result](research/031-learning/G001B-result.md).
 
 - G001C prepared: dynamic native V15 ONNX export (attacker only), exact 196-decision/392-graph parity against G001B. Old trainer human-attacker role requires separate integration; no game/model changes yet. [Plan](research/031-learning/G001C-plan.md).
+
+- G001C ONNX_PARITY_COMPLETE:196 decisions/392 variants, max score difference4.77e-7, 440677 bytes, attacker-only. G001D PC staging and real trainer/loader audit next. [Result](research/031-learning/G001C-result-G001D.md). Native game test pending; no model promotion.

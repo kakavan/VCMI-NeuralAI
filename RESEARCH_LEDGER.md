@@ -199,3 +199,6 @@ Report SHA e689c42c;26 terminal,527 decisions,553 frames,196 G001 decisions incl
 
 ## 2026-12-22 — G001C export preparation
 Archived trainer/old V15 loader and pinned V15 ABI reviewed. Prepare attacker-only ONNX, exact recorded-decision parity before native loading; no defender or game compatibility claim, no code installed in game. Local ONNX deps unavailable, server validation pending. [Protocol](research/031-learning/G001C-plan.md).
+
+## 2026-12-22 — G001C export complete
+Uploaded report SHA d12c5a90; ONNX SHA0f9b9300,196/196 decisions and392 variants matched per server; model bytes440677. Stage on primary PC via manual verified copy, inspect actual trainer and isolated attacker-role integration. No runtime game claim or weight changes. [Evidence](research/031-learning/G001C-result-G001D.md).
