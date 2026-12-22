@@ -223,3 +223,6 @@ Archive SHA7503c58d; B9 exact historical start packet. Human win with4 skeleton 
 
 ## 2026-12-22 — G001D.6 B10 and evidence archive
 B10 report SHA e6bf2235,7 decisions, no logged fallback; shooter choice concern awaiting trace/legal evidence. Archive helper verified locally with B9; automatic per-game packing and exact report hash recovery. No rebuild or model change.
+
+## 2026-12-22 — G001D.7 B10/B11 human tactical audit
+Both archive manifests verified, human wins, exact packets. B10 full-stack magog melee costly, actual shot legality unknown. B11 positive four consecutive attacks/16 skeletons killed, costly20 hobgoblins lost; record user speed/initiative insight and matched controls. No training labels, model/collector unchanged. [Evidence](research/031-learning/G001D-human-B10-B11-analysis.md).
