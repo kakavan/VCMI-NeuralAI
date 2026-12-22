@@ -268,3 +268,6 @@ Report SHA e61ae297: seven tests pass, actual dual decision stream and matching 
 
 ## 2026-12-22 — CASTLE 0.1b result / 0.2
 Report SHA1008a1b5,6/6 PASS,360 decisions,53.409s summed worker time, RA4/4 cross-policy wins on two seeds. Dual terminal/lifecycle checks pass per report. Prepare separate eight-battle G002 compatibility pilot with recorded scores and exact model hash, no faction training. Native 0.2 pending.
+
+## 2026-12-22 — CASTLE 0.2a
+Report SHA e30c50c4,8 tests pass,RA/RA PASS74 decisions; G002/G002 startup fails missing NumPy, zero neural decisions. Switch to proven export venv and preflight74 archived control states both sides. No model or engine changes. Native validation pending.

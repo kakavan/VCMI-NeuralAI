@@ -18,6 +18,7 @@ AUDIT=HERE.parent/"026-gym-audit"
 sys.path.insert(0,str(AUDIT))
 from castle_common import scenario,make_map,validate_records,require,KNOWLEDGE
 from castle_bridge002 import MODEL_SHA,validate_prediction
+from castle_preflight002 import preflight
 from lesson_maps029 import BASE_SHA,private_map_dir,digest
 def module(name,file):
     spec=importlib.util.spec_from_file_location(name,AUDIT/file)
@@ -37,18 +38,21 @@ def main():
     bwrap=shutil.which("bwrap");require(bwrap is not None,"bubblewrap missing")
     models=[p for p in (root/"data/learning031").glob("G002-*/G002.pt") if digest(p)==MODEL_SHA]
     require(len(models)==1,"exact G002 checkpoint")
-    model=models[0];learning=root/"programs/vcmi-learning029/venv313/bin/python"
+    model=models[0];learning=root/"programs/vcmi-export-g001/venv313/bin/python"
     require(learning.is_file(),"learning python")
     base=root/"data/factions/castle/compatibility";base.mkdir(parents=True,exist_ok=True)
     with (lab/"026C.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        out=base/("CASTLE-002-"+time.strftime("%Y%m%dT%H%M%SZ",time.gmtime())+"-"+str(os.getpid()))
+        out=base/("CASTLE-002a-"+time.strftime("%Y%m%dT%H%M%SZ",time.gmtime())+"-"+str(os.getpid()))
         out.mkdir()
         original=F.inventory(data)
         report={"schema":1,"experiment":"CASTLE-0.2","faction":"castle","status":"FAILED","training":False,"model_sha256":MODEL_SHA,"faction_training_eligible":False,
                 "task_commit":subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip(),"rows":[]}
         rc=1
         try:
+            report["neural_preflight"]=preflight(root,learning,model)
+            F.dump(out/"progress.json",report)
+            print("CASTLE_NEURAL_PREFLIGHT_PASS",report["neural_preflight"],flush=True)
             require(shutil.disk_usage(out).free>100*1024**3+sum(x.get("size",0) for x in original.values()),"disk reserve")
             slot=out/"private-data"
             subprocess.run(["cp","-a","--reflink=auto",str(data),str(slot)],check=True)

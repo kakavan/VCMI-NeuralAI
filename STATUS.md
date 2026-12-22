@@ -177,3 +177,5 @@
 - CASTLE 0.1a: both sides finished AF/AF, same terminal winner1/[0,24], but worker exit139; no accepted battles. 0.1b retains both envs, parks workers, adds fault diagnostics. Native rerun pending. [Fix](research/035-castle/CASTLE-001b-fix.md).
 
 - CASTLE 0.1b complete 6/6 dual control,360 decisions, RA4/4 vs AF. CASTLE 0.2 bounded G002 compatibility pilot prepared separately, no faction training or promotion. [Evidence/plan](research/035-castle/CASTLE-002-plan.md).
+
+- CASTLE 0.2 first control PASS (74 decisions), G002 startup failed: NumPy absent in learning venv. 0.2a uses existing export venv and requires offline parity on all74 control graphs before native launch. Server rerun pending.
