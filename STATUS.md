@@ -153,3 +153,5 @@
 - B10/B11 human archives verified. B10 human loss1432/10865, G001 4 SHOOT/3 AMOVE; B11 human loss1708/8431, G001 four consecutive attacks killed16 skeletons, lost20 hobgoblins in exchange. Speed/initiative curriculum proposed, not implemented. [Analysis](research/031-learning/G001D-human-B10-B11-analysis.md).
 
 - G002 frozen snapshot bfc45908:49 accepted batches,22664 verified fights,181 roots/5251 actions before dedup. Ranking-focused training prepared, G001 comparator, no runtime result yet. T11 movement and paired mirror-army policy comparisons proposed. [Plan](research/031-learning/G002-plan.md).
+
+- G002 offline training complete:181 unique positions,34 validation, enemy71.59 own84.80 regret3.37 vs G00169.95/86.06/5.01; later13 only +0.09pp enemy. No promotion. G002C export prepared (573 graph comparisons), runtime pending. [Result](research/031-learning/G002-result.md).

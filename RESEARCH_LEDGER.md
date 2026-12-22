@@ -232,3 +232,6 @@ User speed/slow-stack mutual support hypothesis grounded in FizMiG text and B11 
 
 ## 2026-12-22 — G002 preparation and mirror proposal
 Published coverage 49 batches/22664 verified fights/181 roots/5251 actions/21004 outcomes. Train same graph schema with within-root ranking and exact G001 comparator, frozen snapshot bfc45908. Ranking helper smoke passed, native training pending. T11 movement and mirror armies with swapped sides planned, no collector changes.
+
+## 2026-12-22 — G002 offline result
+Report SHA a94135d3,181 positions,5251 actions,21004 rollouts,60 epochs,155.953s. Validation G002 +1.64pp enemy/-1.26pp own vs G001,8/17/9 enemy; later13 nearly tied, single large gain influences mean. No full battle or promotion. Prepare V15 parity export; T11/MIRROR pending.
