@@ -1,0 +1,1096 @@
+{
+  "accepted_session_totals": {
+    "accepted_tempo_battles": 12961,
+    "batches": 9,
+    "battles": 12961,
+    "complete_roots": 69,
+    "decisions": 200695,
+    "labeled_actions": 3205,
+    "quarantined_verified_battles": 0,
+    "terminal": 12961
+  },
+  "batch_id": "batch-000009",
+  "coverage": {
+    "night032": {
+      "initiative": {
+        "actions": 381,
+        "batches": 1,
+        "battles": 1540,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 23.031350109082865,
+          "roots": 8
+        },
+        "quarantined": 0,
+        "roots": 8,
+        "types": [
+          8,
+          8,
+          359,
+          6,
+          0
+        ]
+      },
+      "mirror": {
+        "actions": 690,
+        "batches": 2,
+        "battles": 2792,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 153.84999999999997,
+          "roots": 16
+        },
+        "quarantined": 0,
+        "roots": 16,
+        "types": [
+          16,
+          16,
+          652,
+          6,
+          0
+        ]
+      },
+      "movement": {
+        "actions": 669,
+        "batches": 2,
+        "battles": 2708,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 120.54999999999998,
+          "roots": 16
+        },
+        "quarantined": 0,
+        "roots": 16,
+        "types": [
+          16,
+          16,
+          617,
+          20,
+          0
+        ]
+      },
+      "shoot": {
+        "actions": 805,
+        "batches": 2,
+        "battles": 3252,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 158.15,
+          "roots": 16
+        },
+        "quarantined": 0,
+        "roots": 16,
+        "types": [
+          16,
+          16,
+          718,
+          11,
+          44
+        ]
+      },
+      "support": {
+        "actions": 660,
+        "batches": 2,
+        "battles": 2669,
+        "excluded": 3,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 21.510219899632364,
+          "roots": 13
+        },
+        "quarantined": 0,
+        "roots": 13,
+        "types": [
+          13,
+          13,
+          618,
+          16,
+          0
+        ]
+      }
+    },
+    "prior": {}
+  },
+  "elapsed_seconds": 897.4596881531179,
+  "experiment": "NIGHT032",
+  "facts": {
+    "accepted_tempo_battles": 1620,
+    "accepted_training_actions": 401,
+    "accepted_training_roots": 8,
+    "action_types": {
+      "0": 8,
+      "1": 8,
+      "2": 358,
+      "3": 5,
+      "4": 22
+    },
+    "attempted": 1620,
+    "battles": 1620,
+    "complete_roots": 8,
+    "decisions": 29522,
+    "excluded": 0,
+    "frames": 31142,
+    "labeled_actions": 401,
+    "lanes": [
+      {
+        "battles": 226,
+        "initial": "1ce7d304ea1bfc5d9b5efe452f55a4dfb61f97e90d7e4823c078d40d8e129c7a",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 51,
+            "3": 0,
+            "4": 3
+          },
+          "baseline_action": 372,
+          "complete": true,
+          "id": "N3200065",
+          "initial_sha256": "1ce7d304ea1bfc5d9b5efe452f55a4dfb61f97e90d7e4823c078d40d8e129c7a",
+          "label_sha256": "9baa5e2578c08649e349b3af95dc87412d390df9560afadb151bcf7c49c34761",
+          "legal_actions": 56,
+          "reference_fingerprint": "382653cc62596aa27010558073e3521bea28a5844edbe0b5aa08afa88cdfc4c2",
+          "seed": 3200065,
+          "split": "development",
+          "state_sha256": "7bd19b5917e346b04506b700a8f278631f72f76bbe00b73c89f02ac4bbd42ca5",
+          "step": 5,
+          "target": 0,
+          "terminal_rollouts": 224
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 36,
+                "type": "core:marksman"
+              },
+              {
+                "amount": 41,
+                "type": "core:pikeman"
+              },
+              {
+                "amount": 10,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 36,
+                "type": "core:marksman"
+              },
+              {
+                "amount": 41,
+                "type": "core:pikeman"
+              },
+              {
+                "amount": 10,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-0",
+          "map_sha256": "2127243f30c3ebb1947ad781f0352317828fdb9d7a8542dede7d8308cf53511e",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200065,
+          "split": "development",
+          "variant": 0
+        },
+        "seed": 3200065,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 226
+      },
+      {
+        "battles": 218,
+        "initial": "b6830360f05014391f0fa4bbc2613240ef39b68ad5c36e80920ea0efbe9f0b60",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 49,
+            "3": 0,
+            "4": 3
+          },
+          "baseline_action": 343,
+          "complete": true,
+          "id": "N3200066",
+          "initial_sha256": "b6830360f05014391f0fa4bbc2613240ef39b68ad5c36e80920ea0efbe9f0b60",
+          "label_sha256": "0d787c93ed97ccf79634642edd7ad6bd49738e1bf3053ce158b65c83b0d3a908",
+          "legal_actions": 54,
+          "reference_fingerprint": "195afda6e5ec5083ddd80a85388e1ebc406105c83cf30f3d7a11822323a03b62",
+          "seed": 3200066,
+          "split": "development",
+          "state_sha256": "31dbf4b6298ae99d9058c9808bdd25e33d55c7c3c75e2eb5079feab66813e181",
+          "step": 2,
+          "target": 0,
+          "terminal_rollouts": 216
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 37,
+                "type": "core:marksman"
+              },
+              {
+                "amount": 42,
+                "type": "core:pikeman"
+              },
+              {
+                "amount": 10,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 37,
+                "type": "core:marksman"
+              },
+              {
+                "amount": 42,
+                "type": "core:pikeman"
+              },
+              {
+                "amount": 10,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-0",
+          "map_sha256": "ad154e4ee9e1133ad932572c18ca55bd73d581a4600e9354fe53ec5e9a108562",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200066,
+          "split": "development",
+          "variant": 0
+        },
+        "seed": 3200066,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 218
+      },
+      {
+        "battles": 222,
+        "initial": "95b19125f07546b91d54ced46c1eac9c49a08d1af725280ef51c576f9b49e447",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 50,
+            "3": 0,
+            "4": 3
+          },
+          "baseline_action": 291,
+          "complete": true,
+          "id": "N3200067",
+          "initial_sha256": "95b19125f07546b91d54ced46c1eac9c49a08d1af725280ef51c576f9b49e447",
+          "label_sha256": "79e3d7c569b69f7f18b777b6338993b5f742ecc59d8bf66ce67d7e29b249b189",
+          "legal_actions": 55,
+          "reference_fingerprint": "847343785d395b53c574583812d2f7ce3a07e59e2053ce5dfdab2332e5f26178",
+          "seed": 3200067,
+          "split": "development",
+          "state_sha256": "95b19125f07546b91d54ced46c1eac9c49a08d1af725280ef51c576f9b49e447",
+          "step": 1,
+          "target": 0,
+          "terminal_rollouts": 220
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 38,
+                "type": "core:woodElf"
+              },
+              {
+                "amount": 43,
+                "type": "core:swordsman"
+              },
+              {
+                "amount": 10,
+                "type": "core:harpy"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 38,
+                "type": "core:woodElf"
+              },
+              {
+                "amount": 43,
+                "type": "core:swordsman"
+              },
+              {
+                "amount": 10,
+                "type": "core:harpy"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-1",
+          "map_sha256": "1b48810006fd57325bc975dca5cbe03bee4a898de328f8e445690a495599e116",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200067,
+          "split": "development",
+          "variant": 1
+        },
+        "seed": 3200067,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 222
+      },
+      {
+        "battles": 230,
+        "initial": "bc54fb4838fcf3b41d6c20fa75e64cd75e3b3f583b7d22fcd3532f97942544f1",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 52,
+            "3": 0,
+            "4": 3
+          },
+          "baseline_action": 322,
+          "complete": true,
+          "id": "N3200068",
+          "initial_sha256": "bc54fb4838fcf3b41d6c20fa75e64cd75e3b3f583b7d22fcd3532f97942544f1",
+          "label_sha256": "37125086113c58de53da668fb9fb8b478514b28ba359223f4377b654ebc603e0",
+          "legal_actions": 57,
+          "reference_fingerprint": "3214a6ddf79beabbb86d82999fdd5c2fcf2b1fa8178194581076d4a4751d5b74",
+          "seed": 3200068,
+          "split": "development",
+          "state_sha256": "5c3469e6b11abb3c360c92f49d2aa6a11c89dcdeaed50c5827a37632a2127495",
+          "step": 4,
+          "target": 0,
+          "terminal_rollouts": 228
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 39,
+                "type": "core:woodElf"
+              },
+              {
+                "amount": 44,
+                "type": "core:swordsman"
+              },
+              {
+                "amount": 10,
+                "type": "core:harpy"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 39,
+                "type": "core:woodElf"
+              },
+              {
+                "amount": 44,
+                "type": "core:swordsman"
+              },
+              {
+                "amount": 10,
+                "type": "core:harpy"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-1",
+          "map_sha256": "1a10864bdbab561d397ec50b4ea77aa79a9f4251d375da5675aaaa3c6d4145d9",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200068,
+          "split": "development",
+          "variant": 1
+        },
+        "seed": 3200068,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 230
+      },
+      {
+        "battles": 134,
+        "initial": "f1a20b400333d3d52b771378e7015cd68aed123f29eb8d3ad98732f3e7984ad9",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 29,
+            "3": 0,
+            "4": 2
+          },
+          "baseline_action": 186,
+          "complete": true,
+          "id": "N3200069",
+          "initial_sha256": "f1a20b400333d3d52b771378e7015cd68aed123f29eb8d3ad98732f3e7984ad9",
+          "label_sha256": "163098547531cb49e8b114d19aa906735c370e68b23b2c218f0e0842e283ed87",
+          "legal_actions": 33,
+          "reference_fingerprint": "02b269b427a96c89b7327e89057b0c7e68fe2ff2b6f7506a610734fbde7b4b50",
+          "seed": 3200069,
+          "split": "development",
+          "state_sha256": "8658e781eec34c5fd3d7b4fb57682b4bdb0b09500d00c25057154b0525f34fea",
+          "step": 8,
+          "target": 0,
+          "terminal_rollouts": 132
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 40,
+                "type": "core:gog"
+              },
+              {
+                "amount": 45,
+                "type": "core:halberdier"
+              },
+              {
+                "amount": 10,
+                "type": "core:obsidianGargoyle"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 40,
+                "type": "core:gog"
+              },
+              {
+                "amount": 45,
+                "type": "core:halberdier"
+              },
+              {
+                "amount": 10,
+                "type": "core:obsidianGargoyle"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-2",
+          "map_sha256": "28205afb6675baa7916dc135bd7b28ffb078ed90a27fc161c03c99cf9c377bdb",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200069,
+          "split": "development",
+          "variant": 2
+        },
+        "seed": 3200069,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 134
+      },
+      {
+        "battles": 130,
+        "initial": "ee732ed457b0309f2843b5384d25d315fb5b07337c36f4bda15e440ac03ef84c",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 27,
+            "3": 0,
+            "4": 3
+          },
+          "baseline_action": 442,
+          "complete": true,
+          "id": "N3200070",
+          "initial_sha256": "ee732ed457b0309f2843b5384d25d315fb5b07337c36f4bda15e440ac03ef84c",
+          "label_sha256": "9f70b1246afe571125f3ebfcb851542d202b9d0238b39332c90ae7623a3c22c0",
+          "legal_actions": 32,
+          "reference_fingerprint": "83c0fec473845409d06a90a5584d0c6951217bd7aae95183da2003778acdba95",
+          "seed": 3200070,
+          "split": "development",
+          "state_sha256": "6405082a4fbb468296d7d14dffa20f8547306dec2009383d2df7000fb92d4801",
+          "step": 3,
+          "target": 0,
+          "terminal_rollouts": 128
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 18,
+                "type": "core:gog"
+              },
+              {
+                "amount": 23,
+                "type": "core:halberdier"
+              },
+              {
+                "amount": 11,
+                "type": "core:obsidianGargoyle"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 18,
+                "type": "core:gog"
+              },
+              {
+                "amount": 23,
+                "type": "core:halberdier"
+              },
+              {
+                "amount": 11,
+                "type": "core:obsidianGargoyle"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-2",
+          "map_sha256": "1405743dd440c1cbf3a82ca3d61b01507a581f1c8aa1372fb1c6538d912ab9d3",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200070,
+          "split": "development",
+          "variant": 2
+        },
+        "seed": 3200070,
+        "selected_root": true,
+        "split": "development",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 130
+      },
+      {
+        "battles": 238,
+        "initial": "dcee93c52d6083aebd4ccbdbfb14cb08d1b06c05d3032e8a63fe18079fb62ae5",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 49,
+            "3": 5,
+            "4": 3
+          },
+          "baseline_action": 411,
+          "complete": true,
+          "id": "N3200071",
+          "initial_sha256": "dcee93c52d6083aebd4ccbdbfb14cb08d1b06c05d3032e8a63fe18079fb62ae5",
+          "label_sha256": "da983321a6e69e00448f76ed2ec7f53982db4e4bd5918c3855e3a2f2e4760f5a",
+          "legal_actions": 59,
+          "reference_fingerprint": "0b6b8f9f75b248fb6f8245054d92ef855ceb91e7425f20c7e82ffb9f0caf681e",
+          "seed": 3200071,
+          "split": "validation",
+          "state_sha256": "369f0223438142f16f8567560efad352b5e55c40d698dda77fa6a2012311a8eb",
+          "step": 5,
+          "target": 0,
+          "terminal_rollouts": 236
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 19,
+                "type": "core:magog"
+              },
+              {
+                "amount": 24,
+                "type": "core:gnollMarauder"
+              },
+              {
+                "amount": 11,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 19,
+                "type": "core:magog"
+              },
+              {
+                "amount": 24,
+                "type": "core:gnollMarauder"
+              },
+              {
+                "amount": 11,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-3",
+          "map_sha256": "04bf50f5386d7e54305c8d8edc656ec04a1dce0a67d4a40d452cc3ff0df99be3",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200071,
+          "split": "validation",
+          "variant": 3
+        },
+        "seed": 3200071,
+        "selected_root": true,
+        "split": "validation",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 238
+      },
+      {
+        "battles": 222,
+        "initial": "af7c7622d0e66b236be05e0783ee90c2e4aab234328e3bd25056b08acce7dd64",
+        "label": {
+          "action_types": {
+            "0": 1,
+            "1": 1,
+            "2": 51,
+            "3": 0,
+            "4": 2
+          },
+          "baseline_action": 353,
+          "complete": true,
+          "id": "N3200072",
+          "initial_sha256": "af7c7622d0e66b236be05e0783ee90c2e4aab234328e3bd25056b08acce7dd64",
+          "label_sha256": "11ec5953bdaf842af728270b3fce8b5c88af49fd0985528be133c4ba88112ee0",
+          "legal_actions": 55,
+          "reference_fingerprint": "6c2f6130b6f934a8f513e98a4ef6e1199d713c2a2d60075e21b158f8c632a05e",
+          "seed": 3200072,
+          "split": "validation",
+          "state_sha256": "4bf7c26ab6475d478ad71b947a18245209546c1c0895e3902a93eba7477af8a7",
+          "step": 8,
+          "target": 0,
+          "terminal_rollouts": 220
+        },
+        "mode": "shoot",
+        "scenario": {
+          "armies": {
+            "blue": [
+              {
+                "amount": 20,
+                "type": "core:magog"
+              },
+              {
+                "amount": 25,
+                "type": "core:gnollMarauder"
+              },
+              {
+                "amount": 11,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "red": [
+              {
+                "amount": 20,
+                "type": "core:magog"
+              },
+              {
+                "amount": 25,
+                "type": "core:gnollMarauder"
+              },
+              {
+                "amount": 11,
+                "type": "core:airElemental"
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          "family_id": "shoot-3",
+          "map_sha256": "456c3752128e10d72600c81bbba2f6bf6459690f788ed6ac5e5d7ffaad4894ba",
+          "mirror": true,
+          "mode": "shoot",
+          "seed": 3200072,
+          "split": "validation",
+          "variant": 3
+        },
+        "seed": 3200072,
+        "selected_root": true,
+        "split": "validation",
+        "status": "PASS",
+        "target": 0,
+        "terminal": 222
+      }
+    ],
+    "mode": "shoot",
+    "other_noneligible_verified_battles": 0,
+    "quarantined_roots": 0,
+    "quarantined_verified_battles": 0,
+    "selected_roots": 8,
+    "status": "PASS",
+    "systemic_failure": false,
+    "tempo": {
+      "audited_battles": 1620,
+      "groups": {
+        "baseline": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                1.3,
+                1.05
+              ],
+              "n": 8
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                57.85,
+                42.575
+              ],
+              "n": 8
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                6.9,
+                6.05
+              ],
+              "n": 8
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                21.4,
+                16.55
+              ],
+              "n": 8
+            }
+          },
+          "first_observed_damage": {
+            "both": 8
+          },
+          "mean_final_net_loss_pct": [
+            97.6,
+            69.675
+          ],
+          "n": 8
+        },
+        "branch": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                1.570573566084788,
+                0.6394014962593516
+              ],
+              "n": 1604
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                63.04167725540025,
+                39.21168996188056
+              ],
+              "n": 1574
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                7.496758104738155,
+                3.709725685785536
+              ],
+              "n": 1604
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                23.40586034912718,
+                13.076184538653367
+              ],
+              "n": 1604
+            }
+          },
+          "first_observed_damage": {
+            "both": 1076,
+            "own": 528
+          },
+          "mean_final_net_loss_pct": [
+            98.77643391521197,
+            59.0359102244389
+          ],
+          "n": 1604
+        },
+        "control": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                1.3,
+                1.05
+              ],
+              "n": 8
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                57.85,
+                42.575
+              ],
+              "n": 8
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                6.9,
+                6.05
+              ],
+              "n": 8
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                21.4,
+                16.55
+              ],
+              "n": 8
+            }
+          },
+          "first_observed_damage": {
+            "both": 8
+          },
+          "mean_final_net_loss_pct": [
+            97.6,
+            69.675
+          ],
+          "n": 8
+        }
+      },
+      "notes": "Indices are our decisions, not all actions; damage in interval is not attribution or exact hit order. VALUE_REL is current rank, not stable stack identity. Best observed is exploratory, not proof.",
+      "roots": [
+        {
+          "actions": 56,
+          "baseline": {
+            "action": 372,
+            "enemy_mean_pct": 54.6,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 372,
+            "enemy_mean_pct": 54.6,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 0.0,
+          "id": "N3200065",
+          "step": 5
+        },
+        {
+          "actions": 54,
+          "baseline": {
+            "action": 343,
+            "enemy_mean_pct": 49.75,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 342,
+            "enemy_mean_pct": 77.9,
+            "own_mean_pct": 83.4
+          },
+          "gain_enemy_pp": 28.150000000000006,
+          "id": "N3200066",
+          "step": 2
+        },
+        {
+          "actions": 55,
+          "baseline": {
+            "action": 291,
+            "enemy_mean_pct": 74.6,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 164,
+            "enemy_mean_pct": 78.95,
+            "own_mean_pct": 99.65
+          },
+          "gain_enemy_pp": 4.3500000000000085,
+          "id": "N3200067",
+          "step": 1
+        },
+        {
+          "actions": 57,
+          "baseline": {
+            "action": 322,
+            "enemy_mean_pct": 76.35,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 325,
+            "enemy_mean_pct": 79.25,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 2.9000000000000057,
+          "id": "N3200068",
+          "step": 4
+        },
+        {
+          "actions": 33,
+          "baseline": {
+            "action": 186,
+            "enemy_mean_pct": 66.80000000000001,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 185,
+            "enemy_mean_pct": 70.7,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 3.8999999999999915,
+          "id": "N3200069",
+          "step": 8
+        },
+        {
+          "actions": 32,
+          "baseline": {
+            "action": 442,
+            "enemy_mean_pct": 78.95,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 442,
+            "enemy_mean_pct": 78.95,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 0.0,
+          "id": "N3200070",
+          "step": 3
+        },
+        {
+          "actions": 59,
+          "baseline": {
+            "action": 411,
+            "enemy_mean_pct": 56.75,
+            "own_mean_pct": 100.0
+          },
+          "best_observed": {
+            "action": 435,
+            "enemy_mean_pct": 70.7,
+            "own_mean_pct": 100.0
+          },
+          "gain_enemy_pp": 13.950000000000003,
+          "id": "N3200071",
+          "step": 5
+        },
+        {
+          "actions": 55,
+          "baseline": {
+            "action": 353,
+            "enemy_mean_pct": 93.5,
+            "own_mean_pct": 89.55
+          },
+          "best_observed": {
+            "action": 171,
+            "enemy_mean_pct": 95.85,
+            "own_mean_pct": 76.3
+          },
+          "gain_enemy_pp": 2.3499999999999943,
+          "id": "N3200072",
+          "step": 8
+        }
+      ],
+      "schema": 1
+    },
+    "tempo_eligible_battles": 1620,
+    "terminal": 1620,
+    "verified_battles": 1620,
+    "worker_failed": 0,
+    "worker_passed": 1620,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "ee53bde2ff791ad025830765fb5711e53d9b673ac2167ce8e95684a48be4acab",
+  "next_mode": "initiative",
+  "original_data_unchanged": true,
+  "protocol": "fixed armies, mana0, one-sided counterfactuals vs StupidAI",
+  "qwen": {
+    "next_mode": "initiative",
+    "reason": "shoot-\u0431\u0430\u0442\u0447 \u0437\u0430\u043a\u0440\u044b\u0442 \u0447\u0438\u0441\u0442\u043e: 1620 \u0431\u043e\u0451\u0432, 8 \u0440\u0443\u0442, 401 \u0440\u0430\u0437\u043c\u0435\u0447\u0435\u043d\u043d\u043e\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435, PASS, \u043a\u0430\u0440\u0430\u043d\u0442\u0438\u043d\u043e\u0432 \u043d\u0435\u0442. \u041a\u0443\u043c\u0443\u043b\u044f\u0442\u0438\u0432\u043d\u043e shoot \u0443\u0436\u0435 \u0441\u0430\u043c\u044b\u0439 \u043d\u0430\u0441\u044b\u0449\u0435\u043d\u043d\u044b\u0439 (16 \u0440\u0443\u0442, 158.15 pp), \u0430 initiative \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u0441\u0430\u043c\u044b\u043c \u0442\u043e\u043d\u043a\u0438\u043c \u0441\u043b\u043e\u0435\u043c: 1 \u0431\u0430\u0442\u0447, 8 \u0440\u0443\u0442, 381 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435, \u043b\u0438\u0448\u044c 23.03 pp \u0441\u0443\u043c\u043c\u0430\u0440\u043d\u043e\u0433\u043e exploratory-\u0432\u044b\u0438\u0433\u0440\u044b\u0448\u0430 \u2014 \u043f\u0440\u0438 \u0442\u043e\u043c \u0447\u0442\u043e T03/T04 (WAIT \u0440\u0430\u0434\u0438 \u0434\u0432\u0443\u0445 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439 \u043f\u043e\u0434\u0440\u044f\u0434 \u0438 \u0430\u0442\u0430\u043a\u0438 \u043f\u043e \u043f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442\u043d\u043e\u0439 \u0446\u0435\u043b\u0438-\u0441\u0442\u0440\u0435\u043b\u043a\u0443) \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0438\u043c\u0435\u043d\u043d\u043e \u043d\u0430 \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0439 \u043f\u043e\u0442\u0435\u0440\u0435 \u0432\u0440\u0430\u0433\u0430. \u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0440\u0435\u0436\u0438\u043c: initiative \u2014 \u0434\u043e\u0431\u0440\u0430\u0442\u044c \u0440\u0443\u0442\u044b \u0441 WAIT/MOVE, \u043f\u0430\u0440\u043d\u044b\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f/\u0441\u0438\u0434\u044b, \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u043c\u0435\u0434\u043b\u0435\u043d\u043d\u043e\u0439 \u0430\u0442\u0430\u043a\u0438, WAIT, \u0441\u0431\u043b\u0438\u0436\u0435\u043d\u0438\u044f \u0438 \u043e\u0442\u0445\u043e\u0434\u0430 \u043f\u043e \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0443\u0440\u043e\u043d\u0443 \u0432\u0440\u0430\u0433\u0430 (\u043f\u0435\u0440\u0432\u0438\u0447\u043d\u043e) \u0438 \u0441\u0432\u043e\u0438\u043c \u043f\u043e\u0442\u0435\u0440\u044f\u043c (\u0432\u0442\u043e\u0440\u0438\u0447\u043d\u043e), \u0441 \u0444\u0438\u043a\u0441\u0430\u0446\u0438\u0435\u0439 \u0440\u0430\u043d\u043d\u0435\u0433\u043e \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b\u0430 \u0443\u0440\u043e\u043d\u0430 \u0438 \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u043e\u0447\u0435\u0440\u0435\u0434\u0438. \u041d\u0430\u0431\u043b\u044e\u0434\u0435\u043d\u0438\u044f \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e shoot (branch: 528/1604 \u0440\u0443\u0442 \u0441 \u0443\u0440\u043e\u043d\u0430 \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u0432\u043e\u0438\u043c, \u0444\u0438\u043d\u0430\u043b\u044c\u043d\u0430\u044f \u043d\u0435\u0442\u0442\u043e-\u0440\u0430\u0437\u043d\u0438\u0446\u0430 98.8 \u043f\u0440\u043e\u0442\u0438\u0432 59.0) \u2014 \u043d\u0435 \u0430\u0442\u0440\u0438\u0431\u0443\u0446\u0438\u044f \u0438 \u043d\u0435 \u043f\u043e\u0440\u044f\u0434\u043e\u043a \u043f\u043e\u043f\u0430\u0434\u0430\u043d\u0438\u0439; best_observed exploratory, \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u043e.",
+    "status": "accepted"
+  },
+  "qwen_measurement": {
+    "request_seconds": 128.56500046513975,
+    "timings": {
+      "cache_n": 113,
+      "predicted_ms": 90740.976,
+      "predicted_n": 821,
+      "predicted_per_second": 9.036711264820427,
+      "predicted_per_token_ms": 110.65972682926828,
+      "prompt_ms": 37744.244,
+      "prompt_n": 3583,
+      "prompt_per_second": 94.92838166264505,
+      "prompt_per_token_ms": 10.534257326262908
+    },
+    "usage": {
+      "completion_tokens": 821,
+      "prompt_tokens": 3696,
+      "prompt_tokens_details": {
+        "cached_tokens": 113
+      },
+      "total_tokens": 4517
+    }
+  },
+  "qwen_threads": {
+    "generation": 4,
+    "prompt": 12
+  },
+  "schema": 1,
+  "seed_range": [
+    3200065,
+    3200066,
+    3200067,
+    3200068,
+    3200069,
+    3200070,
+    3200071,
+    3200072
+  ],
+  "session": "20261222T142744Z-2305325",
+  "state_schema": "is-shot-by-aligned-record-order-v1",
+  "task_commit": "d8fefce310d51ee547b127aea5167a11ad49ed55"
+}
