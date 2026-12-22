@@ -235,3 +235,6 @@ Published coverage 49 batches/22664 verified fights/181 roots/5251 actions/21004
 
 ## 2026-12-22 — G002 offline result
 Report SHA a94135d3,181 positions,5251 actions,21004 rollouts,60 epochs,155.953s. Validation G002 +1.64pp enemy/-1.26pp own vs G001,8/17/9 enemy; later13 nearly tied, single large gain influences mean. No full battle or promotion. Prepare V15 parity export; T11/MIRROR pending.
+
+## 2026-12-22 — G002C1
+G002C failed (report SHA2069d49c),181 roots pass,89 battle decisions pass. New epsilon selection policy with exact revised parity, strict diagnostics and root outcome re-evaluation; no weight or collector changes. Five local selector tests pass; ONNX integration pending.

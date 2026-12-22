@@ -26,7 +26,7 @@ from canonical031 import verify_stream
 BATTLE_REPORT_SHA="e689c42c15f9a969761b473331f992b9544c05729116b37452d45e6144167344"
 NAMES=("action","active_probs","value","active_action_ids_out")
 
-def export(model):
+def export(model, tie_epsilon=None):
     # Explicit opset-18 graph rather than tracing a fixed number of edges.
     # ScatterND(add) preserves multiple incoming messages.
     nodes=[];weights=[];inputs=[];counter=0
@@ -98,9 +98,10 @@ def export(model):
     enemy=op("Mul",op("Add",col(0),col(3)),half)
     own=op("Mul",op("Add",col(1),col(4)),half)
     top=op("ReduceMax",enemy,keepdims=0)
-    mask=op("Equal",enemy,top)
+    mask=op("Equal",enemy,top) if tie_epsilon is None else op("LessOrEqual",op("Sub",top,enemy),const(tie_epsilon,np.float32))
     own_best=op("ReduceMin",op("Where",mask,own,const(np.inf,np.float32)),keepdims=0)
-    eligible=op("And",mask,op("Equal",own,own_best))
+    own_mask=op("Equal",own,own_best) if tie_epsilon is None else op("LessOrEqual",op("Sub",own,own_best),const(tie_epsilon,np.float32))
+    eligible=op("And",mask,own_mask)
     action=op("ReduceMin",op("Where",eligible,ids,const(np.iinfo(np.int64).max,np.int64)),out="action",keepdims=0)
     op("Cast",op("Equal",ids,action),out="active_probs",to=T.FLOAT)
     op("Unsqueeze",top,ax0,out="value")
