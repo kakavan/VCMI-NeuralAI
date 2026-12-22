@@ -301,3 +301,6 @@ Report SHA f09ecf15:64/64 PASS,7921 decisions,16 roots/15 hashes/64 actions,8 co
 
 ## 2026-12-23 — Qwen010 timeout correction
 Published192 battles/12960 decisions/1752 examples, generation9; Qwen0/3 accepted. Native log11710 prompt tokens in130.08s, generation8.75tok/s and cancellation after2000+ generated tokens at360s. Compact prompt, 1024 cap, 600s timeout; local payload test passed. Preserve previous checkpoints and publication. Server validation pending.
+
+## 2026-12-23 — CASTLE Qwen011
+010 four accepted queries/eight verified actions,6 better than baseline/0 better than prior best; actor/percentage errors observed. 011 adds graph/renderer join, measured historical memory, exact structured action echo and long thinking with STOP cancellation. Preserve weights, feature schema and cursor; two local context tests pass, server integration pending.

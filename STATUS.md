@@ -199,3 +199,5 @@
 - SELFPLAY008 started at generation6 (A2215/B2086 examples),21 tests pass,Qwen ready. Publication update009 prepared, preserves 008 state/cursor, automatic compact reports on research-results. Local Git test passed, server integration pending.
 
 - CASTLE Qwen010: GitHub publication works; 3 published cycles trained through G0009 but all Qwen requests timed out. Compact prompt, 1024 token cap, 600s timeout and explicit no-thinking request prepared; same state and weights, server validation pending.
+
+- CASTLE 011 prepared: exact graph/renderer identities, measured mentor memory, explicit loss percentages and structured action echo; no inference wall-clock deadline, STOP cancellation. Same state/weights. Two synthetic context tests passed, native integration pending.
