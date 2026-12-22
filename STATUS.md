@@ -109,3 +109,5 @@
 - NIGHT030 SHOOT first batch PASS:531 terminal/533 attempts,3 complete roots/130 actions including10 SHOOT, tempo audit531, full-control quarantine exercised, Qwen accepted TARGET. [Evidence](research/030-learning/NIGHT030-first-batch.md). Continue bounded pilot; no changes.
 
 - NIGHT030 complete review:12 PASS/1 FAILED,6663 verified/6635 terminal,45 complete roots/1532 actions,7 accepted-batch quarantines plus2 last batch,6 Qwen accept/6 fallback. NIGHT031 branch reviewed, not merged; diagnose saved frames, fix accounting and cross-mode guard before bounded pilot. [Review](research/030-learning/NIGHT030-final-NIGHT031-review.md).
+
+- NIGHT031A saved mismatch diff: both last-batch cases differ only in IsShotBy source indices. Order-only hypothesis pending exact edge multiset audit; [diagnostic](research/030-learning/NIGHT031A-edge-diagnosis.md). No runtime change.

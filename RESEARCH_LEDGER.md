@@ -163,3 +163,6 @@ User requests own/early damage and initiative/priority target statistics. R3 ret
 
 ## 2026-12-22 — NIGHT030 final review and NIGHT031 proposal
 All13 compact reports reconciled;12 PASS6663 fights/45 unique roots/1532 actions. Failed final retaliation batch2/4 selected quarantined, no worker crashes, not causal proof. NIGHT031 isolation useful but accounting and cross-mode repeatability checks require revision; inspect saved frames first. Qwen6 fallback of12. [Review](research/030-learning/NIGHT030-final-NIGHT031-review.md). No code change or promotion.
+
+## 2026-12-22 — NIGHT031A IsShotBy
+Two saved mismatch frames have 7 and 2 differences exclusively in IsShotBy source-index list. No evidence yet that aligned edge records are equal. Read-only audit and six tests prepared; no new runs or acceptance changes.
