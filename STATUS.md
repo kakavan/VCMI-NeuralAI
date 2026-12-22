@@ -143,3 +143,5 @@
 - G001D.1 compatible runtime search did not succeed on PC (ORT1.32.0-1). User approved isolated trainer021 rebuild against installed libraries; auto launch after dependency/version gates, actual build pending.
 
 - G001D.2 PC build completed 662/662; incorrect standalone MMAI file check blocked launch. G001D.3 corrects integrated libvcmi.so checks, no rebuild required for existing binary.
+
+- G001D first graphical human vs G001 B9 completed per report:15 logged model decisions, no logged fallback, manual human attacker, exact initial packet, exit0. Defender experimental; battle outcome/action traces pending. [Evidence](research/031-learning/G001D-direct-game.md).

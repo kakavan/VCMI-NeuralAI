@@ -214,3 +214,6 @@ PC cached runtime search stopped; user authorized rebuild. Copy exact patched tr
 
 ## 2026-12-22 — G001D.3
 PC compilation reached662/662. MMAI OBJECT is bundled into facade at 5f7a0bc; correct post-build gate, verify actual link inputs and ORT dependency before game. No native match yet.
+
+## 2026-12-22 — G001D.4 first human battle
+Report SHA5acf1e0e: EXPERIMENTAL_GAME_COMPLETE,15 logged decisions, no logged fallback, manual human attacker vs attacker-trained G001 defender. Initial packet matched, result exists, model unchanged. Need raw outcome and traces before tactical evaluation or training import. No model promotion.
