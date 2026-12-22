@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Castle 0.1 bounded technical self-play control; not neural training."""
+import argparse
+import fcntl
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+HERE=Path(__file__).resolve().parent
+AUDIT=HERE.parent/"026-gym-audit"
+sys.path.insert(0,str(AUDIT))
+from castle_common import scenario,make_map,validate_records,require,KNOWLEDGE
+from lesson_maps029 import BASE_SHA,private_map_dir,digest
+def module(name,file):
+    spec=importlib.util.spec_from_file_location(name,AUDIT/file)
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+A=module("castle_tactical","028A-tactical-pilot.py")
+F,L=A.F,A.L
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,required=True);a=p.parse_args()
+    root=a.root.resolve();lab=root/"programs/vcmi-gym026";gym=lab/"src";vc=gym/"vcmi";binpath=vc/"rel/bin";data=(binpath/"data").resolve()
+    engine=lab/"venv313/bin/python"
+    require(data==vc/"data","data path")
+    for path,ref in ((gym,"9cdfe841ba9aa6f72a9508ec0c2eafff97efd99b"),(vc,KNOWLEDGE["source_commit"])):
+        require(subprocess.check_output(["git","-C",str(path),"rev-parse","HEAD"],text=True).strip()==ref,"source pin")
+    require(digest(binpath/"libmlclient.so")=="9cfc966e21b7e8dff29b4258f2fc178bb28dd8b278575cbdaa170fc30dceba93","engine pin")
+    require(subprocess.check_output(["git","-C",str(vc),"hash-object",KNOWLEDGE["source_path"]],text=True).strip()==KNOWLEDGE["source_blob"],"creature config pin")
+    source=gym/"maps/gym/ml-mini.vmap";require(digest(source)==BASE_SHA,"base map")
+    bwrap=shutil.which("bwrap");require(bwrap is not None,"bubblewrap missing")
+    base=root/"data/factions/castle/battles";base.mkdir(parents=True,exist_ok=True)
+    with (lab/"026C.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        out=base/("CASTLE-001-"+time.strftime("%Y%m%dT%H%M%SZ",time.gmtime())+"-"+str(os.getpid()))
+        out.mkdir()
+        original=F.inventory(data)
+        report={"schema":1,"experiment":"CASTLE-0.1","faction":"castle","status":"FAILED","training":False,
+                "task_commit":subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip(),"rows":[]}
+        rc=1
+        try:
+            require(shutil.disk_usage(out).free>100*1024**3+sum(x.get("size",0) for x in original.values()),"disk reserve")
+            slot=out/"private-data"
+            subprocess.run(["cp","-a","--reflink=auto",str(data),str(slot)],check=True)
+            sc=scenario();sc["map_sha256"]=make_map(source,out/"castle.vmap",sc)
+            F.dump(out/"scenario.json",sc);F.dump(out/"knowledge.json",KNOWLEDGE)
+            shutil.copy2(out/"castle.vmap",private_map_dir(slot)/"ml-mini.vmap")
+            probe=out/"probe";probe.mkdir()
+            marker=".castle-"+out.name
+            require(not (data/marker).exists(),"probe collision")
+            cmd=F.command(bwrap,data,slot,probe,[str(engine),"-c","from pathlib import Path;import sys;Path(sys.argv[1]).write_text('private')",str(data/marker)])
+            st=L.invoke(cmd,F.env_for(probe,binpath,gym),probe/"process.log",30)
+            require(st["returncode"]==0 and not any(st[k] for k in ("timeout","leftover_group","forced_cleanup","group_present_after_cleanup")),"namespace probe")
+            require(not (data/marker).exists() and (slot/marker).read_text()=="private","namespace isolation")
+            (slot/marker).unlink()
+            os.chdir(gym)
+            af,ra="attack_first","retaliation_aware"
+            plan=[(350001,af,af),(350001,af,ra),(350001,ra,af),(350001,ra,ra),(350002,af,ra),(350002,ra,af)]
+            for i,(seed,left,right) in enumerate(plan,1):
+                require(shutil.disk_usage(out).free>=100*1024**3,"disk reserve")
+                case=out/f"battle-{i:02d}";case.mkdir()
+                env=F.env_for(case,binpath,gym)
+                env["PYTHONPATH"]=str(AUDIT)+":"+env.get("PYTHONPATH","")
+                args=[str(engine),"-u",str(HERE/"castle_dual.py"),"--out",str(case/"battle"),"--seed",str(seed),"--left",left,"--right",right]
+                st=L.invoke(F.command(bwrap,data,slot,case,args),env,case/"process.log",timeout=360)
+                row=dict(st,seed=seed,left=left,right=right,status="FAILED");report["rows"].append(row)
+                F.dump(case/"supervisor.json",row)
+                require(st["returncode"]==0 and not any(st[k] for k in ("timeout","leftover_group","forced_cleanup","group_present_after_cleanup")),"dual worker failed: "+str(case))
+                p=case/"battle";rows=[json.loads(l) for l in (p/"decisions.jsonl").read_text().splitlines()]
+                ends={s:json.loads((p/f"terminal-{s}.json").read_text()) for s in (0,1)}
+                result=validate_records(rows,ends)
+                for r in rows:
+                    with gzip.open(p/f"graph-{r['turn']:04d}.json.gz","rb") as f:raw=f.read()
+                    require(hashlib.sha256(raw).hexdigest()==r["graph_sha256"],"graph digest")
+                    require(json.loads(raw)["active_action_ids"]==r["legal_ids"],"graph legality")
+                saved=json.loads((p/"result.json").read_text())
+                require(all(saved[k]==v for k,v in result.items()),"worker result mismatch")
+                require(digest(slot/"Maps/gym/ml-mini.vmap")==sc["map_sha256"],"private map changed")
+                row.update(result,status="PASS",initial_graph_sha256=rows[0]["graph_sha256"])
+                F.dump(case/"supervisor.json",row);F.dump(out/"progress.json",report)
+                print("CASTLE_BATTLE",i,"/6",left,right,result["winner"],result["loss_pct"],flush=True)
+            report["status"]="CASTLE_DUAL_PILOT_COMPLETE";rc=0
+        except Exception as e:
+            traceback.print_exc();report.update(error=str(e),error_type=type(e).__name__)
+        finally:
+            report["original_data_unchanged"]=F.inventory(data)==original
+            if not report["original_data_unchanged"]:report["status"]="FAILED";rc=1
+            F.dump(out/"report.json",report)
+            print("REPORT",out/"report.json",flush=True)
+        return rc
+if __name__=="__main__":raise SystemExit(main())

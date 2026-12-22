@@ -253,3 +253,6 @@ Proceed without waiting for reviewer. Separate offline researcher with signed ex
 
 ## 2026-12-22 — TACTICAL TEAM R1 result
 Report SHA e3bd39f3; independently recomputed 11 x18 metrics. Four specialists +0.147pp enemy/+0.244pp own vs matched generic; only four changed actions. DEFENSE paired positive, ATTACK and TEAM not improved on primary metric. Attack labels scarce73 development. Hindsight shortlist oracle diagnostic only. No new fights, no promotion. Next fresh candidate replay and richer attack coverage. [Result](research/034-team/TEAM-R1-result.md).
+
+## 2026-12-22 — CASTLE 0.1
+New faction-specific direction: fixed 285 creatures per side, all seven levels, mirror same faction, dual control and later four specialists/coordinator. Pinned Gym supports OTHER_ENV; first six-battle technical pilot, static creature knowledge, runtime initial stat checks and both perspectives. Active resurrection not exposed by V15. Separate faction data, no training or promotion. Server evidence pending.

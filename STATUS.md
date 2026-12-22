@@ -167,3 +167,5 @@
 - G002E direct-action offline ablation prepared (A/A0/B/C/D x5 paired seeds). Frozen 181 roots, NIGHT032 untouched; server preflight and training pending. [Plan](research/033-learning/G002E-plan.md).
 
 - TEAM R1 offline complete: 8 models, 18 validation roots; specialist ensemble enemy85.47/own81.67/regret6.77 vs generic85.32/81.43/6.92. No established specialization advantage. [Audit](research/034-team/TEAM-R1-result.md). Preserve all models, no promotion.
+
+- CASTLE 0.1 faction-specific mirror pilot prepared: seven upgraded stacks 100/70/50/30/20/10/5, static knowledge14 creatures, actual OTHER_ENV dual control probe with two non-neural reference policies. Native validation pending; no training or existing data changes. [Plan](research/035-castle/CASTLE-001-plan.md).
