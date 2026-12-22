@@ -217,3 +217,6 @@ PC compilation reached662/662. MMAI OBJECT is bundled into facade at 5f7a0bc; co
 
 ## 2026-12-22 — G001D.4 first human battle
 Report SHA5acf1e0e: EXPERIMENTAL_GAME_COMPLETE,15 logged decisions, no logged fallback, manual human attacker vs attacker-trained G001 defender. Initial packet matched, result exists, model unchanged. Need raw outcome and traces before tactical evaluation or training import. No model promotion.
+
+## 2026-12-22 — G001D first human battle audit
+Archive SHA7503c58d; B9 exact historical start packet. Human win with4 skeleton warriors lost (340/6322 AI Value); G001 loses40 gnolls, first14 actions MOVE/WAIT, final attack killed by retaliation. 37 valid actions/4 hits,15 G001 decisions. Attacker-trained model used as defender; no causal or strength claim. Keep as diagnostic evidence, not supervised labels. [Analysis](research/031-learning/G001D-human-B9-analysis.md).
