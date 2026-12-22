@@ -184,3 +184,6 @@ Relative Git path filter returned no root-level reports. Reproduced locally, add
 
 ## 2026-12-22 — NIGHT031D CPU4
 Published batch6 PASS, cumulative2846 verified fights/18 roots/693 actions. Restore Qwen4 generation/12 prompt threads in separate controller; report metadata updated. No matched speed benchmark or new runtime claim. G001 snapshot unchanged.
+
+## 2026-12-22 — G001 first training complete
+Uploaded report SHA105b4164; model SHA049d5261, 40 epochs, CPU2,104 roots. MSE improved, action choice weaker than AF/RA on16 validation roots. Preserve checkpoint, no promotion. G001A frozen fresh18-root test prepared. [Evidence](research/031-learning/G001-result-G001A.md).

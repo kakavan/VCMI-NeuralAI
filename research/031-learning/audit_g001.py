@@ -13,15 +13,15 @@ SNAPSHOT="b413811cbebc6e3816b266541238785dd22e82a4"
 def git(*args):
     return subprocess.check_output(["git","-C",str(Path(__file__).resolve().parent),*args],timeout=120)
 
-def audit(root):
-    paths=git("ls-tree","--full-tree","-r","--name-only",SNAPSHOT,"research/control/reports/NIGHT029","research/control/reports/NIGHT030").decode().splitlines()
+def audit(root, snapshot=SNAPSHOT, prefixes=("research/control/reports/NIGHT029","research/control/reports/NIGHT030"), expected_batches=28, expected_counts=(104,2928,11712), min_unique=40, min_validation=5):
+    paths=git("ls-tree","--full-tree","-r","--name-only",snapshot,*prefixes).decode().splitlines()
     reports=[]
     for path in paths:
         if not path.endswith("/report.json"):continue
-        r=json.loads(git("show",SNAPSHOT+":"+path))
+        r=json.loads(git("show",snapshot+":"+path))
         if r["facts"]["status"]=="PASS":reports.append(r)
     print("SNAPSHOT_REPORTS",len(paths),"PASS",len(reports),flush=True)
-    require(len(reports)==28,f"published snapshot batch count: expected 28, got {len(reports)}")
+    require(len(reports)==expected_batches,f"published snapshot batch count: expected {expected_batches}, got {len(reports)}")
     states=[];seen_initial={};seen_root={};duplicates=[];ns=None;es={}
     counts=Counter()
     for r in reports:
@@ -115,14 +115,14 @@ def audit(root):
             seen_root[root_key]=seen_root.get(root_key,0)+1
         require(batch_roots==f["complete_roots"] and batch_actions==f["labeled_actions"],"batch label count")
         print("AUDIT_BATCH",r["session"],r["batch_id"],batch_roots,batch_actions,flush=True)
-    require(counts=={"audited_roots":104,"audited_actions":2928,"audited_rollouts":11712},"snapshot totals")
+    require(counts==dict(zip(("audited_roots","audited_actions","audited_rollouts"),expected_counts)),"snapshot totals")
     unique=[]
     for x in states:
         if seen_initial[x["initial"]]>1 or seen_root[x["root"]]>1:
             duplicates.append(x["label"]["id"])
         else:unique.append(x)
-    require(len(unique)>=40,"insufficient unique positions")
+    require(len(unique)>=min_unique,"insufficient unique positions")
     # Keep historical development/validation split. Canonical duplicates removed globally.
     require(all(x["label"]["split"] in ("development","validation") for x in unique),"split")
-    require(sum(x["label"]["split"]=="validation" for x in unique)>=5,"validation too small")
+    require(sum(x["label"]["split"]=="validation" for x in unique)>=min_validation,"validation too small")
     return unique,ns,es,dict(counts),duplicates
