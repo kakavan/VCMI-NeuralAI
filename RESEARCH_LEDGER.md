@@ -289,3 +289,6 @@ User requests actual neural self-play and overnight learning, not AF/RA collecti
 
 ## 2026-12-22 — CASTLE A/B SELFPLAY 0.6
 User clarifies independent teams A/B, fight/analyze/retrain continuously. Adapt shared-weight 0.5 to separate weights and experience, balanced sides, shorter eight-lane batches, explicit per-team loss/forecast-error and alternative comparison reports; immutable paired checkpoint update. Two local helper tests pass. Server bootstrap and native validation pending; no claim of improvement.
+
+## 2026-12-22 — CASTLE AB006 / AB007
+Report SHA dcc15533:47 PASS/3 FAILED,4520 decisions,11 complete roots/44 actions; batch not accepted, no retraining. AB007 adds19 tactical proxies, guided exploration, stronger progress guard, validated round cap-only exclusion and minimum completed orientation coverage. New schema/bootstrap, preserve old artifacts. Three local synthetic tests pass; native validation pending.
