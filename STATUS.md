@@ -131,3 +131,5 @@
 - G001B server bridge preflight PASS at 46ea54d; no native battle yet. Next run 26-battle pilot after releasing NIGHT031D engine lock. No code change.
 
 - G001B native pilot completed:26/26 terminal,527 decisions,2/2 exact G001 repeats,8 matched seed groups. G001 wins2/8, enemy60.58 own93.13 vs RA73.05/86.87; no promotion. Normal game integration pending. Resume NIGHT031D CPU4. [Result](research/031-learning/G001B-result.md).
+
+- G001C prepared: dynamic native V15 ONNX export (attacker only), exact 196-decision/392-graph parity against G001B. Old trainer human-attacker role requires separate integration; no game/model changes yet. [Plan](research/031-learning/G001C-plan.md).

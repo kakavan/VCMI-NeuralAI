@@ -196,3 +196,6 @@ Console SHA ffe98142: G001_BRIDGE_PREFLIGHT_PASS, syntax checked, exact model/gr
 
 ## 2026-12-22 — G001B native full battles
 Report SHA e689c42c;26 terminal,527 decisions,553 frames,196 G001 decisions including repeats,2 exact repeats. G001 enemy60.58 own93.13 wins2/8, AF60.68/95.33 wins1, RA73.05/86.87 wins2. Strong positive seed310101 and several weak cases; no superiority or promotion. [Evidence](research/031-learning/G001B-result.md). Preserve model, resume collection, human integration pending.
+
+## 2026-12-22 — G001C export preparation
+Archived trainer/old V15 loader and pinned V15 ABI reviewed. Prepare attacker-only ONNX, exact recorded-decision parity before native loading; no defender or game compatibility claim, no code installed in game. Local ONNX deps unavailable, server validation pending. [Protocol](research/031-learning/G001C-plan.md).
