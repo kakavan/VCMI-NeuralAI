@@ -129,3 +129,5 @@
 - G001A fresh evaluation complete:18 roots/693 actions; G001 slightly weaker than AF/RA,7.3ms median forward. G001B native bridge and 26-battle pilot prepared; requires engine lock, no automatic stop. [Result](research/031-learning/G001A-result-G001B.md).
 
 - G001B server bridge preflight PASS at 46ea54d; no native battle yet. Next run 26-battle pilot after releasing NIGHT031D engine lock. No code change.
+
+- G001B native pilot completed:26/26 terminal,527 decisions,2/2 exact G001 repeats,8 matched seed groups. G001 wins2/8, enemy60.58 own93.13 vs RA73.05/86.87; no promotion. Normal game integration pending. Resume NIGHT031D CPU4. [Result](research/031-learning/G001B-result.md).

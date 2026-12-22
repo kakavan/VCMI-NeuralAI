@@ -193,3 +193,6 @@ Report SHA629062dd:18 positions,693 actions, no reported overlap. G001 enemy83.0
 
 ## 2026-12-22 — G001B bridge preflight
 Console SHA ffe98142: G001_BRIDGE_PREFLIGHT_PASS, syntax checked, exact model/graph/direct-vs-RPC choice gate passed. NumPy warning nonfatal. Native pilot pending, no model promotion.
+
+## 2026-12-22 — G001B native full battles
+Report SHA e689c42c;26 terminal,527 decisions,553 frames,196 G001 decisions including repeats,2 exact repeats. G001 enemy60.58 own93.13 wins2/8, AF60.68/95.33 wins1, RA73.05/86.87 wins2. Strong positive seed310101 and several weak cases; no superiority or promotion. [Evidence](research/031-learning/G001B-result.md). Preserve model, resume collection, human integration pending.
