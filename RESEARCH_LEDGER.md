@@ -247,3 +247,6 @@ Archive SHA ad0fffe1, manifest verified, same packet as G001. Human wins with340
 
 ## 2026-12-22 — NIGHT032 preparation
 User requests troop-only tactical data. B13–B16 zero G002 decisions, trivial armies/spell-retreat cases not suitable. New fixed-map collector with 5 weighted families, explicit speed/damage/queue telemetry, mirror initial-stat gates and exact branch controls. Separate data/night032, no G001/G002 changes. Native validation pending. [Plan](research/032-learning/NIGHT032-plan.md).
+
+## 2026-12-22 — G002E independent ablation
+Proceed without waiting for reviewer. Separate offline researcher with signed exchange estimates and conditional graph threat/target counts, nominal equal-size head control, frozen G002 snapshot and paired seeds. Commit 7a8ca4a. No native changes, NIGHT032 interruption or G003 promotion; server preflight/training pending.

@@ -163,3 +163,5 @@
 - G002D first human B9 complete;8 model decisions, no logged fallback, identical terminal losses to G001 B9 (human340/6322, all gnolls lost). [Analysis](research/031-learning/G002D-human-B9.md). No promotion.
 
 - NIGHT032 prepared: controlled multi-stack armies, fixed hero stats/mana0, movement/initiative/support/mirror/shoot roots with slot telemetry, new isolated data and existing replay/tempo gates. True self-play not implemented. Server test pending.
+
+- G002E direct-action offline ablation prepared (A/A0/B/C/D x5 paired seeds). Frozen 181 roots, NIGHT032 untouched; server preflight and training pending. [Plan](research/033-learning/G002E-plan.md).
