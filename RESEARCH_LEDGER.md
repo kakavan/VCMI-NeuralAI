@@ -271,3 +271,6 @@ Report SHA1008a1b5,6/6 PASS,360 decisions,53.409s summed worker time, RA4/4 cros
 
 ## 2026-12-22 — CASTLE 0.2a
 Report SHA e30c50c4,8 tests pass,RA/RA PASS74 decisions; G002/G002 startup fails missing NumPy, zero neural decisions. Switch to proven export venv and preflight74 archived control states both sides. No model or engine changes. Native validation pending.
+
+## 2026-12-22 — CASTLE 0.2a / 0.3
+Report SHA6d627706:8/8 PASS,469 decisions,203 neural,RA4/4 cross-policy wins. Prepare dual replay with full canonical controls and per-side forced alternatives, interval/terminal labels; three helper tests pass, native integration pending. Preserve separate compatibility and faction data, no training/promotion.
