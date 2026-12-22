@@ -165,3 +165,5 @@
 - NIGHT032 prepared: controlled multi-stack armies, fixed hero stats/mana0, movement/initiative/support/mirror/shoot roots with slot telemetry, new isolated data and existing replay/tempo gates. True self-play not implemented. Server test pending.
 
 - G002E direct-action offline ablation prepared (A/A0/B/C/D x5 paired seeds). Frozen 181 roots, NIGHT032 untouched; server preflight and training pending. [Plan](research/033-learning/G002E-plan.md).
+
+- TEAM R1 offline complete: 8 models, 18 validation roots; specialist ensemble enemy85.47/own81.67/regret6.77 vs generic85.32/81.43/6.92. No established specialization advantage. [Audit](research/034-team/TEAM-R1-result.md). Preserve all models, no promotion.

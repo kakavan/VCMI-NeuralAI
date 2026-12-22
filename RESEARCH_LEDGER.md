@@ -250,3 +250,6 @@ User requests troop-only tactical data. B13–B16 zero G002 decisions, trivial a
 
 ## 2026-12-22 — G002E independent ablation
 Proceed without waiting for reviewer. Separate offline researcher with signed exchange estimates and conditional graph threat/target counts, nominal equal-size head control, frozen G002 snapshot and paired seeds. Commit 7a8ca4a. No native changes, NIGHT032 interruption or G003 promotion; server preflight/training pending.
+
+## 2026-12-22 — TACTICAL TEAM R1 result
+Report SHA e3bd39f3; independently recomputed 11 x18 metrics. Four specialists +0.147pp enemy/+0.244pp own vs matched generic; only four changed actions. DEFENSE paired positive, ATTACK and TEAM not improved on primary metric. Attack labels scarce73 development. Hindsight shortlist oracle diagnostic only. No new fights, no promotion. Next fresh candidate replay and richer attack coverage. [Result](research/034-team/TEAM-R1-result.md).
