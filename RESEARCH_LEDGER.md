@@ -244,3 +244,6 @@ Report SHA ed8add7f;181 roots,196 recorded decisions,573 graph variants. Two str
 
 ## 2026-12-22 — G002D B9
 Archive SHA ad0fffe1, manifest verified, same packet as G001. Human wins with340/6322 loss, G002 6MOVE/1WAIT/1AMOVE, same final losses as G001, no superiority. Preserve both generations; no training import.
+
+## 2026-12-22 — NIGHT032 preparation
+User requests troop-only tactical data. B13–B16 zero G002 decisions, trivial armies/spell-retreat cases not suitable. New fixed-map collector with 5 weighted families, explicit speed/damage/queue telemetry, mirror initial-stat gates and exact branch controls. Separate data/night032, no G001/G002 changes. Native validation pending. [Plan](research/032-learning/NIGHT032-plan.md).

@@ -161,3 +161,5 @@
 - G002C1 export parity complete:573/573 variants, zero root choice changes, exact ONNX SHA844471d4. Separate G002D PC launcher/archive prepared; native game pending. G001 preserved, NIGHT032 pending.
 
 - G002D first human B9 complete;8 model decisions, no logged fallback, identical terminal losses to G001 B9 (human340/6322, all gnolls lost). [Analysis](research/031-learning/G002D-human-B9.md). No promotion.
+
+- NIGHT032 prepared: controlled multi-stack armies, fixed hero stats/mana0, movement/initiative/support/mirror/shoot roots with slot telemetry, new isolated data and existing replay/tempo gates. True self-play not implemented. Server test pending.
