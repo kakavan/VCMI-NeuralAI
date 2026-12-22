@@ -1,0 +1,4961 @@
+{
+  "accepted_seeds": [
+    390049,
+    390050,
+    390051,
+    390052,
+    390053,
+    390054,
+    390055,
+    390056
+  ],
+  "analysis": {
+    "by_team_action_type": {
+      "A": {
+        "0": {
+          "abs_error_sum": [
+            0.20554054528474808,
+            0.2151802470907569,
+            0.030657139606773853,
+            0.06917989591602236,
+            0.08651799988001585,
+            0.41089100763201714,
+            0.37842726707458496,
+            0.24930397793650627,
+            1.5006309747695923,
+            1.1027987599372864
+          ],
+          "count": 10,
+          "enemy_loss_1_sum_pp": 0.0,
+          "enemy_loss_5_sum_pp": 53.4,
+          "exploration": 10,
+          "guard": 0,
+          "guided_by_tactic": {
+            "wait_tempo": 1
+          },
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 31.799999999999997
+        },
+        "1": {
+          "abs_error_sum": [
+            0.18883497035130858,
+            0.3886341582983732,
+            0.03209114633500576,
+            0.029712514369748533,
+            0.08729806612245739,
+            0.5143533833324909,
+            0.20589294657111168,
+            0.4696417171508074,
+            1.7607221603393555,
+            1.5795575976371765
+          ],
+          "count": 12,
+          "enemy_loss_1_sum_pp": 0.0,
+          "enemy_loss_5_sum_pp": 72.60000000000001,
+          "exploration": 5,
+          "guard": 0,
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 82.19999999999999
+        },
+        "2": {
+          "abs_error_sum": [
+            1.1012153699994087,
+            1.3889396516606212,
+            0.162385618314147,
+            0.21375734475441277,
+            0.5421618679538369,
+            1.756419025361538,
+            1.5477947536855936,
+            2.0119716594927013,
+            7.659653127193451,
+            6.6011247634887695
+          ],
+          "count": 55,
+          "enemy_loss_1_sum_pp": 0.0,
+          "enemy_loss_5_sum_pp": 269.00000000000006,
+          "exploration": 7,
+          "guard": 0,
+          "guided_by_tactic": {
+            "mutual_support": 1,
+            "shooter_cover": 2
+          },
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 333.39999999999986
+        },
+        "3": {
+          "abs_error_sum": [
+            3.851151505485177,
+            4.2722522765398026,
+            3.0698589282110333,
+            1.6363899994757958,
+            1.7326603699766565,
+            5.115182693116367,
+            4.941685934085399,
+            4.5125315906479955,
+            17.729918003082275,
+            18.474474489688873
+          ],
+          "count": 161,
+          "enemy_loss_1_sum_pp": 461.80000000000007,
+          "enemy_loss_5_sum_pp": 1293.8,
+          "exploration": 16,
+          "guard": 0,
+          "guided_by_tactic": {
+            "cheap_strike_followup": 7,
+            "mutual_support": 2
+          },
+          "own_loss_1_sum_pp": 102.00000000000004,
+          "own_loss_5_sum_pp": 858.1999999999994
+        },
+        "4": {
+          "abs_error_sum": [
+            0.7580608706921339,
+            0.6832756074145436,
+            0.35831708554178476,
+            0.11504600814078003,
+            0.2579325677070301,
+            0.7458321917802095,
+            0.772227568551898,
+            0.7636037573684007,
+            2.421984314918518,
+            3.106980264186859
+          ],
+          "count": 28,
+          "enemy_loss_1_sum_pp": 53.99999999999999,
+          "enemy_loss_5_sum_pp": 216.79999999999998,
+          "exploration": 2,
+          "guard": 0,
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 178.00000000000003
+        }
+      },
+      "B": {
+        "0": {
+          "abs_error_sum": [
+            0.17788328975439072,
+            0.19590270146727562,
+            0.056814559269696474,
+            0.047331429086625576,
+            0.05572881270200014,
+            0.273897897452116,
+            0.17503152415156364,
+            0.22827820852398872,
+            0.769212007522583,
+            0.9585509896278381
+          ],
+          "count": 7,
+          "enemy_loss_1_sum_pp": 0.0,
+          "enemy_loss_5_sum_pp": 27.0,
+          "exploration": 7,
+          "guard": 0,
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 32.2
+        },
+        "1": {
+          "abs_error_sum": [
+            0.06387113593518734,
+            0.058077247813344,
+            0.04306397866457701,
+            0.006713157286867499,
+            0.013681727927178144,
+            0.13530481606721878,
+            0.13747873529791832,
+            0.06778424372896552,
+            0.33604151010513306,
+            0.43237215280532837
+          ],
+          "count": 3,
+          "enemy_loss_1_sum_pp": 0.0,
+          "enemy_loss_5_sum_pp": 16.599999999999998,
+          "exploration": 3,
+          "guard": 0,
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 5.4
+        },
+        "2": {
+          "abs_error_sum": [
+            0.6220108307898045,
+            0.35456705605611205,
+            0.12501064303796738,
+            0.146514123538509,
+            0.08079044462647289,
+            0.5979319680482149,
+            0.8553695008158684,
+            0.5747549636289477,
+            1.8891664743423462,
+            1.821306824684143
+          ],
+          "count": 20,
+          "enemy_loss_1_sum_pp": 0.0,
+          "enemy_loss_5_sum_pp": 86.6,
+          "exploration": 6,
+          "guard": 0,
+          "guided_by_tactic": {
+            "mutual_support": 1
+          },
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 149.20000000000002
+        },
+        "3": {
+          "abs_error_sum": [
+            4.8881354462355375,
+            3.7902621515095234,
+            2.3686089934781194,
+            1.8949004178866744,
+            1.6891181014943868,
+            5.419682723004371,
+            5.578517806017771,
+            5.611553669907153,
+            22.351954400539398,
+            23.20818543434143
+          ],
+          "count": 176,
+          "enemy_loss_1_sum_pp": 556.1999999999997,
+          "enemy_loss_5_sum_pp": 1450.6,
+          "exploration": 9,
+          "guard": 0,
+          "guided_by_tactic": {
+            "cheap_strike_followup": 3,
+            "mutual_support": 1,
+            "shooter_block": 2,
+            "shooter_cover": 1
+          },
+          "own_loss_1_sum_pp": 201.00000000000014,
+          "own_loss_5_sum_pp": 1169.8000000000004
+        },
+        "4": {
+          "abs_error_sum": [
+            0.39882055670022964,
+            0.25002613477408886,
+            0.07976818340830505,
+            0.07681121374480426,
+            0.05020566226448864,
+            0.304997680708766,
+            0.3178226985037327,
+            0.2485255878418684,
+            1.5461984276771545,
+            1.3731902241706848
+          ],
+          "count": 13,
+          "enemy_loss_1_sum_pp": 21.6,
+          "enemy_loss_5_sum_pp": 84.6,
+          "exploration": 1,
+          "guard": 0,
+          "own_loss_1_sum_pp": 0.0,
+          "own_loss_5_sum_pp": 83.6
+        }
+      }
+    },
+    "largest_immediate_own_losses": {
+      "A": [
+        {
+          "action": 687,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.6,
+          "root_sha256": "87c14f372309f4f522eed5ec571d763f109e1b3ca7e0309d40517c883f703498",
+          "seed": 390056,
+          "side": 1,
+          "team": "A",
+          "turn": 39,
+          "type": "3"
+        },
+        {
+          "action": 644,
+          "enemy_loss_1_pp": 1.4,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "885a7e32f26a9e8386898aac0e74fe61bd0330280ef268ebc006686ceda07eb2",
+          "seed": 390052,
+          "side": 1,
+          "team": "A",
+          "turn": 53,
+          "type": "3"
+        },
+        {
+          "action": 910,
+          "enemy_loss_1_pp": 3.6,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "4beff65480bbba50dd181e9739a05623033711990992a5d6c9be2f935a6a22ab",
+          "seed": 390056,
+          "side": 1,
+          "team": "A",
+          "turn": 29,
+          "type": "3"
+        },
+        {
+          "action": 830,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "551a5f2baf979f68a9c4cba0d63c75099d0247f3b8c5c7c4f5411f72568a2466",
+          "seed": 390049,
+          "side": 0,
+          "team": "A",
+          "turn": 3,
+          "type": "3"
+        },
+        {
+          "action": 876,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "0e24aae649433b63f2b34b139ca21b862f108c7160ba08d5572edf9708d4987f",
+          "seed": 390051,
+          "side": 0,
+          "team": "A",
+          "turn": 3,
+          "type": "3"
+        },
+        {
+          "action": 876,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "0e24aae649433b63f2b34b139ca21b862f108c7160ba08d5572edf9708d4987f",
+          "seed": 390055,
+          "side": 0,
+          "team": "A",
+          "turn": 3,
+          "type": "3"
+        },
+        {
+          "action": 923,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 5.6,
+          "root_sha256": "48662f5cff2d72a008d39b68a0d663176d7e35ca4780b0541c105a5ddb13cecc",
+          "seed": 390050,
+          "side": 1,
+          "team": "A",
+          "turn": 6,
+          "type": "3"
+        },
+        {
+          "action": 897,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 5.6,
+          "root_sha256": "f5acaee67866912806cb3f53afd01c5ed86ce87cae76860fec1ebd9c8a790def",
+          "seed": 390052,
+          "side": 1,
+          "team": "A",
+          "turn": 6,
+          "type": "3"
+        },
+        {
+          "action": 923,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 5.6,
+          "root_sha256": "9b4484ee32cbb0c65c0c5acbe4f57f0eb350e0d89804d8e4d22016a203aef675",
+          "seed": 390054,
+          "side": 1,
+          "team": "A",
+          "turn": 6,
+          "type": "3"
+        },
+        {
+          "action": 822,
+          "enemy_loss_1_pp": 5.6,
+          "own_loss_1_pp": 2.2,
+          "root_sha256": "454d0b060bb98324887af4517248126bd5778828d416e2ca8173b8f26e8d9a24",
+          "seed": 390051,
+          "side": 0,
+          "team": "A",
+          "turn": 35,
+          "type": "3"
+        },
+        {
+          "action": 1060,
+          "enemy_loss_1_pp": 7.0,
+          "own_loss_1_pp": 2.2,
+          "root_sha256": "8c3e8f7efb90be4e9d7ac597071f8f49fdb56ffe8e097480d80fc01112f9a457",
+          "seed": 390053,
+          "side": 0,
+          "team": "A",
+          "turn": 24,
+          "type": "3"
+        },
+        {
+          "action": 834,
+          "enemy_loss_1_pp": 5.8,
+          "own_loss_1_pp": 2.2,
+          "root_sha256": "4934ce325e52513883995e2c535c016f78f643acbe3ca5d7e5f554fabc3e9720",
+          "seed": 390055,
+          "side": 0,
+          "team": "A",
+          "turn": 37,
+          "type": "3"
+        },
+        {
+          "action": 1059,
+          "enemy_loss_1_pp": 1.8,
+          "own_loss_1_pp": 2.0,
+          "root_sha256": "f068ce9774f0817614779ddd3ce8ab2d6a7a3df863c402bb0635a532552732fc",
+          "seed": 390049,
+          "side": 0,
+          "team": "A",
+          "turn": 17,
+          "type": "3"
+        },
+        {
+          "action": 974,
+          "enemy_loss_1_pp": 2.8,
+          "own_loss_1_pp": 2.0,
+          "root_sha256": "54f4606b58bf6004ad4512a3fdfa055537109cb5b64f967234610d1393781453",
+          "seed": 390049,
+          "side": 0,
+          "team": "A",
+          "turn": 26,
+          "type": "3"
+        },
+        {
+          "action": 848,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 2.0,
+          "root_sha256": "64c31f9bdf3048eb0720ff116b700edb98bc4a5f033ffee1482a91c431a0e242",
+          "seed": 390052,
+          "side": 1,
+          "team": "A",
+          "turn": 22,
+          "type": "3"
+        },
+        {
+          "action": 886,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 2.0,
+          "root_sha256": "79d2cdf03731d2cf51fac4f78b20c00b7fbf8dcd91bdc67da679fb5380dca1e3",
+          "seed": 390053,
+          "side": 0,
+          "team": "A",
+          "turn": 7,
+          "type": "3"
+        },
+        {
+          "action": 601,
+          "enemy_loss_1_pp": 5.2,
+          "own_loss_1_pp": 1.6,
+          "root_sha256": "448ef0363f278f258fc642478cdb4ede320cd887cc01523f5897dd7f274d4a24",
+          "seed": 390050,
+          "side": 1,
+          "team": "A",
+          "turn": 41,
+          "type": "3"
+        },
+        {
+          "action": 339,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 1.6,
+          "root_sha256": "ed72ce690cb0a05e9bd1124761be44a5b404c6c153169bcb305f7217cb8641be",
+          "seed": 390053,
+          "side": 0,
+          "team": "A",
+          "turn": 70,
+          "type": "3"
+        },
+        {
+          "action": 729,
+          "enemy_loss_1_pp": 2.8,
+          "own_loss_1_pp": 1.6,
+          "root_sha256": "cb9a916e63396c96306ed29f0620a496fb545ad6e17ec450e5c1bad27b076042",
+          "seed": 390054,
+          "side": 1,
+          "team": "A",
+          "turn": 25,
+          "type": "3"
+        },
+        {
+          "action": 887,
+          "enemy_loss_1_pp": 1.6,
+          "own_loss_1_pp": 1.4,
+          "root_sha256": "0378e15b6f26c3e842911c6e581ca4a5a4b940cbcab6e09a6f60a8be7d67f38e",
+          "seed": 390049,
+          "side": 0,
+          "team": "A",
+          "turn": 32,
+          "type": "3"
+        }
+      ],
+      "B": [
+        {
+          "action": 820,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.6,
+          "root_sha256": "beefa4f4dcf09978202bae457dfdea8f132593cf28cadd9c27ff8cb409fa3b00",
+          "seed": 390054,
+          "side": 0,
+          "team": "B",
+          "turn": 27,
+          "type": "3"
+        },
+        {
+          "action": 1050,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "dd4d28f3ecf521e104cc9d84f8fde76f5953d87c4310d68acb64c2ece62df2a2",
+          "seed": 390049,
+          "side": 1,
+          "team": "B",
+          "turn": 16,
+          "type": "3"
+        },
+        {
+          "action": 885,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "433ff18440e95096ed6c195d7f07a1f6dbab99ec8c565ac62d1be25aebee2055",
+          "seed": 390049,
+          "side": 1,
+          "team": "B",
+          "turn": 29,
+          "type": "3"
+        },
+        {
+          "action": 931,
+          "enemy_loss_1_pp": 5.8,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "9e4ef7c8fdecbde64f3163e23ed4013a2ba9348de1fb12f8104f1ca17eab7f2e",
+          "seed": 390050,
+          "side": 0,
+          "team": "B",
+          "turn": 15,
+          "type": "3"
+        },
+        {
+          "action": 1006,
+          "enemy_loss_1_pp": 6.4,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "0ae5c1d639ab47fddfcc7bda0ad81b6fdaaed0d1cc06ab94ccd4ddf19d12f0f0",
+          "seed": 390052,
+          "side": 0,
+          "team": "B",
+          "turn": 16,
+          "type": "3"
+        },
+        {
+          "action": 643,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "8d772204e4d13142f845e6aeda1266a909f92eb015386fe77665827e1d435c11",
+          "seed": 390052,
+          "side": 0,
+          "team": "B",
+          "turn": 40,
+          "type": "3"
+        },
+        {
+          "action": 493,
+          "enemy_loss_1_pp": 2.4,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "af4f3025ad1213ff651c0c4ae55913937c1ccff76a890e8067b92de6a2c8329d",
+          "seed": 390053,
+          "side": 1,
+          "team": "B",
+          "turn": 56,
+          "type": "3"
+        },
+        {
+          "action": 770,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.4,
+          "root_sha256": "1d3cd895c4dac9dd69c589c304cf7a27f9ac366ae5c4a6f70e42f32b1b92b064",
+          "seed": 390054,
+          "side": 0,
+          "team": "B",
+          "turn": 36,
+          "type": "3"
+        },
+        {
+          "action": 857,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "f0ecd1a1406ae5324fc707791b44dbdec15e5b5bffe9754f680e4a72f8d4218e",
+          "seed": 390050,
+          "side": 0,
+          "team": "B",
+          "turn": 3,
+          "type": "3"
+        },
+        {
+          "action": 810,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "a1b90001465b2e5594491356b3385b877b82722921ef8e5b4a9ca7bef82a6607",
+          "seed": 390051,
+          "side": 1,
+          "team": "B",
+          "turn": 4,
+          "type": "3"
+        },
+        {
+          "action": 857,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "f0ecd1a1406ae5324fc707791b44dbdec15e5b5bffe9754f680e4a72f8d4218e",
+          "seed": 390052,
+          "side": 0,
+          "team": "B",
+          "turn": 3,
+          "type": "3"
+        },
+        {
+          "action": 817,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "3eb9b3889c97f037a89bdcd77117c373af420b3454ccc9ad1b56754d72d8d66a",
+          "seed": 390053,
+          "side": 1,
+          "team": "B",
+          "turn": 4,
+          "type": "3"
+        },
+        {
+          "action": 857,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "f0ecd1a1406ae5324fc707791b44dbdec15e5b5bffe9754f680e4a72f8d4218e",
+          "seed": 390054,
+          "side": 0,
+          "team": "B",
+          "turn": 3,
+          "type": "3"
+        },
+        {
+          "action": 810,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 6.2,
+          "root_sha256": "726229cf6cf3f962ab584827425841ff24f24f386c3ca71509c6f019a369cae9",
+          "seed": 390055,
+          "side": 1,
+          "team": "B",
+          "turn": 4,
+          "type": "3"
+        },
+        {
+          "action": 906,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 5.6,
+          "root_sha256": "d3362777f2fd0a8413b553a852bcea5f9a9f916012076e6957f1d951f72d640d",
+          "seed": 390056,
+          "side": 0,
+          "team": "B",
+          "turn": 5,
+          "type": "3"
+        },
+        {
+          "action": 969,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 3.8,
+          "root_sha256": "9d6be3e83076ddd515bdf926113bc77e4b59c7721144d91026e459742643460e",
+          "seed": 390056,
+          "side": 0,
+          "team": "B",
+          "turn": 18,
+          "type": "3"
+        },
+        {
+          "action": 760,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 3.6,
+          "root_sha256": "5daa7465638e9bf79fcfa956a396ef80cfe3f8cd3d2fb4b56209af72753820a2",
+          "seed": 390051,
+          "side": 1,
+          "team": "B",
+          "turn": 18,
+          "type": "3"
+        },
+        {
+          "action": 934,
+          "enemy_loss_1_pp": 1.0,
+          "own_loss_1_pp": 3.4,
+          "root_sha256": "f454e801b455e714b6c4132974329432db8bba7f2e245e1eb99f17162d75a903",
+          "seed": 390052,
+          "side": 0,
+          "team": "B",
+          "turn": 9,
+          "type": "3"
+        },
+        {
+          "action": 390,
+          "enemy_loss_1_pp": 6.4,
+          "own_loss_1_pp": 3.4,
+          "root_sha256": "e8695214fed04ac5d1d264a7823ad55fccbebe7242c55b7a53ec33528ab524c9",
+          "seed": 390054,
+          "side": 0,
+          "team": "B",
+          "turn": 45,
+          "type": "3"
+        },
+        {
+          "action": 892,
+          "enemy_loss_1_pp": 0.0,
+          "own_loss_1_pp": 3.2,
+          "root_sha256": "8330bf932469c3fccbc493bb1b72c977bdd5579ca7d3c41ee4984fa7d9780d7b",
+          "seed": 390050,
+          "side": 0,
+          "team": "B",
+          "turn": 17,
+          "type": "3"
+        }
+      ]
+    },
+    "sampled_alternative_comparisons": {
+      "A": [
+        {
+          "alternative": 955,
+          "alternative_tactics": [
+            0.0,
+            0.47999998927116394,
+            0.0,
+            0.1666666716337204,
+            0.0689999982714653,
+            0.16099999845027924,
+            0.09000000357627869,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alternative_terminal": [
+            74.8,
+            100.0
+          ],
+          "alternative_type": 0,
+          "chosen": 801,
+          "chosen_tactics": [
+            1.0,
+            0.4399999976158142,
+            0.03999999910593033,
+            0.8333333134651184,
+            0.29899999499320984,
+            0.16099999845027924,
+            0.09000000357627869,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.20000000298023224
+          ],
+          "chosen_terminal": [
+            82.8,
+            100.0
+          ],
+          "chosen_type": 2,
+          "enemy_gain_pp": 0.0,
+          "mode": "opening",
+          "own_loss_change_pp": -8.0,
+          "root_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+          "seed": 390049,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 1
+        },
+        {
+          "alternative": 350,
+          "alternative_tactics": [
+            1.0,
+            0.07999999821186066,
+            0.03999999910593033,
+            0.1666666716337204,
+            0.07199999690055847,
+            0.23899999260902405,
+            0.09200000017881393,
+            0.3333333432674408,
+            0.0,
+            0.0833333358168602,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1599999964237213
+          ],
+          "alternative_terminal": [
+            73.0,
+            100.0
+          ],
+          "alternative_type": 2,
+          "chosen": 883,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.07999999821186066,
+            0.0,
+            0.0,
+            0.5149999856948853,
+            0.04399999976158142,
+            0.3333333432674408,
+            0.0,
+            0.0833333358168602,
+            0.1428571492433548,
+            0.04800000041723251,
+            0.7767441272735596,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5600000023841858
+          ],
+          "chosen_terminal": [
+            77.8,
+            100.0
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 0.0,
+          "mode": "opening",
+          "own_loss_change_pp": -4.799999999999997,
+          "root_sha256": "ca7ad653fcf3107d9ba7f28b0c9de9f74640aeea133b05d91ad34fb5dd2869dc",
+          "seed": 390050,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 2
+        },
+        {
+          "alternative": 884,
+          "alternative_tactics": [
+            0.0,
+            0.11999999731779099,
+            0.0,
+            0.5,
+            0.20899999141693115,
+            0.26099997758865356,
+            0.010999999940395355,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.13300000131130219,
+            0.3981900215148926,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alternative_terminal": [
+            79.8,
+            100.0
+          ],
+          "alternative_type": 4,
+          "chosen": 884,
+          "chosen_tactics": [
+            0.0,
+            0.11999999731779099,
+            0.0,
+            0.5,
+            0.20899999141693115,
+            0.26099997758865356,
+            0.010999999940395355,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.13300000131130219,
+            0.3981900215148926,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chosen_terminal": [
+            79.8,
+            100.0
+          ],
+          "chosen_type": 4,
+          "enemy_gain_pp": 0.0,
+          "mode": "shoot",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "2c0554040400c428ef310c6e7bba8667196d30ea09fb7b612b067c707de06de9",
+          "seed": 390051,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 33
+        },
+        {
+          "alternative": 142,
+          "alternative_tactics": [
+            1.0,
+            0.2800000011920929,
+            0.0,
+            0.800000011920929,
+            0.31200000643730164,
+            0.35100001096725464,
+            0.0010000000474974513,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.07999999821186066
+          ],
+          "alternative_terminal": [
+            100.0,
+            85.0
+          ],
+          "alternative_type": 2,
+          "chosen": 848,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.23999999463558197,
+            0.20000000298023224,
+            0.16200000047683716,
+            0.5059999823570251,
+            0.0010000000474974513,
+            0.6666666865348816,
+            -0.1666666716337204,
+            0.0833333358168602,
+            0.0,
+            0.11699999868869781,
+            0.11363635212182999,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.23999999463558197
+          ],
+          "chosen_terminal": [
+            100.0,
+            69.2
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 15.799999999999997,
+          "mode": "shoot",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "64c31f9bdf3048eb0720ff116b700edb98bc4a5f033ffee1482a91c431a0e242",
+          "seed": 390052,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 22
+        },
+        {
+          "alternative": 444,
+          "alternative_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.07999999821186066,
+            0.5,
+            0.1889999955892563,
+            0.6790000200271606,
+            0.0,
+            0.8333333134651184,
+            0.1666666716337204,
+            0.1666666716337204,
+            0.0,
+            0.30300000309944153,
+            0.2129870057106018,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.23999999463558197
+          ],
+          "alternative_terminal": [
+            100.0,
+            79.8
+          ],
+          "alternative_type": 3,
+          "chosen": 277,
+          "chosen_tactics": [
+            1.0,
+            0.20000000298023224,
+            -0.07999999821186066,
+            0.0,
+            0.0,
+            0.37599998712539673,
+            0.0,
+            0.8333333134651184,
+            0.1666666716337204,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.23999999463558197
+          ],
+          "chosen_terminal": [
+            100.0,
+            76.8
+          ],
+          "chosen_type": 2,
+          "enemy_gain_pp": 3.0,
+          "mode": "later",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "1258fe0955c79b3e6930db33b937afdf53f5f1973354bc1056c6ceeeec6f6fd3",
+          "seed": 390053,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 63
+        },
+        {
+          "alternative": 820,
+          "alternative_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.07999999821186066,
+            0.20000000298023224,
+            0.04699999839067459,
+            0.31200000643730164,
+            0.0,
+            0.5833333134651184,
+            -0.0833333358168602,
+            0.0833333358168602,
+            0.0,
+            0.10100000351667404,
+            0.4357541501522064,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.20000000298023224
+          ],
+          "alternative_terminal": [
+            61.8,
+            100.0
+          ],
+          "alternative_type": 3,
+          "chosen": 983,
+          "chosen_tactics": [
+            0.0,
+            0.11999999731779099,
+            0.0,
+            0.0,
+            0.0,
+            0.2759999930858612,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.035999998450279236,
+            0.684210479259491,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chosen_terminal": [
+            69.2,
+            100.0
+          ],
+          "chosen_type": 4,
+          "enemy_gain_pp": 0.0,
+          "mode": "later",
+          "own_loss_change_pp": -7.400000000000006,
+          "root_sha256": "b933e9b4cc0bcd94924da504d86a23bbb81673c16e318a435036660beaf9314b",
+          "seed": 390054,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 22
+        },
+        {
+          "alternative": 55,
+          "alternative_tactics": [
+            1.0,
+            0.4399999976158142,
+            0.03999999910593033,
+            0.25,
+            0.13099999725818634,
+            0.0,
+            0.0,
+            0.3333333432674408,
+            0.1666666716337204,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.1599999964237213
+          ],
+          "alternative_terminal": [
+            69.8,
+            100.0
+          ],
+          "alternative_type": 2,
+          "chosen": 58,
+          "chosen_tactics": [
+            1.0,
+            0.3199999928474426,
+            0.1599999964237213,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.1599999964237213
+          ],
+          "chosen_terminal": [
+            70.2,
+            100.0
+          ],
+          "chosen_type": 2,
+          "enemy_gain_pp": 0.0,
+          "mode": "movement",
+          "own_loss_change_pp": -0.4000000000000057,
+          "root_sha256": "57534da91664c61a21e53d33a51e8e3cd7a70b1645195c15c5433aac3641237f",
+          "seed": 390055,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 58
+        },
+        {
+          "alternative": 20,
+          "alternative_tactics": [
+            1.0,
+            0.11999999731779099,
+            0.1599999964237213,
+            0.4000000059604645,
+            0.1459999978542328,
+            0.19699999690055847,
+            0.052000001072883606,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1599999964237213
+          ],
+          "alternative_terminal": [
+            100.0,
+            78.2
+          ],
+          "alternative_type": 2,
+          "chosen": 7,
+          "chosen_tactics": [
+            1.0,
+            0.23999999463558197,
+            0.03999999910593033,
+            0.0,
+            0.0,
+            0.19699999690055847,
+            0.052000001072883606,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1599999964237213
+          ],
+          "chosen_terminal": [
+            100.0,
+            70.8
+          ],
+          "chosen_type": 2,
+          "enemy_gain_pp": 7.400000000000006,
+          "mode": "movement",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "d82dd55ab5f0870ff04a5ac0a55f7639c90571708ef75741b795a847360188b2",
+          "seed": 390056,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 14
+        }
+      ],
+      "B": [
+        {
+          "alternative": 299,
+          "alternative_tactics": [
+            1.0,
+            0.47999998927116394,
+            0.03999999910593033,
+            0.3333333432674408,
+            0.07999999821186066,
+            0.16099999845027924,
+            0.09000000357627869,
+            0.4166666567325592,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.4000000059604645
+          ],
+          "alternative_terminal": [
+            77.8,
+            100.0
+          ],
+          "alternative_type": 2,
+          "chosen": 831,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.47999998927116394,
+            0.0,
+            0.0,
+            0.4169999957084656,
+            0.0430000014603138,
+            0.4166666567325592,
+            0.0,
+            0.0,
+            0.1428571492433548,
+            0.04699999839067459,
+            0.7740384340286255,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5199999809265137
+          ],
+          "chosen_terminal": [
+            100.0,
+            82.8
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 17.200000000000003,
+          "mode": "opening",
+          "own_loss_change_pp": -22.200000000000003,
+          "root_sha256": "02813d1c13c456ef86da13be30a2aabd1b190f65e3c08ab17cdf837b0e5612f4",
+          "seed": 390049,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 2
+        },
+        {
+          "alternative": 955,
+          "alternative_tactics": [
+            0.0,
+            0.47999998927116394,
+            0.0,
+            0.1666666716337204,
+            0.0689999982714653,
+            0.16099999845027924,
+            0.09000000357627869,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alternative_terminal": [
+            100.0,
+            87.6
+          ],
+          "alternative_type": 0,
+          "chosen": 906,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.4399999976158142,
+            0.0,
+            0.0,
+            0.46000000834465027,
+            0.0430000014603138,
+            0.75,
+            0.0,
+            0.0,
+            0.1428571492433548,
+            0.04699999839067459,
+            0.7740384340286255,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5199999809265137
+          ],
+          "chosen_terminal": [
+            100.0,
+            77.8
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 9.799999999999997,
+          "mode": "opening",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+          "seed": 390050,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 1
+        },
+        {
+          "alternative": 822,
+          "alternative_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.11999999731779099,
+            0.6666666865348816,
+            0.21800000965595245,
+            0.21299999952316284,
+            0.06300000101327896,
+            0.5,
+            0.0,
+            0.1666666716337204,
+            0.0,
+            0.15700000524520874,
+            0.24880380928516388,
+            1.0,
+            1.0,
+            0.1428571492433548,
+            0.0,
+            0.0,
+            0.20000000298023224
+          ],
+          "alternative_terminal": [
+            85.0,
+            100.0
+          ],
+          "alternative_type": 3,
+          "chosen": 929,
+          "chosen_tactics": [
+            0.0,
+            0.1599999964237213,
+            0.0,
+            0.5,
+            0.20900000631809235,
+            0.15700000524520874,
+            0.06300000101327896,
+            0.5,
+            0.0,
+            0.0833333358168602,
+            0.0,
+            0.010999999940395355,
+            0.825396716594696,
+            1.0,
+            1.0,
+            0.1428571492433548,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chosen_terminal": [
+            100.0,
+            79.8
+          ],
+          "chosen_type": 4,
+          "enemy_gain_pp": 20.200000000000003,
+          "mode": "shoot",
+          "own_loss_change_pp": -15.0,
+          "root_sha256": "d6c796d0275598d7e734e798109a3039fd64fb3eec26862f4f4a7d85a1738b63",
+          "seed": 390051,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 10
+        },
+        {
+          "alternative": 929,
+          "alternative_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.07999999821186066,
+            0.0,
+            0.0,
+            0.29600000381469727,
+            0.06199999898672104,
+            0.5833333134651184,
+            0.0,
+            0.1666666716337204,
+            0.0,
+            0.09200000017881393,
+            0.35664331912994385,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.23999999463558197
+          ],
+          "alternative_terminal": [
+            65.2,
+            100.0
+          ],
+          "alternative_type": 3,
+          "chosen": 934,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.07999999821186066,
+            0.1666666716337204,
+            0.08299999684095383,
+            0.29600000381469727,
+            0.06199999898672104,
+            0.5,
+            0.0833333358168602,
+            0.25,
+            0.0,
+            0.09200000017881393,
+            0.35664331912994385,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.23999999463558197
+          ],
+          "chosen_terminal": [
+            69.2,
+            100.0
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 0.0,
+          "mode": "shoot",
+          "own_loss_change_pp": -4.0,
+          "root_sha256": "f454e801b455e714b6c4132974329432db8bba7f2e245e1eb99f17162d75a903",
+          "seed": 390052,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 9
+        },
+        {
+          "alternative": 213,
+          "alternative_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.0,
+            0.4000000059604645,
+            0.3019999861717224,
+            0.4090000092983246,
+            0.02500000037252903,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alternative_terminal": [
+            67.6,
+            100.0
+          ],
+          "alternative_type": 2,
+          "chosen": 773,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.0,
+            0.4000000059604645,
+            0.3019999861717224,
+            0.4090000092983246,
+            0.02500000037252903,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.11699999868869781,
+            0.2451612651348114,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chosen_terminal": [
+            76.8,
+            100.0
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 0.0,
+          "mode": "later",
+          "own_loss_change_pp": -9.200000000000003,
+          "root_sha256": "8b8b91aa42d4d5cd889aebf7e4a6c7c1951925b7ba2af1864b3d933f216cca37",
+          "seed": 390053,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 31
+        },
+        {
+          "alternative": 759,
+          "alternative_tactics": [
+            0.0,
+            0.03999999910593033,
+            0.0,
+            0.0,
+            0.0,
+            0.6060000061988831,
+            0.11999999731779099,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alternative_terminal": [
+            100.0,
+            69.4
+          ],
+          "alternative_type": 0,
+          "chosen": 722,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.0,
+            0.0,
+            0.0,
+            0.6060000061988831,
+            0.0989999994635582,
+            0.0,
+            0.0,
+            0.0,
+            0.20000000298023224,
+            0.020999999716877937,
+            0.6037734746932983,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.11999999731779099
+          ],
+          "chosen_terminal": [
+            100.0,
+            69.2
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 0.20000000000000284,
+          "mode": "later",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "dae449bdb173c005165bc9fdfe0fe9aabdf139bf36293db5fb4c54bd7da674b3",
+          "seed": 390054,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 29
+        },
+        {
+          "alternative": 24,
+          "alternative_tactics": [
+            1.0,
+            0.4399999976158142,
+            -0.07999999821186066,
+            0.4000000059604645,
+            0.1899999976158142,
+            0.17000000178813934,
+            0.07599999755620956,
+            0.5833333134651184,
+            0.0833333358168602,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.07999999821186066
+          ],
+          "alternative_terminal": [
+            100.0,
+            87.8
+          ],
+          "alternative_type": 2,
+          "chosen": 769,
+          "chosen_tactics": [
+            0.0,
+            0.36000001430511475,
+            0.0,
+            0.6000000238418579,
+            0.20600000023841858,
+            0.17000000178813934,
+            0.07599999755620956,
+            0.6666666865348816,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "chosen_terminal": [
+            100.0,
+            70.2
+          ],
+          "chosen_type": 0,
+          "enemy_gain_pp": 17.599999999999994,
+          "mode": "movement",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "f2d6c92e5587a3cd540be27c0462e22de183a1d36a46b2383553e4f592092d46",
+          "seed": 390055,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 27
+        },
+        {
+          "alternative": 906,
+          "alternative_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.4399999976158142,
+            0.0,
+            0.0,
+            0.46000000834465027,
+            0.0430000014603138,
+            0.75,
+            0.0,
+            0.0,
+            0.1428571492433548,
+            0.04699999839067459,
+            0.7740384340286255,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5199999809265137
+          ],
+          "alternative_terminal": [
+            70.8,
+            100.0
+          ],
+          "alternative_type": 3,
+          "chosen": 906,
+          "chosen_tactics": [
+            1.0,
+            0.03999999910593033,
+            0.4399999976158142,
+            0.0,
+            0.0,
+            0.46000000834465027,
+            0.0430000014603138,
+            0.75,
+            0.0,
+            0.0,
+            0.1428571492433548,
+            0.04699999839067459,
+            0.7740384340286255,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5199999809265137
+          ],
+          "chosen_terminal": [
+            70.8,
+            100.0
+          ],
+          "chosen_type": 3,
+          "enemy_gain_pp": 0.0,
+          "mode": "opening",
+          "own_loss_change_pp": 0.0,
+          "root_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+          "seed": 390056,
+          "tactic_names": [
+            "destination_known",
+            "nearest_enemy",
+            "closing_distance",
+            "near_allies",
+            "near_ally_value",
+            "melee_threat_value",
+            "shoot_threat_value",
+            "shooter_free_approaches",
+            "shooter_cover_gain",
+            "shooter_enemy_contact",
+            "enemy_shooter_blocks",
+            "target_value",
+            "cheap_attacker_ratio",
+            "potential_followup_allies",
+            "followup_acts_after_actor",
+            "actor_acts_twice_before_enemy",
+            "friendly_singleton_present",
+            "wait_tempo",
+            "move_distance"
+          ],
+          "turn": 1
+        }
+      ]
+    }
+  },
+  "archive_sha256": "4ce8433df0c70f2d805564fbf964a18d3d1b2c6577023e91b146f14b181f3332",
+  "competition": {
+    "A": {
+      "as_attacker": 4,
+      "battles": 8,
+      "enemy_loss_mean_pp": 89.6,
+      "enemy_loss_sum_pp": 716.8,
+      "own_loss_mean_pp": 84.975,
+      "own_loss_sum_pp": 679.8,
+      "wins": 5
+    },
+    "B": {
+      "as_attacker": 4,
+      "battles": 8,
+      "enemy_loss_mean_pp": 84.975,
+      "enemy_loss_sum_pp": 679.8,
+      "own_loss_mean_pp": 89.6,
+      "own_loss_sum_pp": 716.8,
+      "wins": 3
+    }
+  },
+  "counts": {
+    "actions": 64,
+    "battles": 64,
+    "decisions": 4238,
+    "new_examples": {
+      "A": 290,
+      "B": 243
+    },
+    "roots": 16
+  },
+  "excluded_seeds": [],
+  "experiment": "CASTLE-AB-QWEN",
+  "first_seed": 390049,
+  "generation_after": 12,
+  "generation_before": 11,
+  "interpretation": "Same seed and frozen continuation. No matched random-selection control or independent strength test. Training inclusion does not prove learning benefit.",
+  "model_sha256_before": {
+    "A": "bbfbac9b3f3d500bed3154ff5df9d56a2d04cdae24ab82e1beade6f3aa91744b",
+    "B": "c4dc3f4c41c7b5dccc90d361fe26363d22c9c9fe66f13169750166c2f596ac98"
+  },
+  "qwen": {
+    "error": "TimeoutError('timed out')",
+    "menu": {
+      "knowledge": {
+        "creatures": {
+          "angel": {
+            "abilities": {
+              "KING_2": {
+                "type": "KING",
+                "val": 2
+              },
+              "canFly": {
+                "type": "FLYING"
+              },
+              "hateArchDevils": {
+                "subtype": "archDevil",
+                "type": "HATE",
+                "val": 50
+              },
+              "hateDevils": {
+                "subtype": "devil",
+                "type": "HATE",
+                "val": 50
+              },
+              "raisesMorale": {
+                "description": "PLACEHOLDER",
+                "propagator": "ARMY",
+                "stacking": "Angels",
+                "type": "MORALE",
+                "val": 1
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 12,
+            "level": 7,
+            "shots": null,
+            "upgrades": [
+              "archangel"
+            ]
+          },
+          "archangel": {
+            "abilities": {
+              "KING_2": {
+                "type": "KING",
+                "val": 2
+              },
+              "canFly": {
+                "type": "FLYING"
+              },
+              "hateArchDevils": {
+                "subtype": "archDevil",
+                "type": "HATE",
+                "val": 50
+              },
+              "hateDevils": {
+                "subtype": "devil",
+                "type": "HATE",
+                "val": 50
+              },
+              "raisesMorale": {
+                "description": "@creatures.core.angel.bonus.raisesMorale",
+                "propagator": "ARMY",
+                "stacking": "Angels",
+                "type": "MORALE",
+                "val": 1
+              },
+              "resurrection100hp": {
+                "subtype": "resurrection",
+                "type": "SPECIFIC_SPELL_POWER",
+                "val": 100
+              },
+              "resurrects": {
+                "subtype": "resurrection",
+                "type": "SPELLCASTER",
+                "val": 3
+              },
+              "spellpoints": {
+                "type": "CASTS",
+                "val": 1
+              }
+            },
+            "doubleWide": true,
+            "faction": "castle",
+            "index": 13,
+            "level": 7,
+            "shots": null,
+            "upgrades": []
+          },
+          "archer": {
+            "abilities": {
+              "shooter": {
+                "type": "SHOOTER"
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 2,
+            "level": 2,
+            "shots": 12,
+            "upgrades": [
+              "marksman"
+            ]
+          },
+          "cavalier": {
+            "abilities": {
+              "jousting": {
+                "type": "JOUSTING",
+                "val": 5
+              }
+            },
+            "doubleWide": true,
+            "faction": "castle",
+            "index": 10,
+            "level": 6,
+            "shots": null,
+            "upgrades": [
+              "champion"
+            ]
+          },
+          "champion": {
+            "abilities": {
+              "jousting": {
+                "type": "JOUSTING",
+                "val": 5
+              }
+            },
+            "doubleWide": true,
+            "faction": "castle",
+            "index": 11,
+            "level": 6,
+            "shots": null,
+            "upgrades": []
+          },
+          "crusader": {
+            "abilities": {
+              "extraAttack": {
+                "type": "ADDITIONAL_ATTACK",
+                "val": 1
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 7,
+            "level": 4,
+            "shots": null,
+            "upgrades": []
+          },
+          "griffin": {
+            "abilities": {
+              "canFly": {
+                "type": "FLYING"
+              },
+              "extraRetaliation": {
+                "type": "ADDITIONAL_RETALIATION",
+                "val": 1
+              }
+            },
+            "doubleWide": true,
+            "faction": "castle",
+            "index": 4,
+            "level": 3,
+            "shots": null,
+            "upgrades": [
+              "royalGriffin"
+            ]
+          },
+          "halberdier": {
+            "abilities": {
+              "cavalryChargeImmunity": {
+                "type": "CHARGE_IMMUNITY"
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 1,
+            "level": 1,
+            "shots": null,
+            "upgrades": []
+          },
+          "marksman": {
+            "abilities": {
+              "extraAttack": {
+                "description": "PLACEHOLDER",
+                "effectRange": "ONLY_DISTANCE_FIGHT",
+                "type": "ADDITIONAL_ATTACK",
+                "val": 1
+              },
+              "shooter": {
+                "type": "SHOOTER"
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 3,
+            "level": 2,
+            "shots": 24,
+            "upgrades": []
+          },
+          "monk": {
+            "abilities": {
+              "shooter": {
+                "type": "SHOOTER"
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 8,
+            "level": 5,
+            "shots": 12,
+            "upgrades": [
+              "zealot"
+            ]
+          },
+          "pikeman": {
+            "abilities": {
+              "cavalryChargeImmunity": {
+                "type": "CHARGE_IMMUNITY"
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 0,
+            "level": 1,
+            "shots": null,
+            "upgrades": [
+              "halberdier"
+            ]
+          },
+          "royalGriffin": {
+            "abilities": {
+              "canFly": {
+                "type": "FLYING"
+              },
+              "unlimitedRetaliation": {
+                "type": "UNLIMITED_RETALIATIONS"
+              }
+            },
+            "doubleWide": true,
+            "faction": "castle",
+            "index": 5,
+            "level": 3,
+            "shots": null,
+            "upgrades": []
+          },
+          "swordsman": {
+            "abilities": {},
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 6,
+            "level": 4,
+            "shots": null,
+            "upgrades": [
+              "crusader"
+            ]
+          },
+          "zealot": {
+            "abilities": {
+              "noMeleePenalty": {
+                "type": "NO_MELEE_PENALTY"
+              },
+              "shooter": {
+                "type": "SHOOTER"
+              }
+            },
+            "doubleWide": false,
+            "faction": "castle",
+            "index": 9,
+            "level": 5,
+            "shots": 24,
+            "upgrades": []
+          }
+        },
+        "faction": "castle",
+        "levels": [
+          {
+            "base": "pikeman",
+            "level": 1,
+            "quantity": 100,
+            "upgrade": "halberdier"
+          },
+          {
+            "base": "archer",
+            "level": 2,
+            "quantity": 70,
+            "upgrade": "marksman"
+          },
+          {
+            "base": "griffin",
+            "level": 3,
+            "quantity": 50,
+            "upgrade": "royalGriffin"
+          },
+          {
+            "base": "swordsman",
+            "level": 4,
+            "quantity": 30,
+            "upgrade": "crusader"
+          },
+          {
+            "base": "monk",
+            "level": 5,
+            "quantity": 20,
+            "upgrade": "zealot"
+          },
+          {
+            "base": "cavalier",
+            "level": 6,
+            "quantity": 10,
+            "upgrade": "champion"
+          },
+          {
+            "base": "angel",
+            "level": 7,
+            "quantity": 5,
+            "upgrade": "archangel"
+          }
+        ],
+        "limitations": [
+          "Static configuration, not full effective combat stats. Attack, defense, movement, damage and HP are measured at runtime.",
+          "Creature ability metadata is not evidence that V15 exposes an action. Archangel resurrection is not among the five V15 action types."
+        ],
+        "schema": 1,
+        "source_blob": "1322c7fcf047f161887149f826da8b39710d1c8f",
+        "source_commit": "d5b2e438f2096acf8d9a23002c5e41459c1419ad",
+        "source_path": "config/creatures/castle.json"
+      },
+      "tactical_columns": [
+        "destination_known",
+        "nearest_enemy",
+        "closing_distance",
+        "near_allies",
+        "near_ally_value",
+        "melee_threat_value",
+        "shoot_threat_value",
+        "shooter_free_approaches",
+        "shooter_cover_gain",
+        "shooter_enemy_contact",
+        "enemy_shooter_blocks",
+        "target_value",
+        "cheap_attacker_ratio",
+        "potential_followup_allies",
+        "followup_acts_after_actor",
+        "actor_acts_twice_before_enemy",
+        "friendly_singleton_present",
+        "wait_tempo",
+        "move_distance"
+      ],
+      "teams": {
+        "A": [
+          {
+            "candidates": [
+              {
+                "action": 147,
+                "forecast": [
+                  0.02037,
+                  0.02735,
+                  -0.00606,
+                  0.0029,
+                  0.00018,
+                  0.08421,
+                  0.07582,
+                  0.08783,
+                  0.9268,
+                  0.83445
+                ],
+                "id": 1,
+                "tactics": [
+                  0.0,
+                  0.28,
+                  0.0,
+                  0.6,
+                  0.24,
+                  0.234,
+                  0.001,
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "type": 1
+              },
+              {
+                "action": 128,
+                "forecast": [
+                  0.03267,
+                  0.03723,
+                  -0.00623,
+                  0.00291,
+                  -0.00342,
+                  0.07908,
+                  0.08408,
+                  0.09142,
+                  0.95272,
+                  0.85443
+                ],
+                "id": 2,
+                "tactics": [
+                  1.0,
+                  0.08,
+                  0.2,
+                  0.0,
+                  0.0,
+                  0.506,
+                  0.001,
+                  0.75,
+                  -0.25,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.24
+                ],
+                "type": 2
+              },
+              {
+                "action": 973,
+                "forecast": [
+                  0.02972,
+                  0.03157,
+                  0.00648,
+                  0.00222,
+                  -0.00026,
+                  0.07673,
+                  0.07342,
+                  0.07426,
+                  0.93845,
+                  0.84121
+                ],
+                "id": 3,
+                "tactics": [
+                  0.0,
+                  0.28,
+                  0.0,
+                  0.6,
+                  0.24,
+                  0.234,
+                  0.001,
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.117,
+                  0.11364,
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "type": 4
+              },
+              {
+                "action": 137,
+                "forecast": [
+                  0.01698,
+                  0.03091,
+                  -0.00564,
+                  0.00288,
+                  -0.00259,
+                  0.07455,
+                  0.07458,
+                  0.08065,
+                  0.92791,
+                  0.83299
+                ],
+                "id": 4,
+                "tactics": [
+                  1.0,
+                  0.2,
+                  0.08,
+                  0.8,
+                  0.312,
+                  0.351,
+                  0.001,
+                  0.75,
+                  -0.25,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.12
+                ],
+                "type": 2
+              },
+              {
+                "action": 122,
+                "forecast": [
+                  0.02074,
+                  0.02789,
+                  -0.00524,
+                  0.00286,
+                  -0.0001,
+                  0.08275,
+                  0.07338,
+                  0.08302,
+                  0.92646,
+                  0.83493
+                ],
+                "id": 5,
+                "tactics": [
+                  1.0,
+                  0.32,
+                  -0.04,
+                  0.2,
+                  0.072,
+                  0.351,
+                  0.001,
+                  0.41667,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.24
+                ],
+                "type": 2
+              },
+              {
+                "action": 133,
+                "forecast": [
+                  0.01879,
+                  0.03176,
+                  -0.00622,
+                  0.00291,
+                  -0.00701,
+                  0.07433,
+                  0.08647,
+                  0.08932,
+                  0.94424,
+                  0.84277
+                ],
+                "id": 6,
+                "tactics": [
+                  1.0,
+                  0.04,
+                  0.24,
+                  0.2,
+                  0.162,
+                  0.506,
+                  0.001,
+                  0.66667,
+                  -0.16667,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.24
+                ],
+                "type": 2
+              }
+            ],
+            "enemy_gain": 15.799999999999997,
+            "mode": "shoot",
+            "own_saving": 0.0,
+            "root_sha256": "64c31f9bdf3048eb0720ff116b700edb98bc4a5f033ffee1482a91c431a0e242",
+            "round": 2,
+            "seed": 390052,
+            "side": 1,
+            "slots": {
+              "Attack": [
+                [
+                  6,
+                  6,
+                  9,
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  6,
+                  6,
+                  "",
+                  12,
+                  12,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Defense": [
+                [
+                  5,
+                  3,
+                  9,
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  3,
+                  "",
+                  12,
+                  10,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (max)": [
+                [
+                  3,
+                  3,
+                  6,
+                  10,
+                  "",
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  3,
+                  3,
+                  "",
+                  10,
+                  12,
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (min)": [
+                [
+                  2,
+                  2,
+                  3,
+                  7,
+                  "",
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  2,
+                  2,
+                  "",
+                  7,
+                  10,
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP": [
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  "",
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  "",
+                  35,
+                  30,
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP left": [
+                [
+                  1,
+                  4,
+                  17,
+                  8,
+                  "",
+                  100,
+                  107,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  "",
+                  35,
+                  10,
+                  75,
+                  234,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Qty": [
+                [
+                  93,
+                  1,
+                  28,
+                  27,
+                  "",
+                  10,
+                  3,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  100,
+                  70,
+                  "",
+                  30,
+                  4,
+                  6,
+                  3,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Queue": [
+                [
+                  5,
+                  1,
+                  10,
+                  3,
+                  "",
+                  11,
+                  8,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  6,
+                  2,
+                  "",
+                  4,
+                  0,
+                  7,
+                  9,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Shots": [
+                [
+                  0,
+                  24,
+                  0,
+                  0,
+                  "",
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  0,
+                  22,
+                  "",
+                  0,
+                  24,
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Speed": [
+                [
+                  5,
+                  6,
+                  9,
+                  6,
+                  "",
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  6,
+                  "",
+                  6,
+                  7,
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "State": [
+                [
+                  "WAR",
+                  "WA",
+                  "WR",
+                  "WAR",
+                  "",
+                  "WR",
+                  "WR",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "WAR",
+                  "WAR",
+                  "",
+                  "WAR",
+                  "WAR",
+                  "AR",
+                  "W",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            "tested": [
+              {
+                "action": 848,
+                "action_type": 3,
+                "case": "390052-baseline",
+                "interval_loss_pct": {
+                  "1": [
+                    2.0,
+                    0.0
+                  ],
+                  "3": [
+                    2.0,
+                    1.4
+                  ],
+                  "5": [
+                    9.4,
+                    2.0
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  69.2
+                ],
+                "turn": 22,
+                "winner": 0
+              },
+              {
+                "action": 974,
+                "action_type": 4,
+                "case": "390052-t22-a974",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    0.0,
+                    4.0
+                  ],
+                  "5": [
+                    6.6,
+                    4.2
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  76.6
+                ],
+                "turn": 22,
+                "winner": 0
+              },
+              {
+                "action": 142,
+                "action_type": 2,
+                "case": "390052-t22-a142",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    0.0,
+                    4.0
+                  ],
+                  "5": [
+                    6.6,
+                    4.2
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  85.0
+                ],
+                "turn": 22,
+                "winner": 0
+              },
+              {
+                "action": 975,
+                "action_type": 0,
+                "case": "390052-t22-a975",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    0.0,
+                    4.0
+                  ],
+                  "5": [
+                    6.6,
+                    4.0
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  82.4
+                ],
+                "turn": 22,
+                "winner": 0
+              }
+            ],
+            "turn": 22,
+            "values": [
+              303,
+              293
+            ]
+          },
+          {
+            "candidates": [
+              {
+                "action": 5,
+                "forecast": [
+                  0.05163,
+                  0.05924,
+                  0.00197,
+                  -0.00623,
+                  -0.01012,
+                  0.11736,
+                  0.04965,
+                  0.11795,
+                  0.96885,
+                  0.89525
+                ],
+                "id": 7,
+                "tactics": [
+                  0.0,
+                  0.28,
+                  0.0,
+                  0.2,
+                  0.052,
+                  0.197,
+                  0.052,
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "type": 1
+              },
+              {
+                "action": 15,
+                "forecast": [
+                  0.05351,
+                  0.06288,
+                  0.00173,
+                  -0.00623,
+                  -0.01008,
+                  0.11529,
+                  0.04875,
+                  0.12226,
+                  0.97129,
+                  0.89662
+                ],
+                "id": 8,
+                "tactics": [
+                  1.0,
+                  0.16,
+                  0.12,
+                  0.2,
+                  0.094,
+                  0.248,
+                  0.052,
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.2
+                ],
+                "type": 2
+              },
+              {
+                "action": 8,
+                "forecast": [
+                  0.05159,
+                  0.0629,
+                  6e-05,
+                  -0.00197,
+                  -0.01028,
+                  0.11162,
+                  0.04454,
+                  0.118,
+                  0.96532,
+                  0.89295
+                ],
+                "id": 9,
+                "tactics": [
+                  1.0,
+                  0.24,
+                  0.04,
+                  0.4,
+                  0.146,
+                  0.197,
+                  0.052,
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.12
+                ],
+                "type": 2
+              },
+              {
+                "action": 10,
+                "forecast": [
+                  0.05053,
+                  0.06162,
+                  -0.00083,
+                  -0.00034,
+                  -0.00963,
+                  0.11114,
+                  0.03968,
+                  0.11863,
+                  0.95922,
+                  0.88876
+                ],
+                "id": 10,
+                "tactics": [
+                  1.0,
+                  0.24,
+                  0.04,
+                  0.4,
+                  0.146,
+                  0.197,
+                  0.052,
+                  0.33333,
+                  0.16667,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.04
+                ],
+                "type": 2
+              },
+              {
+                "action": 21,
+                "forecast": [
+                  0.05434,
+                  0.06337,
+                  0.00169,
+                  -0.00689,
+                  -0.00921,
+                  0.11528,
+                  0.04872,
+                  0.12403,
+                  0.97115,
+                  0.89598
+                ],
+                "id": 11,
+                "tactics": [
+                  1.0,
+                  0.08,
+                  0.2,
+                  0.2,
+                  0.094,
+                  0.197,
+                  0.052,
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.2
+                ],
+                "type": 2
+              }
+            ],
+            "enemy_gain": 7.400000000000006,
+            "mode": "movement",
+            "own_saving": 0.0,
+            "root_sha256": "d82dd55ab5f0870ff04a5ac0a55f7639c90571708ef75741b795a847360188b2",
+            "round": 1,
+            "seed": 390056,
+            "side": 1,
+            "slots": {
+              "Attack": [
+                [
+                  6,
+                  6,
+                  9,
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  6,
+                  6,
+                  9,
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Defense": [
+                [
+                  5,
+                  3,
+                  9,
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  3,
+                  9,
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (max)": [
+                [
+                  3,
+                  3,
+                  6,
+                  10,
+                  "",
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  3,
+                  3,
+                  6,
+                  10,
+                  "",
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (min)": [
+                [
+                  2,
+                  2,
+                  3,
+                  7,
+                  "",
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  2,
+                  2,
+                  3,
+                  7,
+                  "",
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP": [
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  "",
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  "",
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP left": [
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  "",
+                  75,
+                  227,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  "",
+                  100,
+                  141,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Qty": [
+                [
+                  100,
+                  70,
+                  50,
+                  30,
+                  "",
+                  6,
+                  5,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  100,
+                  70,
+                  50,
+                  30,
+                  "",
+                  10,
+                  3,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Queue": [
+                [
+                  11,
+                  7,
+                  4,
+                  9,
+                  "",
+                  5,
+                  2,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  0,
+                  8,
+                  1,
+                  10,
+                  "",
+                  6,
+                  3,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Shots": [
+                [
+                  0,
+                  22,
+                  0,
+                  0,
+                  "",
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  0,
+                  22,
+                  0,
+                  0,
+                  "",
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Speed": [
+                [
+                  5,
+                  6,
+                  9,
+                  6,
+                  "",
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  6,
+                  9,
+                  6,
+                  "",
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "State": [
+                [
+                  "WR",
+                  "WR",
+                  "WR",
+                  "WR",
+                  "",
+                  "WR",
+                  "WR",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "WAR",
+                  "WR",
+                  "AR",
+                  "WR",
+                  "",
+                  "WR",
+                  "W",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            "tested": [
+              {
+                "action": 7,
+                "action_type": 2,
+                "case": "390056-baseline",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    7.2,
+                    0.0
+                  ],
+                  "5": [
+                    7.2,
+                    8.0
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  70.8
+                ],
+                "turn": 14,
+                "winner": 0
+              },
+              {
+                "action": 4,
+                "action_type": 2,
+                "case": "390056-t14-a4",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    7.2,
+                    0.0
+                  ],
+                  "5": [
+                    7.2,
+                    8.0
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  69.6
+                ],
+                "turn": 14,
+                "winner": 0
+              },
+              {
+                "action": 20,
+                "action_type": 2,
+                "case": "390056-t14-a20",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    7.2,
+                    0.0
+                  ],
+                  "5": [
+                    7.2,
+                    8.0
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  78.2
+                ],
+                "turn": 14,
+                "winner": 0
+              },
+              {
+                "action": 907,
+                "action_type": 0,
+                "case": "390056-t14-a907",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    0.0,
+                    0.0
+                  ],
+                  "5": [
+                    7.2,
+                    2.4
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  65.0
+                ],
+                "turn": 14,
+                "winner": 0
+              }
+            ],
+            "turn": 14,
+            "values": [
+              424,
+              388
+            ]
+          }
+        ],
+        "B": [
+          {
+            "candidates": [
+              {
+                "action": 932,
+                "forecast": [
+                  0.05028,
+                  0.05491,
+                  0.0059,
+                  -0.00442,
+                  -0.00198,
+                  0.08091,
+                  0.05033,
+                  0.08249,
+                  0.84026,
+                  0.92059
+                ],
+                "id": 1,
+                "tactics": [
+                  0.0,
+                  0.16,
+                  0.0,
+                  0.5,
+                  0.209,
+                  0.157,
+                  0.063,
+                  0.5,
+                  0.0,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.14286,
+                  0.0,
+                  0.14286,
+                  0.0
+                ],
+                "type": 0
+              },
+              {
+                "action": 40,
+                "forecast": [
+                  0.04929,
+                  0.06266,
+                  0.0056,
+                  -0.00312,
+                  -0.00215,
+                  0.0863,
+                  0.05105,
+                  0.08181,
+                  0.84713,
+                  0.9339
+                ],
+                "id": 2,
+                "tactics": [
+                  0.0,
+                  0.16,
+                  0.0,
+                  0.5,
+                  0.209,
+                  0.157,
+                  0.063,
+                  0.5,
+                  0.0,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.14286,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "type": 1
+              },
+              {
+                "action": 30,
+                "forecast": [
+                  0.05363,
+                  0.05683,
+                  0.0087,
+                  -0.00413,
+                  -0.0018,
+                  0.08473,
+                  0.06185,
+                  0.08147,
+                  0.85677,
+                  0.93582
+                ],
+                "id": 3,
+                "tactics": [
+                  1.0,
+                  0.2,
+                  -0.04,
+                  0.0,
+                  0.0,
+                  0.213,
+                  0.063,
+                  0.75,
+                  -0.25,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.14286,
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "type": 2
+              },
+              {
+                "action": 931,
+                "forecast": [
+                  0.06809,
+                  0.06026,
+                  0.02683,
+                  0.00182,
+                  0.00217,
+                  0.07865,
+                  0.0505,
+                  0.07862,
+                  0.87803,
+                  0.95871
+                ],
+                "id": 4,
+                "tactics": [
+                  0.0,
+                  0.16,
+                  0.0,
+                  0.5,
+                  0.209,
+                  0.157,
+                  0.063,
+                  0.5,
+                  0.0,
+                  0.08333,
+                  0.0,
+                  0.157,
+                  0.2488,
+                  1.0,
+                  1.0,
+                  0.14286,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "type": 4
+              },
+              {
+                "action": 48,
+                "forecast": [
+                  0.05102,
+                  0.05344,
+                  0.00868,
+                  -0.00584,
+                  -0.0032,
+                  0.08211,
+                  0.05967,
+                  0.08094,
+                  0.85066,
+                  0.92732
+                ],
+                "id": 5,
+                "tactics": [
+                  1.0,
+                  0.08,
+                  0.08,
+                  0.66667,
+                  0.218,
+                  0.157,
+                  0.063,
+                  0.58333,
+                  -0.08333,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.14286,
+                  0.0,
+                  0.0,
+                  0.12
+                ],
+                "type": 2
+              },
+              {
+                "action": 50,
+                "forecast": [
+                  0.04901,
+                  0.05404,
+                  0.0073,
+                  -0.00442,
+                  -0.00345,
+                  0.08198,
+                  0.05941,
+                  0.08156,
+                  0.8502,
+                  0.92816
+                ],
+                "id": 6,
+                "tactics": [
+                  1.0,
+                  0.08,
+                  0.08,
+                  0.66667,
+                  0.218,
+                  0.157,
+                  0.063,
+                  0.41667,
+                  0.08333,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.14286,
+                  0.0,
+                  0.0,
+                  0.08
+                ],
+                "type": 2
+              },
+              {
+                "action": 53,
+                "forecast": [
+                  0.04447,
+                  0.0521,
+                  -0.00195,
+                  -0.00925,
+                  -0.00574,
+                  0.08367,
+                  0.06989,
+                  0.09045,
+                  0.83897,
+                  0.91667
+                ],
+                "id": 7,
+                "tactics": [
+                  1.0,
+                  0.04,
+                  0.12,
+                  0.66667,
+                  0.218,
+                  0.213,
+                  0.063,
+                  0.5,
+                  0.0,
+                  0.16667,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.14286,
+                  0.0,
+                  0.0,
+                  0.2
+                ],
+                "type": 2
+              }
+            ],
+            "enemy_gain": 20.200000000000003,
+            "mode": "shoot",
+            "own_saving": 15.0,
+            "root_sha256": "d6c796d0275598d7e734e798109a3039fd64fb3eec26862f4f4a7d85a1738b63",
+            "round": 1,
+            "seed": 390051,
+            "side": 1,
+            "slots": {
+              "Attack": [
+                [
+                  6,
+                  6,
+                  9,
+                  12,
+                  12,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  6,
+                  6,
+                  9,
+                  12,
+                  12,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Defense": [
+                [
+                  5,
+                  3,
+                  9,
+                  12,
+                  10,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  3,
+                  9,
+                  12,
+                  10,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (max)": [
+                [
+                  3,
+                  3,
+                  6,
+                  10,
+                  12,
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  3,
+                  3,
+                  6,
+                  10,
+                  12,
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (min)": [
+                [
+                  2,
+                  2,
+                  3,
+                  7,
+                  10,
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  2,
+                  2,
+                  3,
+                  7,
+                  10,
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP": [
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  30,
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  25,
+                  35,
+                  30,
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP left": [
+                [
+                  10,
+                  10,
+                  13,
+                  35,
+                  10,
+                  100,
+                  147,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  22,
+                  35,
+                  10,
+                  100,
+                  98,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Qty": [
+                [
+                  100,
+                  70,
+                  30,
+                  30,
+                  4,
+                  10,
+                  4,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  100,
+                  70,
+                  23,
+                  30,
+                  4,
+                  10,
+                  5,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Queue": [
+                [
+                  3,
+                  13,
+                  9,
+                  1,
+                  12,
+                  5,
+                  7,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  4,
+                  0,
+                  8,
+                  2,
+                  11,
+                  10,
+                  6,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Shots": [
+                [
+                  0,
+                  22,
+                  0,
+                  0,
+                  24,
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  0,
+                  24,
+                  0,
+                  0,
+                  24,
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Speed": [
+                [
+                  5,
+                  6,
+                  9,
+                  6,
+                  7,
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  6,
+                  9,
+                  6,
+                  7,
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "State": [
+                [
+                  "WAR",
+                  "WR",
+                  "WR",
+                  "WAR",
+                  "W",
+                  "AR",
+                  "W",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "WAR",
+                  "WAR",
+                  "WR",
+                  "WAR",
+                  "W",
+                  "WR",
+                  "W",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            "tested": [
+              {
+                "action": 929,
+                "action_type": 4,
+                "case": "390051-baseline",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    2.0
+                  ],
+                  "3": [
+                    6.4,
+                    8.4
+                  ],
+                  "5": [
+                    6.4,
+                    8.4
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  79.8
+                ],
+                "turn": 10,
+                "winner": 0
+              },
+              {
+                "action": 822,
+                "action_type": 3,
+                "case": "390051-t10-a822",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    6.4,
+                    6.4
+                  ],
+                  "5": [
+                    6.4,
+                    13.0
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  85.0,
+                  100.0
+                ],
+                "turn": 10,
+                "winner": 1
+              },
+              {
+                "action": 925,
+                "action_type": 4,
+                "case": "390051-t10-a925",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    1.4
+                  ],
+                  "3": [
+                    6.4,
+                    7.8
+                  ],
+                  "5": [
+                    6.4,
+                    7.8
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  89.0,
+                  100.0
+                ],
+                "turn": 10,
+                "winner": 1
+              },
+              {
+                "action": 28,
+                "action_type": 2,
+                "case": "390051-t10-a28",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    6.4,
+                    6.4
+                  ],
+                  "5": [
+                    6.4,
+                    6.4
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  94.0,
+                  100.0
+                ],
+                "turn": 10,
+                "winner": 1
+              }
+            ],
+            "turn": 10,
+            "values": [
+              399,
+              420
+            ]
+          },
+          {
+            "candidates": [
+              {
+                "action": 6,
+                "forecast": [
+                  0.0382,
+                  0.0249,
+                  -0.0035,
+                  0.01366,
+                  -0.01049,
+                  0.05596,
+                  0.07535,
+                  0.05031,
+                  0.87868,
+                  0.91836
+                ],
+                "id": 8,
+                "tactics": [
+                  1.0,
+                  0.28,
+                  0.08,
+                  0.0,
+                  0.0,
+                  0.403,
+                  0.076,
+                  0.66667,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.2
+                ],
+                "type": 2
+              },
+              {
+                "action": 28,
+                "forecast": [
+                  0.02886,
+                  0.02174,
+                  -0.00838,
+                  0.01532,
+                  -0.01,
+                  0.04999,
+                  0.06214,
+                  0.04057,
+                  0.86405,
+                  0.90171
+                ],
+                "id": 9,
+                "tactics": [
+                  1.0,
+                  0.4,
+                  -0.04,
+                  0.6,
+                  0.206,
+                  0.17,
+                  0.076,
+                  0.66667,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.04
+                ],
+                "type": 2
+              },
+              {
+                "action": 11,
+                "forecast": [
+                  0.02894,
+                  0.02494,
+                  -0.00919,
+                  0.01718,
+                  -0.00956,
+                  0.05167,
+                  0.06391,
+                  0.0428,
+                  0.8679,
+                  0.90852
+                ],
+                "id": 10,
+                "tactics": [
+                  1.0,
+                  0.48,
+                  -0.12,
+                  0.2,
+                  0.076,
+                  0.17,
+                  0.076,
+                  0.58333,
+                  0.08333,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.12
+                ],
+                "type": 2
+              },
+              {
+                "action": 38,
+                "forecast": [
+                  0.03894,
+                  0.02041,
+                  -0.00297,
+                  0.01074,
+                  -0.01153,
+                  0.05482,
+                  0.07434,
+                  0.04916,
+                  0.87309,
+                  0.90862
+                ],
+                "id": 11,
+                "tactics": [
+                  1.0,
+                  0.16,
+                  0.2,
+                  0.2,
+                  0.123,
+                  0.28,
+                  0.076,
+                  0.66667,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.2
+                ],
+                "type": 2
+              }
+            ],
+            "enemy_gain": 17.599999999999994,
+            "mode": "movement",
+            "own_saving": 0.0,
+            "root_sha256": "f2d6c92e5587a3cd540be27c0462e22de183a1d36a46b2383553e4f592092d46",
+            "round": 2,
+            "seed": 390055,
+            "side": 1,
+            "slots": {
+              "Attack": [
+                [
+                  6,
+                  6,
+                  "",
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  6,
+                  6,
+                  "",
+                  12,
+                  12,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Defense": [
+                [
+                  6,
+                  3,
+                  "",
+                  12,
+                  "",
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  3,
+                  "",
+                  12,
+                  10,
+                  16,
+                  30,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (max)": [
+                [
+                  3,
+                  3,
+                  "",
+                  10,
+                  "",
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  3,
+                  3,
+                  "",
+                  10,
+                  12,
+                  25,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Dmg (min)": [
+                [
+                  2,
+                  2,
+                  "",
+                  7,
+                  "",
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  2,
+                  2,
+                  "",
+                  7,
+                  10,
+                  20,
+                  50,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP": [
+                [
+                  10,
+                  10,
+                  "",
+                  35,
+                  "",
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  "",
+                  35,
+                  30,
+                  100,
+                  250,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "HP left": [
+                [
+                  10,
+                  10,
+                  "",
+                  32,
+                  "",
+                  81,
+                  26,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  10,
+                  10,
+                  "",
+                  35,
+                  10,
+                  93,
+                  224,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Qty": [
+                [
+                  100,
+                  70,
+                  "",
+                  29,
+                  "",
+                  10,
+                  3,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  100,
+                  70,
+                  "",
+                  30,
+                  4,
+                  10,
+                  1,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Queue": [
+                [
+                  10,
+                  7,
+                  "",
+                  9,
+                  "",
+                  4,
+                  2,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  0,
+                  8,
+                  "",
+                  1,
+                  6,
+                  5,
+                  3,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Shots": [
+                [
+                  0,
+                  22,
+                  "",
+                  0,
+                  "",
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  0,
+                  21,
+                  "",
+                  0,
+                  23,
+                  0,
+                  0,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "Speed": [
+                [
+                  5,
+                  6,
+                  "",
+                  6,
+                  "",
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  5,
+                  6,
+                  "",
+                  6,
+                  7,
+                  9,
+                  18,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "State": [
+                [
+                  "WR",
+                  "WR",
+                  "",
+                  "WR",
+                  "",
+                  "WR",
+                  "WR",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "WAR",
+                  "WR",
+                  "",
+                  "AR",
+                  "WR",
+                  "WR",
+                  "W",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            "tested": [
+              {
+                "action": 769,
+                "action_type": 0,
+                "case": "390055-baseline",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    0.0,
+                    0.0
+                  ],
+                  "5": [
+                    4.2,
+                    6.4
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  70.2
+                ],
+                "turn": 27,
+                "winner": 0
+              },
+              {
+                "action": 2,
+                "action_type": 2,
+                "case": "390055-t27-a2",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    4.2,
+                    0.0
+                  ],
+                  "5": [
+                    7.0,
+                    7.8
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  85.6
+                ],
+                "turn": 27,
+                "winner": 0
+              },
+              {
+                "action": 24,
+                "action_type": 2,
+                "case": "390055-t27-a24",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    1.8,
+                    0.0
+                  ],
+                  "5": [
+                    4.6,
+                    9.2
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  87.8
+                ],
+                "turn": 27,
+                "winner": 0
+              },
+              {
+                "action": 27,
+                "action_type": 1,
+                "case": "390055-t27-a27",
+                "interval_loss_pct": {
+                  "1": [
+                    0.0,
+                    0.0
+                  ],
+                  "3": [
+                    4.2,
+                    0.0
+                  ],
+                  "5": [
+                    8.4,
+                    7.8
+                  ]
+                },
+                "side": 1,
+                "terminal_loss_pct": [
+                  100.0,
+                  73.8
+                ],
+                "turn": 27,
+                "winner": 0
+              }
+            ],
+            "turn": 27,
+            "values": [
+              309,
+              256
+            ]
+          }
+        ]
+      }
+    },
+    "plans": [],
+    "seconds": 360.10607480444014,
+    "status": "REJECTED"
+  },
+  "qwen_evidence": [],
+  "schema": 1,
+  "session": "20261222T210558Z-2938169",
+  "source_report_sha256": "d454b0c37eef772c989180761e4c4e1386bd955073eaf720ea461558fc16eb6b",
+  "task_commit": "18679dbd57f5b44f8b9948c02ccd98c8b69550ec",
+  "training": {
+    "A": {
+      "corpus_sha256": "8dfa78688a7da4b42213c657f4d6678ef53b554927234115c96ff49cc0ff6ac0",
+      "examples": 4084,
+      "metrics": {
+        "coordinator_examples": 961,
+        "coordinator_graphs": 824,
+        "expert_examples": 3123,
+        "expert_graphs": 2540,
+        "fit_mse": [
+          0.0005664784694090486,
+          0.0005693540442734957,
+          0.0001647509343456477,
+          0.000147235652548261,
+          0.00016684349975548685,
+          0.0009566943626850843,
+          0.000997484545223415,
+          0.0008907750016078353,
+          0.019237488508224487,
+          0.02937174215912819
+        ]
+      },
+      "model_sha256": "4055c69934a735a1aafbea4450543b026673bb0ec01eea8e46509ed7e806d484",
+      "unique_graphs": 3364
+    },
+    "B": {
+      "corpus_sha256": "4a849bca483a8ea244a19df7100836e1ae02a6957b7742c45b3a44f3d004f87e",
+      "examples": 3809,
+      "metrics": {
+        "coordinator_examples": 899,
+        "coordinator_graphs": 756,
+        "expert_examples": 2910,
+        "expert_graphs": 2332,
+        "fit_mse": [
+          0.0005489184986799955,
+          0.000622331746853888,
+          0.00026086063007824123,
+          0.0002114094386342913,
+          0.00012074277765350416,
+          0.0008740683551877737,
+          0.0009221775108017027,
+          0.001009548781439662,
+          0.02758084423840046,
+          0.015228300355374813
+        ]
+      },
+      "model_sha256": "bc5c6c62f4bb310c32d7eb2d53faee92e8ec666e10ca3f3abfa1e65b0385af3d",
+      "unique_graphs": 3088
+    }
+  }
+}
