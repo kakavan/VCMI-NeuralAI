@@ -185,3 +185,5 @@
 - CASTLE 0.3 PASS16/16,1119 decisions,4 roots (3 unique graphs),16 action records. WAIT promising on two seeds, no training. 0.3b four isolated stratified collection lanes prepared, native validation pending. [Evidence/plan](research/035-castle/CASTLE-003b-plan.md).
 
 - CASTLE 0.3b PASS111/111,7408 decisions,24 roots/19 unique hashes/127 action records. Attacker opening WAIT4/4 vs RA baseline2/4, exploratory. 0.3c eight isolated lanes with preassigned AF/RA policy pairs prepared; no training yet. [Result/plan](research/035-castle/CASTLE-003c-plan.md).
+
+- CASTLE 0.3c PASS 221/221, 14210 decisions, 48 roots / 38 hashes, 253 action records. NIGHT 0.4 prepared: eight-seed batches, movement-only stratum, reserve/cursor, compact per-batch audit archives and morning summary. Native preflight pending. [Plan](research/035-castle/CASTLE-NIGHT004-plan.md).

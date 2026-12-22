@@ -280,3 +280,6 @@ Report SHA4a006224:16/16 PASS,1119 decisions,4 roots/3 hashes/16 action records;
 
 ## 2026-12-22 — CASTLE 0.3b result / 0.3c
 Report SHA989218f7. 111/111 terminal,7408 decisions,24 complete roots/19 hashes/127 action records; all reported terminal joins independently recomputed. Hindsight alternative improves18/24; opening attacker WAIT4/4 wins vs2/4 baseline. Four control checks pass per report; raw intervals not independently verified. 0.3c eight fresh seed lanes, two per AF/RA pair, exact same worker and selector; record continuation policies. No promotion or training. Server validation pending.
+
+## 2026-12-22 — CASTLE 0.3c / NIGHT004
+Uploaded report SHA38a3ca5e. 221/221 PASS,14210 decisions,48 roots/38 hashes/253 action records. Independent compact checks passed, raw not audited. Opening WAIT7/8 wins vs3/8 original. Night adds movement-only stratum and bounded repeated eight-seed batches with atomic cursor, stop gates and evidence archives. No training/promotion; native integration pending.
