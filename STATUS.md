@@ -189,3 +189,5 @@
 - CASTLE 0.3c PASS 221/221, 14210 decisions, 48 roots / 38 hashes, 253 action records. NIGHT 0.4 prepared: eight-seed batches, movement-only stratum, reserve/cursor, compact per-batch audit archives and morning summary. Native preflight pending. [Plan](research/035-castle/CASTLE-NIGHT004-plan.md).
 
 - CASTLE SELFPLAY 0.5 experimental neural night prepared: bootstrap 396 Castle action labels, four specialists + coordinator, both sides frozen neural weights, retrain after each accepted eight-lane batch. Three local synthetic tests passed (labels, train/restore, guard/selection); archived initial graph yields 882 features per action. Native integration pending; no claim of improvement or promotion. [Plan](research/035-castle/CASTLE-SELFPLAY005-plan.md).
+
+- CASTLE A/B SELFPLAY 0.6 prepared: independent neural teams, common Castle-only bootstrap then separate corpora, short eight-lane batches, both retrained between batches, no promotion. Server native preflight pending. [Plan](research/035-castle/CASTLE-AB006-plan.md).

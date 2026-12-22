@@ -286,3 +286,6 @@ Uploaded report SHA38a3ca5e. 221/221 PASS,14210 decisions,48 roots/38 hashes/253
 
 ## 2026-12-22 — CASTLE SELFPLAY 0.5
 User requests actual neural self-play and overnight learning, not AF/RA collection alone. Separate Castle-only implementation with 396 audited bootstrap samples, four NumPy MLP specialists + learned coordinator, hash-disjoint training groups, frozen weights during battles, selected trajectory and controlled alternative labels, retrain between batches, checkpoint history and resume. Three synthetic tests and archived initial-graph feature calculation passed locally. No native run yet, no strength claim or promotion; active resurrection unsupported, interval labels not causal attribution. [Plan](research/035-castle/CASTLE-SELFPLAY005-plan.md).
+
+## 2026-12-22 — CASTLE A/B SELFPLAY 0.6
+User clarifies independent teams A/B, fight/analyze/retrain continuously. Adapt shared-weight 0.5 to separate weights and experience, balanced sides, shorter eight-lane batches, explicit per-team loss/forecast-error and alternative comparison reports; immutable paired checkpoint update. Two local helper tests pass. Server bootstrap and native validation pending; no claim of improvement.
