@@ -292,3 +292,6 @@ User clarifies independent teams A/B, fight/analyze/retrain continuously. Adapt 
 
 ## 2026-12-22 — CASTLE AB006 / AB007
 Report SHA dcc15533:47 PASS/3 FAILED,4520 decisions,11 complete roots/44 actions; batch not accepted, no retraining. AB007 adds19 tactical proxies, guided exploration, stronger progress guard, validated round cap-only exclusion and minimum completed orientation coverage. New schema/bootstrap, preserve old artifacts. Three local synthetic tests pass; native validation pending.
+
+## 2026-12-22 — CASTLE AB007 / AB008
+Report SHA f09ecf15:64/64 PASS,7921 decisions,16 roots/15 hashes/64 actions,8 completed lanes. A6/B2 baseline wins; no training evidence in report. AB008 Qwen mentor selects concrete legal untested actions for strict replay and measured labels, preserves committed 007 pair and separate state. Local strict menu test pass, integrated server validation pending.

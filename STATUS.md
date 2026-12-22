@@ -193,3 +193,5 @@
 - CASTLE A/B SELFPLAY 0.6 prepared: independent neural teams, common Castle-only bootstrap then separate corpora, short eight-lane batches, both retrained between batches, no promotion. Server native preflight pending. [Plan](research/035-castle/CASTLE-AB006-plan.md).
 
 - CASTLE AB006 first batch FAILED: 47 terminal/3 non-normal terminal, 4520 decisions, no new generation. AB007 tactical priors and cap-only exclusion prepared, 3 local helper tests pass, server integration pending. [Plan](research/035-castle/CASTLE-AB007-plan.md).
+
+- CASTLE AB007 first battle batch PASS64/64,7921 decisions,16 roots/64 actions; training not confirmed by battle report. AB008 adds Qwen choice of up to two extra verified alternatives and imports last committed trained 007 checkpoint. Native validation pending.
