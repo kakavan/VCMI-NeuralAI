@@ -1,0 +1,505 @@
+{
+  "accepted_session_totals": {
+    "accepted_tempo_battles": 6445,
+    "batches": 13,
+    "battles": 6456,
+    "complete_roots": 52,
+    "decisions": 167414,
+    "labeled_actions": 1464,
+    "quarantined_verified_battles": 11,
+    "terminal": 6445
+  },
+  "batch_id": "batch-000013",
+  "coverage": {
+    "night030": {
+      "attack": {
+        "actions": 321,
+        "batches": 4,
+        "battles": 1578,
+        "excluded": 14,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 42.92534475011936,
+          "exploratory_roots": 13,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 3,
+        "roots": 13,
+        "types": [
+          13,
+          13,
+          249,
+          40,
+          6
+        ]
+      },
+      "early": {
+        "actions": 1265,
+        "batches": 4,
+        "battles": 5478,
+        "excluded": 1,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 134.85402978751475,
+          "exploratory_roots": 28,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 1,
+        "roots": 28,
+        "types": [
+          28,
+          28,
+          1129,
+          69,
+          11
+        ]
+      },
+      "guard": {
+        "actions": 0,
+        "batches": 4,
+        "battles": 64,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 28,
+          "guard_enemy_gain": 3,
+          "guard_enemy_worse": 1,
+          "guard_own_loss_diff_sum": -100.56179775280903,
+          "guard_pairs": 32
+        },
+        "quarantined": 0,
+        "roots": 0,
+        "types": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "late": {
+        "actions": 301,
+        "batches": 4,
+        "battles": 1251,
+        "excluded": 17,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 16.49124084239829,
+          "exploratory_roots": 15,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 0,
+        "roots": 15,
+        "types": [
+          14,
+          15,
+          222,
+          47,
+          3
+        ]
+      },
+      "retaliation": {
+        "actions": 212,
+        "batches": 5,
+        "battles": 909,
+        "excluded": 25,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 11.011105050363454,
+          "exploratory_roots": 13,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 13,
+        "types": [
+          13,
+          13,
+          145,
+          38,
+          3
+        ]
+      },
+      "shoot": {
+        "actions": 802,
+        "batches": 4,
+        "battles": 3451,
+        "excluded": 11,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 58.768498713308524,
+          "exploratory_roots": 18,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 18,
+        "types": [
+          18,
+          18,
+          644,
+          47,
+          75
+        ]
+      },
+      "target": {
+        "actions": 340,
+        "batches": 4,
+        "battles": 1410,
+        "excluded": 19,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 43.2556292916732,
+          "exploratory_roots": 12,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 1,
+        "roots": 12,
+        "types": [
+          12,
+          12,
+          255,
+          38,
+          23
+        ]
+      },
+      "wait": {
+        "actions": 614,
+        "batches": 4,
+        "battles": 2511,
+        "excluded": 9,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 70.54119217891184,
+          "exploratory_roots": 23,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 0,
+        "roots": 23,
+        "types": [
+          23,
+          23,
+          530,
+          34,
+          4
+        ]
+      }
+    },
+    "prior": {
+      "attack": {
+        "actions": 885,
+        "batches": 8,
+        "battles": 3758,
+        "excluded": 24,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 2,
+        "roots": 37,
+        "types": [
+          37,
+          37,
+          655,
+          149,
+          7
+        ]
+      },
+      "guard": {
+        "actions": 0,
+        "batches": 4,
+        "battles": 64,
+        "excluded": 0,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 30,
+          "guard_enemy_gain": 2,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 47.00374531835206,
+          "guard_pairs": 32
+        },
+        "quarantined": 0,
+        "roots": 0,
+        "types": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "wait": {
+        "actions": 511,
+        "batches": 4,
+        "battles": 2190,
+        "excluded": 6,
+        "outcomes": {
+          "exploratory_gain_sum_pp": 0.0,
+          "exploratory_roots": 0,
+          "guard_enemy_equal": 0,
+          "guard_enemy_gain": 0,
+          "guard_enemy_worse": 0,
+          "guard_own_loss_diff_sum": 0.0,
+          "guard_pairs": 0
+        },
+        "quarantined": 3,
+        "roots": 22,
+        "types": [
+          22,
+          22,
+          430,
+          36,
+          1
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 7.028958707116544,
+  "experiment": "NIGHT031D",
+  "facts": {
+    "accepted_tempo_battles": 8,
+    "accepted_training_actions": 0,
+    "accepted_training_roots": 0,
+    "action_types": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "attempted": 8,
+    "battles": 8,
+    "complete_roots": 0,
+    "decisions": 196,
+    "excluded": 8,
+    "frames": 204,
+    "labeled_actions": 0,
+    "lanes": [
+      {
+        "battles": 1,
+        "initial": "819be8d2ccd2563ae2770e40aaba10aa9f2ee2d86da7982403959f9fb5d6b84f",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900441,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "23ff84dbea94f8d79c9a4780460d149b7e992d86cd0ebba609073812d52432c0",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900442,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "26014675d6dc1f7ed67afec794047b4ce1956b99997049ebd7462d1cc3e0e19a",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900443,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "442d09b7c5f9fb189820786bfe25270d02c6fd34d523512214ffef05957818f3",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900444,
+        "split": "development",
+        "status": "excluded",
+        "target": 30000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "b8986f7ee58880dbdce52e1a880f7a80c76a587c58ec37a72bf32bddefa3eea1",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900445,
+        "split": "validation",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "95fd342b15d8e2bfa1ebc913b49a81f50d549707d7e695b7df4ecd97376b2170",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900446,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "c1f902aa3a18fe03fa3eb4e8809a9f5034381360cdc834380fbd41602a9c1d7a",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900447,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      },
+      {
+        "battles": 1,
+        "initial": "86cb92a596557ec6e8025f2f270138faba02b785d092f0ce0f76737079bc6ada",
+        "mode": "retaliation",
+        "reason": "nonterminal_or_no_eligible_root",
+        "seed": 2900448,
+        "split": "development",
+        "status": "excluded",
+        "target": 100000,
+        "terminal": 1
+      }
+    ],
+    "mode": "retaliation",
+    "other_noneligible_verified_battles": 0,
+    "quarantined_roots": 0,
+    "quarantined_verified_battles": 0,
+    "selected_roots": 0,
+    "status": "PASS",
+    "systemic_failure": false,
+    "tempo": {
+      "audited_battles": 8,
+      "groups": {
+        "baseline": {
+          "checkpoints": {
+            "1": {
+              "mean_loss_pct_initial": [
+                1.4888796971329668,
+                1.7920563267818292
+              ],
+              "n": 8
+            },
+            "10": {
+              "mean_loss_pct_initial": [
+                35.560072744940804,
+                18.918751996159706
+              ],
+              "n": 8
+            },
+            "3": {
+              "mean_loss_pct_initial": [
+                9.887833411679514,
+                4.8360558926397115
+              ],
+              "n": 8
+            },
+            "5": {
+              "mean_loss_pct_initial": [
+                15.408773586545149,
+                8.622115372775848
+              ],
+              "n": 8
+            }
+          },
+          "first_observed_damage": {
+            "both": 5,
+            "enemy": 1,
+            "own": 2
+          },
+          "mean_final_net_loss_pct": [
+            100.0,
+            47.81543487168277
+          ],
+          "n": 8
+        }
+      },
+      "notes": "Indices are our decisions, not all actions; damage in interval is not attribution or exact hit order. VALUE_REL is current rank, not stable stack identity. Best observed is exploratory, not proof.",
+      "roots": [],
+      "schema": 1
+    },
+    "tempo_eligible_battles": 8,
+    "terminal": 8,
+    "verified_battles": 8,
+    "worker_failed": 0,
+    "worker_passed": 8,
+    "worker_quarantined": 0
+  },
+  "manifest_sha256": "6e76c304de7aa3923d438b8b032b4512315fa4a2a1c5e2e85dfe8c47bf5d5d8b",
+  "next_mode": "early",
+  "original_data_unchanged": true,
+  "qwen": {
+    "next_mode": "early",
+    "reason": "\u041f\u0430\u0440\u0442\u0438\u044f \u0432 \u0440\u0435\u0436\u0438\u043c\u0435 retaliation \u0434\u0430\u043b\u0430 \u043d\u0443\u043b\u0435\u0432\u043e\u0439 \u043f\u0440\u0438\u0440\u043e\u0441\u0442 \u043f\u043e\u043a\u0440\u044b\u0442\u0438\u044f: complete_roots=0, labeled_actions=0, selected_roots=0, roots \u043f\u0443\u0441\u0442, \u043f\u0440\u0438 8 \u0438\u0441\u043a\u043b\u044e\u0447\u0451\u043d\u043d\u044b\u0445 \u043a\u043e\u0440\u043d\u044f\u0445. \u042d\u0442\u043e \u0438 \u0442\u0430\u043a \u0441\u0430\u043c\u0430\u044f \u0441\u043b\u0430\u0431\u0430\u044f \u0441\u0435\u043c\u044c\u044f: 11.01 pp \u043d\u0430 13 \u043a\u043e\u0440\u043d\u0435\u0432\u044b\u0445 \u0440\u0435\u0448\u0435\u043d\u0438\u0439 (~0.85 pp/\u043a\u043e\u0440\u0435\u043d\u044c) \u043f\u0440\u043e\u0442\u0438\u0432 134.85 pp \u0443 early (~4.8 pp/\u043a\u043e\u0440\u0435\u043d\u044c), \u043f\u0440\u0438\u0447\u0451\u043c \u0435\u0451 \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u2014 \u043b\u0438\u0448\u044c \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442 \u043d\u0430 \u043e\u0442\u0432\u0435\u0442\u043d\u044b\u0439 \u0443\u0434\u0430\u0440, \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u0430\u044f \u043c\u0435\u0445\u0430\u043d\u0438\u043a\u0430. guard \u043d\u0435 \u0431\u0435\u0440\u0451\u043c: \u044d\u0442\u043e \u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043f\u0430\u0440\u043d\u044b\u0435 \u043a\u0430\u0440\u0442\u044b, \u043d\u0435 \u0433\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440 \u043e\u0431\u0443\u0447\u0430\u044e\u0449\u0438\u0445 \u043c\u0435\u0442\u043e\u043a, \u0438 28 \u0438\u0437 32 \u043f\u0430\u0440 \u0440\u0430\u0432\u043d\u044b \u043f\u043e \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0443\u0440\u043e\u043d\u0443 \u0432\u0440\u0430\u0433\u0430 \u2014 \u043d\u0438\u0437\u043a\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u043e\u043d\u043d\u0430\u044f \u0446\u0435\u043d\u043d\u043e\u0441\u0442\u044c. \u041f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0435\u043c\u0441\u044f \u043d\u0430 early: \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0435 \u043d\u0430\u043a\u043e\u043f\u043b\u0435\u043d\u043d\u043e\u0435 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u043a\u043e\u0435 \u043f\u043e\u043a\u0440\u044b\u0442\u0438\u0435 \u0438 \u043f\u0440\u044f\u043c\u0430\u044f \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f \u043f\u043e \u0434\u0438\u043d\u0430\u043c\u0438\u043a\u0435 \u0443\u0440\u043e\u043d\u0430 \u2014 \u0444\u0438\u043a\u0441\u0430\u0446\u0438\u044f \u0441\u0432\u043e\u0435\u0433\u043e \u0438 \u0432\u0440\u0430\u0436\u0435\u0441\u043a\u043e\u0433\u043e \u0443\u0440\u043e\u043d\u0430 \u043d\u0430 \u0440\u0430\u043d\u043d\u0438\u0445 \u0440\u0435\u0448\u0435\u043d\u0438\u044f\u0445 1..5 \u0438 \u0432 \u043f\u0435\u0440\u0432\u044b\u0445 \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b\u0430\u0445 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0433\u043e \u0443\u0440\u043e\u043d\u0430, \u043f\u0440\u0438 \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u043c \u0443\u0440\u043e\u043d\u0435 \u0430\u0440\u043c\u0438\u0438 \u0432\u0440\u0430\u0433\u0430 \u043a\u0430\u043a \u043e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u043c\u0435\u0442\u0440\u0438\u043a\u0435 \u0438 \u0441\u0432\u043e\u0438\u0445 \u043f\u043e\u0442\u0435\u0440\u044f\u0445 \u043a\u0430\u043a \u0432\u0442\u043e\u0440\u0438\u0447\u043d\u043e\u0439. \u041e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u043c: \u043e\u0434\u0438\u043d\u0430\u043a\u043e\u0432\u044b\u0439 \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b \u043d\u0435 \u0437\u0430\u0434\u0430\u0451\u0442 \u0442\u043e\u0447\u043d\u044b\u0439 \u043f\u043e\u0440\u044f\u0434\u043e\u043a \u043f\u043e\u043f\u0430\u0434\u0430\u043d\u0438\u0439, \u043b\u0443\u0447\u0448\u0438\u0439 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0432\u0448\u0438\u0439 \u0445\u043e\u0434 \u2014 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u043a\u0438\u0439, \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u043e \u043e\u043f\u0442\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u0438.",
+    "status": "accepted"
+  },
+  "qwen_measurement": {
+    "request_seconds": 149.76884151389822,
+    "timings": {
+      "cache_n": 113,
+      "predicted_ms": 108510.787,
+      "predicted_n": 962,
+      "predicted_per_second": 8.856262373251427,
+      "predicted_per_token_ms": 112.91445057232049,
+      "prompt_ms": 41167.151,
+      "prompt_n": 3845,
+      "prompt_per_second": 93.39971085198488,
+      "prompt_per_token_ms": 10.706671261378412
+    },
+    "usage": {
+      "completion_tokens": 962,
+      "prompt_tokens": 3958,
+      "prompt_tokens_details": {
+        "cached_tokens": 113
+      },
+      "total_tokens": 4920
+    }
+  },
+  "qwen_threads": {
+    "generation": 4,
+    "prompt": 12
+  },
+  "schema": 1,
+  "seed_range": [
+    2900441,
+    2900442,
+    2900443,
+    2900444,
+    2900445,
+    2900446,
+    2900447,
+    2900448
+  ],
+  "session": "20261222T111744Z-1907936",
+  "state_schema": "is-shot-by-aligned-record-order-v1",
+  "task_commit": "555f7f00eeae4482dbe792ea7781df4387ba2663"
+}
