@@ -14,13 +14,14 @@ def git(*args):
     return subprocess.check_output(["git","-C",str(Path(__file__).resolve().parent),*args],timeout=120)
 
 def audit(root):
-    paths=git("ls-tree","-r","--name-only",SNAPSHOT,"research/control/reports/NIGHT029","research/control/reports/NIGHT030").decode().splitlines()
+    paths=git("ls-tree","--full-tree","-r","--name-only",SNAPSHOT,"research/control/reports/NIGHT029","research/control/reports/NIGHT030").decode().splitlines()
     reports=[]
     for path in paths:
         if not path.endswith("/report.json"):continue
         r=json.loads(git("show",SNAPSHOT+":"+path))
         if r["facts"]["status"]=="PASS":reports.append(r)
-    require(len(reports)==28,"published snapshot batch count")
+    print("SNAPSHOT_REPORTS",len(paths),"PASS",len(reports),flush=True)
+    require(len(reports)==28,f"published snapshot batch count: expected 28, got {len(reports)}")
     states=[];seen_initial={};seen_root={};duplicates=[];ns=None;es={}
     counts=Counter()
     for r in reports:

@@ -178,3 +178,6 @@ Read-only diagnosis complete; genuine transition divergence confirmed, not prove
 
 ## 2026-12-22 — G001 preparation
 Freeze published snapshot b413811c, audit 104 roots/2928 actions/11712 continuation labels before canonical dedup. Train two-layer GNN on historical dev split, compare fixed rules on validation; no promotion or native match claim. [Protocol](research/031-learning/G001-plan.md).
+
+## 2026-12-22 — G001 first launch fix
+Relative Git path filter returned no root-level reports. Reproduced locally, add --full-tree and counts; do not lower snapshot expectations. Training not yet executed.

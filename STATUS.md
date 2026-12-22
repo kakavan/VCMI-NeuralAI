@@ -119,3 +119,5 @@
 - NIGHT031C PASS diagnosis: seed2900022 same frame12/action468, actual state divergence reward71/68 at step13; old2900214 residual damage/player values. NIGHT031D canonical collection pilot prepared; strict gates and eight families retained; compile/tests/native pilot pending. [Plan](research/030-learning/NIGHT031C-result-NIGHT031D-plan.md).
 
 - G001 first offline training prepared, frozen 104-root NIGHT029/030 snapshot, strict compact join audit and CPU2 thread training; no native matches or human integration yet. NIGHT031D unchanged. [Plan](research/031-learning/G001-plan.md).
+
+- G001 first launch stopped before audit/training due to relative ls-tree filters; --full-tree correction, local Git reproduction verified. Retry unchanged frozen snapshot; NIGHT031D unaffected.
