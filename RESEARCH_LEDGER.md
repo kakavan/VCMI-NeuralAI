@@ -241,3 +241,6 @@ G002C failed (report SHA2069d49c),181 roots pass,89 battle decisions pass. New e
 
 ## 2026-12-22 — G002C1 parity complete
 Report SHA ed8add7f;181 roots,196 recorded decisions,573 graph variants. Two strict mismatches represent same near-tie decision; revised selection matches both runtimes. Zero root choice changes; checkpoint unchanged. Separate G002 human launcher and archive prepared, native defender trial pending.
+
+## 2026-12-22 — G002D B9
+Archive SHA ad0fffe1, manifest verified, same packet as G001. Human wins with340/6322 loss, G002 6MOVE/1WAIT/1AMOVE, same final losses as G001, no superiority. Preserve both generations; no training import.

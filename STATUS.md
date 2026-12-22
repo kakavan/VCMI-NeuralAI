@@ -159,3 +159,5 @@
 - G002C strict ONNX export failed at action684 vs683 after359 graph checks; G002C1 explicit numerical near-tie selector and diagnostics prepared, checkpoint unchanged, re-evaluation and exact parity pending.
 
 - G002C1 export parity complete:573/573 variants, zero root choice changes, exact ONNX SHA844471d4. Separate G002D PC launcher/archive prepared; native game pending. G001 preserved, NIGHT032 pending.
+
+- G002D first human B9 complete;8 model decisions, no logged fallback, identical terminal losses to G001 B9 (human340/6322, all gnolls lost). [Analysis](research/031-learning/G002D-human-B9.md). No promotion.
