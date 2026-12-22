@@ -262,3 +262,6 @@ Report SHA7fcdc8ca, first AF/AF worker exit1, external timeout false, no orphan 
 
 ## 2026-12-22 — CASTLE 0.1a
 Archive SHA3813a157; both mirror armies and stats validated, first action followed by invalid retreat-like terminal500/464. Defender connect calls reset, native active reset retreats. Correct raw initial connect and terminal handoff, preserve all data. Four synthetic protocol tests passed, native rerun pending.
+
+## 2026-12-22 — CASTLE 0.1b
+Report SHA e61ae297: seven tests pass, actual dual decision stream and matching terminal callbacks, exit139 after11.13s. Suspect secondary env destructor shutting down shared connector; lifetime correction and fault diagnostics prepared, no gate relaxation, zero accepted battles. Native validation pending.

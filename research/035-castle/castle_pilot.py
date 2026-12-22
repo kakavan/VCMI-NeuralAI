@@ -89,6 +89,7 @@ def main():
                     require(end["values"][1-end["winner"]]==0,"loser retains army value")
                 saved=json.loads((p/"result.json").read_text())
                 require(saved["terminal_protocol"]=="initial_connect_observation_then_first_terminal_ack","terminal protocol")
+                require(saved["lifetime_protocol"]=="retain_both_envs_and_park_workers_until_process_exit","lifetime protocol")
                 require(all(saved[k]==v for k,v in result.items()),"worker result mismatch")
                 require(digest(slot/"Maps/gym/ml-mini.vmap")==sc["map_sha256"],"private map changed")
                 row.update(result,status="PASS",initial_graph_sha256=rows[0]["graph_sha256"])

@@ -173,3 +173,5 @@
 - CASTLE 0.1 first native attempt FAILED: 3 synthetic tests pass, first AF/AF worker exit1 after61.26s, no accepted battles; exact process.log needed. Original data unchanged per report. [Evidence](research/035-castle/CASTLE-001-first-failure.md).
 
 - CASTLE 0.1a: diagnostic proves one attacking action then defender initial reset failure, mirror stats equal. Fix initial connect and first-terminal acknowledgement protocol; four local helper tests pass, native rerun pending. [Fix](research/035-castle/CASTLE-001a-fix.md).
+
+- CASTLE 0.1a: both sides finished AF/AF, same terminal winner1/[0,24], but worker exit139; no accepted battles. 0.1b retains both envs, parks workers, adds fault diagnostics. Native rerun pending. [Fix](research/035-castle/CASTLE-001b-fix.md).

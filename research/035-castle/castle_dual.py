@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """One native battle, two connected user environments, one ordered decision journal."""
 import argparse
+import faulthandler
 import gzip
 import hashlib
 import json
@@ -34,7 +35,9 @@ def main():
     p.add_argument("--right",choices=POLICIES,required=True)
     a=p.parse_args()
     out=a.out;out.mkdir(exist_ok=False)
+    faulthandler.enable(all_threads=True)
     rows=[];lock=threading.Lock();handoff=TerminalHandoff()
+    keep_alive=threading.Event() # never set: native objects live until os._exit
     policies=(a.left,a.right)
     def values(env,obs):
         nodes=env.Player.decode_many(obs["nodes"]["Player"])
@@ -100,7 +103,10 @@ def main():
                         print("CASTLE_TERMINAL_ACK",side,flush=True)
                         env.connector.reset()
                         raise RuntimeError("terminal acknowledgement unexpectedly returned")
-                    return
+                    # Do not unwind a VcmiEnv in either worker: its destructor
+                    # calls close()/shutdown() on the shared native connector.
+                    keep_alive.wait()
+                    raise RuntimeError("unexpected worker release")
             raise RuntimeError("side step limit")
         except BaseException:
             traceback.print_exc()
@@ -112,15 +118,18 @@ def main():
               creature_bank_chance=0,vcmi_stats_mode="disabled",mana_min=0,mana_max=0,
               random_primary_skills=0,tight_formation_chance=0,mirror_armies=False)
     main_env=VcmiEnv(**args)
-    def second():
-        try:loop(VcmiEnv(opponent="OTHER_ENV",main_env=main_env,allow_retreat=False,allow_invalid_actions=False,user_timeout=120,vcmi_timeout=60,boot_timeout=90),1)
-        except BaseException:
-            traceback.print_exc();os._exit(1)
-    thread=threading.Thread(target=second,daemon=True);thread.start()
-    threading.Thread(target=loop,args=(main_env,0),daemon=True).start()
+    # Strong references in the parent and in each parked worker until os._exit.
+    other_env=VcmiEnv(opponent="OTHER_ENV",main_env=main_env,allow_retreat=False,allow_invalid_actions=False,user_timeout=120,vcmi_timeout=60,boot_timeout=90)
+    envs=(main_env,other_env)
+    workers=[threading.Thread(target=loop,args=(env,side),daemon=True,name=f"castle-side-{side}") for side,env in enumerate(envs)]
+    for thread in workers:thread.start()
     require(handoff.done.wait(timeout=300),"both terminal callbacks not received")
+    print("CASTLE_BOTH_TERMINALS_PERSISTED",flush=True)
+    require(all(t.is_alive() for t in workers),"worker exited before final validation")
     report=validate_records(rows,handoff.ends)
+    print("CASTLE_FINAL_VALIDATION_PASS",flush=True)
     report["terminal_protocol"]="initial_connect_observation_then_first_terminal_ack"
+    report["lifetime_protocol"]="retain_both_envs_and_park_workers_until_process_exit"
     report.update(seed=a.seed,policies=list(policies),status="DUAL_CONTROL_COMPLETE",training=False)
     with (out/"result.json").open("xb") as f:
         f.write(encoded(report)+b"\n");f.flush();os.fsync(f.fileno())
