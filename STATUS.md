@@ -183,3 +183,5 @@
 - CASTLE 0.2a PASS8/8,469 decisions,203 G002; RA4/4 vs G002. 0.3 bounded dual replay pilot prepared on fresh Castle mirror seeds, initial RA control, no training yet. [Result/plan](research/035-castle/CASTLE-003-plan.md).
 
 - CASTLE 0.3 PASS16/16,1119 decisions,4 roots (3 unique graphs),16 action records. WAIT promising on two seeds, no training. 0.3b four isolated stratified collection lanes prepared, native validation pending. [Evidence/plan](research/035-castle/CASTLE-003b-plan.md).
+
+- CASTLE 0.3b PASS111/111,7408 decisions,24 roots/19 unique hashes/127 action records. Attacker opening WAIT4/4 vs RA baseline2/4, exploratory. 0.3c eight isolated lanes with preassigned AF/RA policy pairs prepared; no training yet. [Result/plan](research/035-castle/CASTLE-003c-plan.md).
