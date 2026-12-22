@@ -229,3 +229,6 @@ Both archive manifests verified, human wins, exact packets. B10 full-stack magog
 
 ## 2026-12-22 — T11 tactical proposal
 User speed/slow-stack mutual support hypothesis grounded in FizMiG text and B11 human observation. Pinned V15 Unit has no explicit speed feature, ActsBefore and reach-derived edges present. Record controlled scenario curriculum and optional diagnostic feature audit; no native implementation, no G001/NIGHT031D changes. [Plan](research/028-tactics/T11-speed-initiative-support.md).
+
+## 2026-12-22 — G002 preparation and mirror proposal
+Published coverage 49 batches/22664 verified fights/181 roots/5251 actions/21004 outcomes. Train same graph schema with within-root ranking and exact G001 comparator, frozen snapshot bfc45908. Ranking helper smoke passed, native training pending. T11 movement and mirror armies with swapped sides planned, no collector changes.
