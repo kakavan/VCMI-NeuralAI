@@ -147,3 +147,5 @@
 - G001D first graphical human vs G001 B9 completed per report:15 logged model decisions, no logged fallback, manual human attacker, exact initial packet, exit0. Defender experimental; battle outcome/action traces pending. [Evidence](research/031-learning/G001D-direct-game.md).
 
 - G001D first human B9 archive audited: human win,340/6322 AI Value lost, all40 gnolls killed; G001 9 MOVE/5 WAIT/1 AMOVE, two stacks died without attack. Defender role mismatch confirmed, no fallback in console. [Analysis](research/031-learning/G001D-human-B9-analysis.md). No training import or promotion.
+
+- G001D B10 completed per report,7 logged decisions; user observed shooter approach instead of firing. Automatic allowlisted battle archive prepared and helper tested with B9 evidence; full B10 trace pending. [Notes](research/031-learning/G001D-B10-archive.md).

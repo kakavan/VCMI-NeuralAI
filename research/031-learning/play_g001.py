@@ -11,6 +11,7 @@ import re
 import shutil
 import sys
 import time
+from archive_g001 import pack_session
 
 MODEL_SHA = '0f9b9300dfd5fe07d121f45575c993a9d085f31997c38aebc13e560813254653'
 MODEL = 'G001-attacker.onnx'
@@ -146,6 +147,12 @@ def main():
         dump(run / 'report.json', report)
         print('G001_GAME_RESULT', json.dumps(report, ensure_ascii=False), flush=True)
         print('REPORT', run / 'report.json', flush=True)
+        try:
+            pack_session(run, root / 'g001-archives')
+        except Exception as exc:
+            print('G001_ARCHIVE_FAILED', str(exc), file=sys.stderr, flush=True)
+            if report['status'] != 'FAILED':
+                raise
     return 0 if report['status'] == 'EXPERIMENTAL_GAME_COMPLETE' else 1
 
 

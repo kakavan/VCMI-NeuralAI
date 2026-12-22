@@ -220,3 +220,6 @@ Report SHA5acf1e0e: EXPERIMENTAL_GAME_COMPLETE,15 logged decisions, no logged fa
 
 ## 2026-12-22 — G001D first human battle audit
 Archive SHA7503c58d; B9 exact historical start packet. Human win with4 skeleton warriors lost (340/6322 AI Value); G001 loses40 gnolls, first14 actions MOVE/WAIT, final attack killed by retaliation. 37 valid actions/4 hits,15 G001 decisions. Attacker-trained model used as defender; no causal or strength claim. Keep as diagnostic evidence, not supervised labels. [Analysis](research/031-learning/G001D-human-B9-analysis.md).
+
+## 2026-12-22 — G001D.6 B10 and evidence archive
+B10 report SHA e6bf2235,7 decisions, no logged fallback; shooter choice concern awaiting trace/legal evidence. Archive helper verified locally with B9; automatic per-game packing and exact report hash recovery. No rebuild or model change.
