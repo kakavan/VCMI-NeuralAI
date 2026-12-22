@@ -117,3 +117,5 @@
 - NIGHT031B 26/28 scenario PASS, 68 terminal/69 jobs,1727 frames (1277 reordered); remaining seed2900022 genuine reward divergence at step13 in both execution modes. Read-only 031C saved-frame comparison prepared; no new runner or weights. [Result](research/030-learning/NIGHT031B-result-NIGHT031C-plan.md).
 
 - NIGHT031C PASS diagnosis: seed2900022 same frame12/action468, actual state divergence reward71/68 at step13; old2900214 residual damage/player values. NIGHT031D canonical collection pilot prepared; strict gates and eight families retained; compile/tests/native pilot pending. [Plan](research/030-learning/NIGHT031C-result-NIGHT031D-plan.md).
+
+- G001 first offline training prepared, frozen 104-root NIGHT029/030 snapshot, strict compact join audit and CPU2 thread training; no native matches or human integration yet. NIGHT031D unchanged. [Plan](research/031-learning/G001-plan.md).

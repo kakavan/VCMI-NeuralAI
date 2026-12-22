@@ -175,3 +175,6 @@ Report SHA59c98704: 24/26 known order-only cases pass plus2/2 seed2900214, 68 te
 
 ## 2026-12-22 — NIGHT031C result / NIGHT031D pilot
 Read-only diagnosis complete; genuine transition divergence confirmed, not proven RNG. Preserve narrow IsShotBy canonicalization and quarantine. NIGHT031D bounded three-batch collector with raw evidence, canonical history and separated tempo counts. [Protocol](research/030-learning/NIGHT031C-result-NIGHT031D-plan.md). No runtime result or weight changes.
+
+## 2026-12-22 — G001 preparation
+Freeze published snapshot b413811c, audit 104 roots/2928 actions/11712 continuation labels before canonical dedup. Train two-layer GNN on historical dev split, compare fixed rules on validation; no promotion or native match claim. [Protocol](research/031-learning/G001-plan.md).
