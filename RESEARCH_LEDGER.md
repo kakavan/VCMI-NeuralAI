@@ -208,3 +208,6 @@ Model transfer SHA matched. User requests direct launch; existing trainer forces
 
 ## 2026-12-22 — G001D.1 runtime compatibility
 First graphical launch failed at version preflight (ORT ABI VERS_1.29.0 missing). Prepare isolated runtime copy and actual symbol/version checks, no system downgrade. No battle executed.
+
+## 2026-12-22 — G001D.2 rebuild
+PC cached runtime search stopped; user authorized rebuild. Copy exact patched trainer source from mounted server and preserve Git identity; compile on PC with installed ORT1.32, isolated build and direct B9 launch. No native success yet.
