@@ -6,3 +6,6 @@ Primary objective remains expected terminal enemy army loss relative to initial 
 These are hypotheses and evaluation requirements, not optimal labels. Require concrete engine legality, paired state/seed, controlled continuation, negative cases; protect existing datasets and weights.
 ## 2026-12-22 — damage dynamics
 Record own and enemy damage/loss at early observed decisions, rounds, first observed damage intervals, biggest observed exchange and attack target current value rank; exact first hit and stable stack damage require native event/identity evidence. Do not equate taking damage early with inferior strategy or raw damage with irreversible army loss. Preserve terminal enemy loss primary, own loss secondary; report trajectories independently.
+
+## 2026-12-22 — speed and mutual support (T11)
+When slow, consider compact gradual advance and overlapping legal follow-up attack reach; when fast, consider maintaining distance and choosing initiative against slower targets. Not unconditional: collateral, shooting, queue, blocking and enemy alternatives matter. See [T11 proposed curriculum](T11-speed-initiative-support.md). Preserve terminal objective and compare actual legal continuations. V15 does not expose exact effective speed as a Unit feature; audit before augmenting schema.

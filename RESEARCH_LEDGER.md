@@ -226,3 +226,6 @@ B10 report SHA e6bf2235,7 decisions, no logged fallback; shooter choice concern 
 
 ## 2026-12-22 — G001D.7 B10/B11 human tactical audit
 Both archive manifests verified, human wins, exact packets. B10 full-stack magog melee costly, actual shot legality unknown. B11 positive four consecutive attacks/16 skeletons killed, costly20 hobgoblins lost; record user speed/initiative insight and matched controls. No training labels, model/collector unchanged. [Evidence](research/031-learning/G001D-human-B10-B11-analysis.md).
+
+## 2026-12-22 — T11 tactical proposal
+User speed/slow-stack mutual support hypothesis grounded in FizMiG text and B11 human observation. Pinned V15 Unit has no explicit speed feature, ActsBefore and reach-derived edges present. Record controlled scenario curriculum and optional diagnostic feature audit; no native implementation, no G001/NIGHT031D changes. [Plan](research/028-tactics/T11-speed-initiative-support.md).
