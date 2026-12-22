@@ -115,3 +115,5 @@
 - NIGHT031A server audit PASS:13/14 mismatch frames differ only in IsShotBy order, all aligned records equal; seed2900214 other fields differ. NIGHT031B narrow canonical workers/raw proof and matched width1/8 pilot prepared, tests/runtime pending. [Protocol](research/030-learning/NIGHT031B-canonical-pilot.md).
 
 - NIGHT031B 26/28 scenario PASS, 68 terminal/69 jobs,1727 frames (1277 reordered); remaining seed2900022 genuine reward divergence at step13 in both execution modes. Read-only 031C saved-frame comparison prepared; no new runner or weights. [Result](research/030-learning/NIGHT031B-result-NIGHT031C-plan.md).
+
+- NIGHT031C PASS diagnosis: seed2900022 same frame12/action468, actual state divergence reward71/68 at step13; old2900214 residual damage/player values. NIGHT031D canonical collection pilot prepared; strict gates and eight families retained; compile/tests/native pilot pending. [Plan](research/030-learning/NIGHT031C-result-NIGHT031D-plan.md).

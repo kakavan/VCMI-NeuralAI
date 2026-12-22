@@ -172,3 +172,6 @@ Six tests passed server;13/14 archived discrepancy frames equal except IsShotBy 
 
 ## 2026-12-22 — NIGHT031B replay audit
 Report SHA59c98704: 24/26 known order-only cases pass plus2/2 seed2900214, 68 terminal/69 attempts. Seed2900022 reward71 vs68 at transition13; strict full pilot criterion not met. Keep narrow canonicalization, retain real quarantine; 031C read-only diagnosis. [Details](research/030-learning/NIGHT031B-result-NIGHT031C-plan.md).
+
+## 2026-12-22 — NIGHT031C result / NIGHT031D pilot
+Read-only diagnosis complete; genuine transition divergence confirmed, not proven RNG. Preserve narrow IsShotBy canonicalization and quarantine. NIGHT031D bounded three-batch collector with raw evidence, canonical history and separated tempo counts. [Protocol](research/030-learning/NIGHT031C-result-NIGHT031D-plan.md). No runtime result or weight changes.
