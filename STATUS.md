@@ -169,3 +169,5 @@
 - TEAM R1 offline complete: 8 models, 18 validation roots; specialist ensemble enemy85.47/own81.67/regret6.77 vs generic85.32/81.43/6.92. No established specialization advantage. [Audit](research/034-team/TEAM-R1-result.md). Preserve all models, no promotion.
 
 - CASTLE 0.1 faction-specific mirror pilot prepared: seven upgraded stacks 100/70/50/30/20/10/5, static knowledge14 creatures, actual OTHER_ENV dual control probe with two non-neural reference policies. Native validation pending; no training or existing data changes. [Plan](research/035-castle/CASTLE-001-plan.md).
+
+- CASTLE 0.1 first native attempt FAILED: 3 synthetic tests pass, first AF/AF worker exit1 after61.26s, no accepted battles; exact process.log needed. Original data unchanged per report. [Evidence](research/035-castle/CASTLE-001-first-failure.md).

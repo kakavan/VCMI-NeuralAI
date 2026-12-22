@@ -256,3 +256,6 @@ Report SHA e3bd39f3; independently recomputed 11 x18 metrics. Four specialists +
 
 ## 2026-12-22 — CASTLE 0.1
 New faction-specific direction: fixed 285 creatures per side, all seven levels, mirror same faction, dual control and later four specialists/coordinator. Pinned Gym supports OTHER_ENV; first six-battle technical pilot, static creature knowledge, runtime initial stat checks and both perspectives. Active resurrection not exposed by V15. Separate faction data, no training or promotion. Server evidence pending.
+
+## 2026-12-22 — CASTLE 0.1 first native failure
+Report SHA7fcdc8ca, first AF/AF worker exit1, external timeout false, no orphan processes; original data unchanged per report. Three synthetic tests pass. Underlying exception unavailable; request process.log before changes. No promotion or training.
