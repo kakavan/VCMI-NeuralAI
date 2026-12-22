@@ -125,3 +125,5 @@
 - NIGHT031D six accepted batches (2846 verified fights,18 roots/693 actions). User stopped and requested 4/12 Qwen restart, unchanged simulation and gates; G001 independently on CPU2. [CPU4 restart](research/030-learning/NIGHT031D-cpu4.md).
 
 - G001 trained on104 audited positions (88/16), 91558 params,60.8s; validation enemy59.29% vs AF60.84%, own92.70 vs92.51; no promotion. G001A fresh offline eval on18 new NIGHT031D roots prepared. [Result](research/031-learning/G001-result-G001A.md).
+
+- G001A fresh evaluation complete:18 roots/693 actions; G001 slightly weaker than AF/RA,7.3ms median forward. G001B native bridge and 26-battle pilot prepared; requires engine lock, no automatic stop. [Result](research/031-learning/G001A-result-G001B.md).

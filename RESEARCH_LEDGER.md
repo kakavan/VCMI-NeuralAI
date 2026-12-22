@@ -187,3 +187,6 @@ Published batch6 PASS, cumulative2846 verified fights/18 roots/693 actions. Rest
 
 ## 2026-12-22 — G001 first training complete
 Uploaded report SHA105b4164; model SHA049d5261, 40 epochs, CPU2,104 roots. MSE improved, action choice weaker than AF/RA on16 validation roots. Preserve checkpoint, no promotion. G001A frozen fresh18-root test prepared. [Evidence](research/031-learning/G001-result-G001A.md).
+
+## 2026-12-22 — G001A fresh evaluation / G001B preparation
+Report SHA629062dd:18 positions,693 actions, no reported overlap. G001 enemy83.083 vs AF83.600/RA83.768; own73.784 vs72.855/72.052. Forward median7.295ms. Freeze model, native bridge/preflight and 26-battle pilot prepared, runtime pending. No promotion.
