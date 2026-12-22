@@ -295,3 +295,6 @@ Report SHA dcc15533:47 PASS/3 FAILED,4520 decisions,11 complete roots/44 actions
 
 ## 2026-12-22 — CASTLE AB007 / AB008
 Report SHA f09ecf15:64/64 PASS,7921 decisions,16 roots/15 hashes/64 actions,8 completed lanes. A6/B2 baseline wins; no training evidence in report. AB008 Qwen mentor selects concrete legal untested actions for strict replay and measured labels, preserves committed 007 pair and separate state. Local strict menu test pass, integrated server validation pending.
+
+## 2026-12-22 — CASTLE publication009
+008 startup confirmed generation6,4301 combined examples, Qwen ready; first batch started, outcomes pending. Add immutable GitHub report after each trained cycle and backfill existing trained entries; measured Qwen vs baseline and prior best, no claims of causal learning benefit. Two local tests pass, preserve 008 state and seed cursor.
