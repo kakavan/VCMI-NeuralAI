@@ -1,5 +1,5 @@
 import unittest
-from checkpoint049_patch import patch,FUNCTION,ACTION
+from checkpoint049_patch import patch,patch_library,LIB_ANCHOR,FUNCTION,ACTION
 class PatchTests(unittest.TestCase):
     def test_capture_before_action(self):
         src=FUNCTION+'\n'+ACTION+'\n}\n'
@@ -9,9 +9,20 @@ class PatchTests(unittest.TestCase):
         self.assertIn('reader.iser & independent;',s)
     def test_complete_bonus_types(self):
         src=FUNCTION+'\n'+ACTION+'\n}\n'
-        s=patch(src)
+        s=patch_library(LIB_ANCHOR)
         for header in ('BonusParameters.h','Propagators.h','Updaters.h'):
-            self.assertIn('#include "../../lib/bonuses/'+header+'"',s)
+            self.assertIn('#include "../bonuses/'+header+'"',s)
+    def test_library_boundary(self):
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        lib=patch_library(LIB_ANCHOR)
+        self.assertIn('checkpoint049SerializeBattle(*battle)',server)
+        self.assertNotIn('mem.oser & *battle',server)
+        self.assertIn('DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle)',lib)
+        self.assertIn('mem.oser & battle;',lib)
+    def test_library_repatch(self):
+        with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
+    def test_library_missing(self):
+        with self.assertRaises(ValueError):patch_library('')
     def test_missing(self):
         with self.assertRaises(ValueError):patch(FUNCTION+'\n}')
     def test_duplicate(self):

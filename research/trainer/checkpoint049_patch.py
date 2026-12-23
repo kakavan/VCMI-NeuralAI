@@ -18,9 +18,7 @@ CAPTURE=r'''
 		// Serialize only. Never copy or replace a live BattleInfo.
 		auto captureBattle = [&]()
 		{
-			CMemorySerializer mem;
-			mem.oser & *battle;
-			return mem.extractBuffer();
+			return checkpoint049SerializeBattle(*battle);
 		};
 		auto captureRandomizer = [](GameRandomizer & rng)
 		{
@@ -75,11 +73,30 @@ def patch(source):
     return ('#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
             '#include "../../lib/serializer/CMemorySerializer.h"\n'
             '#include "../../lib/callback/GameRandomizer.h"\n'
-            '#include "../../lib/bonuses/BonusParameters.h"\n'
-            '#include "../../lib/bonuses/Propagators.h"\n'
-            '#include "../../lib/bonuses/Updaters.h"\n'
-            +source[:pos]+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
+            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
+LIB_ANCHOR='#include "BattleInfo.h"\n'
+LIB_HEADERS=(
+    '#include "../serializer/CMemorySerializer.h"\n'
+    '#include "../bonuses/BonusParameters.h"\n'
+    '#include "../bonuses/Propagators.h"\n'
+    '#include "../bonuses/Updaters.h"\n'
+)
+LIB_CAPTURE=r'''
+// Instantiate battle serialization inside libvcmi; internal ID encoders are not exported.
+DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle)
+{
+	CMemorySerializer mem;
+	mem.oser & battle;
+	return mem.extractBuffer();
+}
+'''
+def patch_library(source):
+    if source.count(LIB_ANCHOR)!=1 or 'checkpoint049SerializeBattle' in source:
+        raise ValueError('library anchor mismatch')
+    return source.replace(LIB_ANCHOR,LIB_ANCHOR+LIB_HEADERS,1)+'\n'+LIB_CAPTURE
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('out',type=Path)
+    p.add_argument('--library',action='store_true');a=p.parse_args()
     if a.out.exists():raise ValueError('patch output exists')
-    a.out.write_text(patch(a.source.read_text()))
+    a.out.write_text((patch_library if a.library else patch)(a.source.read_text()))

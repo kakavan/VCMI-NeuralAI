@@ -18,7 +18,7 @@ test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191
 python3 -m py_compile "$HERE/checkpoint049_patch.py"
 BACKUP="$(mktemp -d "$BASE/checkpoint049-backup-XXXXXXXX")"
 echo "CHECKPOINT049_BACKUP $BACKUP"
-sources=(server/battles/BattleProcessor.cpp)
+sources=(server/battles/BattleProcessor.cpp lib/battle/BattleInfo.cpp)
 outputs=(vcmiclient vcmiserver libvcmi.so)
 for f in "${sources[@]}"; do
     test -f "$SRC/$f" && test ! -L "$SRC/$f"
@@ -30,12 +30,13 @@ for f in "${outputs[@]}"; do
     mkdir -p "$BACKUP/bin/$(dirname "$f")"
     cp -p --reflink=auto "$BIN/$f" "$BACKUP/bin/$f"
 done
-mkdir -p "$BACKUP/patched/server/battles"
+mkdir -p "$BACKUP/patched/server/battles" "$BACKUP/patched/lib/battle"
 python3 "$HERE/checkpoint049_patch.py" "$SRC/server/battles/BattleProcessor.cpp" "$BACKUP/patched/server/battles/BattleProcessor.cpp"
+python3 "$HERE/checkpoint049_patch.py" --library "$SRC/lib/battle/BattleInfo.cpp" "$BACKUP/patched/lib/battle/BattleInfo.cpp"
 restore() {
     local rc=$?
     trap - EXIT
-    for f in "${sources[@]}"; do cp -p "$BACKUP/src/$f" "$SRC/$f"; done
+    for f in "${sources[@]}"; do cp -p "$BACKUP/src/$f" "$SRC/$f"; cmp "$BACKUP/src/$f" "$SRC/$f"; done
     for f in "${outputs[@]}"; do
         cp -p --reflink=auto "$BACKUP/bin/$f" "$BIN/$f.restore-$$"
         mv -T "$BIN/$f.restore-$$" "$BIN/$f"
@@ -52,6 +53,8 @@ JOBS="$(nproc)"
 if [ "$JOBS" -gt 20 ]; then JOBS=20; fi
 export NINJA_STATUS='[%f/%t | %p | ETA %E] '
 cmake --build "$BUILD" --target vcmiserver --parallel "$JOBS"
+nm -D --defined-only -C "$BIN/libvcmi.so" > "$BACKUP/libvcmi.symbols"
+grep -F "checkpoint049SerializeBattle(BattleInfo const&)" "$BACKUP/libvcmi.symbols"
 DEST="$BASE/checkpoint049"
 test ! -e "$DEST"
 STAGE="$(mktemp -d "$BASE/checkpoint049-stage-XXXXXXXX")"
