@@ -1,0 +1,243 @@
+{
+  "candidates": {
+    "g06": "gen:6"
+  },
+  "weights_sha256": {
+    "g06/A": "c1f4d89c1d5be943da0ac3d30a3e2cc363dc44de6b35bf0213083db4127d3405",
+    "g06/B": "2d5dc728ea477f2c31754febc782ec80068a055118f2249d167bc7e4f31095eb"
+  },
+  "frozen_sha256": {
+    "A": "c1f4d89c1d5be943da0ac3d30a3e2cc363dc44de6b35bf0213083db4127d3405",
+    "B": "2d5dc728ea477f2c31754febc782ec80068a055118f2249d167bc7e4f31095eb"
+  },
+  "seed_set": "exam",
+  "seeds": [
+    790001
+  ],
+  "task_commit": "06bfc80704ccd4aeb91585fba943f85b706eff75",
+  "reference": "g06",
+  "cells": [
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "attack_first",
+      "battles": 2,
+      "wins": 1,
+      "round_limits": 0,
+      "own_loss": 96.6,
+      "enemy_loss": 91.6
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "frozen",
+      "battles": 2,
+      "wins": 1,
+      "round_limits": 0,
+      "own_loss": 93.4,
+      "enemy_loss": 93.4
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "retaliation_aware",
+      "battles": 2,
+      "wins": 1,
+      "round_limits": 0,
+      "own_loss": 88.3,
+      "enemy_loss": 91.4
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "attack_first",
+      "battles": 2,
+      "wins": 1,
+      "round_limits": 0,
+      "own_loss": 93.2,
+      "enemy_loss": 91.3
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "frozen",
+      "battles": 2,
+      "wins": 1,
+      "round_limits": 0,
+      "own_loss": 94.0,
+      "enemy_loss": 94.0
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "retaliation_aware",
+      "battles": 2,
+      "wins": 0,
+      "round_limits": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 70.5
+    }
+  ],
+  "versus_reference": [],
+  "initial_mismatch_seeds": [],
+  "primary_comparisons": [],
+  "rule": "Enemy loss first; own loss only if every paired enemy outcome equal. Require 16 seeds, identical initial hashes and no capped pairs. Exploratory paired bootstrap, not promotion.",
+  "battles": [
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "attack_first",
+      "seed": 790001,
+      "side": 0,
+      "status": "COMPLETE",
+      "win": 1,
+      "own_loss": 93.2,
+      "enemy_loss": 100.0,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "f93802179a99381167a2c70481a3096cd54e91cf33b2bee3fb0ca95721d2a3ba"
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "attack_first",
+      "seed": 790001,
+      "side": 1,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 83.2,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "c879af3ed636cc2f1c17dc82c20ff25dccec458ed98a7d12ad77435396c92eaa"
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "retaliation_aware",
+      "seed": 790001,
+      "side": 0,
+      "status": "COMPLETE",
+      "win": 1,
+      "own_loss": 76.6,
+      "enemy_loss": 100.0,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "6292ad914e418ee64cac95ad5fbb4155063f337cf8c453378d3a7851608fd168"
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "retaliation_aware",
+      "seed": 790001,
+      "side": 1,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 82.8,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "fb58cf0ee9ca95f458e27126b2a021e0f81b685e5c4c666b6c25b730d83e5ffa"
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "frozen",
+      "seed": 790001,
+      "side": 0,
+      "status": "COMPLETE",
+      "win": 1,
+      "own_loss": 86.8,
+      "enemy_loss": 100.0,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "d9c01aaa306ec994298113573cceb0e6a8279c9e57bf0a888a077ab3489d094a"
+    },
+    {
+      "candidate": "g06",
+      "team": "A",
+      "opponent": "frozen",
+      "seed": 790001,
+      "side": 1,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 86.8,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "cf167a1fc76526a7ac5270f87fa5b8fdd2a658c82eb01d0e0cd5871abc02a5fe"
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "attack_first",
+      "seed": 790001,
+      "side": 0,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 82.6,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "d73e9e7fc4d6ce3c6b8c55f539b074e71990ac1843e434086a1da5750dc22071"
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "attack_first",
+      "seed": 790001,
+      "side": 1,
+      "status": "COMPLETE",
+      "win": 1,
+      "own_loss": 86.4,
+      "enemy_loss": 100.0,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "1587c2c63dc71aa3b3896012d48e640044f547a21485e196196b2d651989b586"
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "retaliation_aware",
+      "seed": 790001,
+      "side": 0,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 74.8,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "73750208595e6fbb7f5d796881f29adf2ae5de5500797b63fff6069692bb29c5"
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "retaliation_aware",
+      "seed": 790001,
+      "side": 1,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 66.2,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "ded4b812088c05fc838e065de279ad589b46ffc0487f24568dce9a3c49a7b424"
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "frozen",
+      "seed": 790001,
+      "side": 0,
+      "status": "COMPLETE",
+      "win": 1,
+      "own_loss": 88.0,
+      "enemy_loss": 100.0,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "7446e932e865a9bbda64b656471a85759f152cae6ae493abf51afbd30c0b27e2"
+    },
+    {
+      "candidate": "g06",
+      "team": "B",
+      "opponent": "frozen",
+      "seed": 790001,
+      "side": 1,
+      "status": "COMPLETE",
+      "win": 0,
+      "own_loss": 100.0,
+      "enemy_loss": 88.0,
+      "initial_sha256": "bf721c57b66eac3127c7c253387393dc9ae4a8032b6915ffe52975de74979654",
+      "result_sha256": "88665c0abb408e47940a681ebf3e9c4e85e6ca5b748fc5db8c62f07d654ea38c"
+    }
+  ]
+}
