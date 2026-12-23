@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castle Trainer 038</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:20px;font:15px system-ui;background:#171c24;color:#edf1f7}h1{font-size:23px;margin:0 0 10px}h2{font-size:17px}p{line-height:1.45}button,select{font:inherit;padding:9px 12px;color:inherit;background:#2c3542;border:1px solid #536173;border-radius:6px;cursor:pointer}button:disabled{opacity:.5;cursor:default}#send{background:#356e53}#field{width:100%;height:auto;background:#202733;border:1px solid #43505e;border-radius:8px}#actions{height:240px;overflow:auto;display:flex;flex-direction:column;gap:4px}#actions button{text-align:left}#actions button.sel{border:2px solid #facc64;background:#55482b}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:5px;border-bottom:1px solid #47515e}#note{color:#bec9d8}.red{color:#f3a5a1}.blue{color:#a7cdff}@media(max-width:850px){.cols{grid-template-columns:1fr}}
+</style>
+<h1>Castle Trainer · 038</h1>
+<p id="status">Запускается игровой движок…</p>
+<div class="cols"><div>
+<svg id="field" viewBox="0 0 880 566" aria-label="Поле боя"></svg>
+<p id="note">Красная и синяя армии. Выберите допустимый ход в списке. Щелчок по клетке фильтрует действия по цели или клетке назначения.</p>
+<div class="row"><select id="type"><option value="">Все действия</option><option value="0">Ожидание</option><option value="1">Защита</option><option value="2">Перемещение</option><option value="3">Ближняя атака</option><option value="4">Стрельба</option></select><button id="clear">Сбросить фильтр</button><button id="send" disabled>Выполнить ход</button></div>
+<p id="selection"></p><div id="actions"></div></div>
+<div><h2>Стеки</h2><table><thead><tr><th>Стек</th><th>Кол.</th><th>HP</th><th>Скор.</th><th>Ответ</th></tr></thead><tbody id="stacks"></tbody></table><h2>Последние ходы</h2><div id="recent"></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const types=['Ожидание','Защита','Перемещение','Ближняя атака','Стрельба'];
+const names=['Алебардщики','Арбалетчики','Кор. грифоны','Крестоносцы','Фанатики','Чемпионы','Архангелы'];
+const abbr=['АЛ','АР','ГР','КР','ФН','ЧМ','АА'];
+const token=location.pathname.split('/')[1];
+let s=null,cell=null,chosen=null,sent=false,last='';
+const svg=(tag,attrs,text)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e};
+function pos(i){const r=Math.floor(i/15),c=i%15;return [38+c*54+(r%2?0:27),35+r*49]}
+function stackName(id){if(id===null)return '';let [side,slot]=id.split(':').map(Number);return (side===0?'Красные: ':'Синие: ')+names[slot]}
+function actionText(id,a){return '#'+id+' · '+types[a.type]+(a.target!==null?' → '+stackName(a.target):'')+(a.end_hexes.length?' · клетки '+a.end_hexes.join(', '):'')}
+function draw(){
+ if(!s||s.status!=='turn')return;
+ const sc=s.scene, occ=new Map(), highlights=new Set();
+ for(const st of sc.stacks)for(const h of st.hexes)occ.set(h,st);
+ const selected=chosen===null?null:sc.actions[chosen];
+ if(selected){for(const h of selected.end_hexes)highlights.add(h);if(selected.target)for(const st of sc.stacks)if(st.id===selected.target)for(const h of st.hexes)highlights.add(h)}
+ const field=$('field');field.replaceChildren();
+ for(let i=0;i<165;i++){
+  const [x,y]=pos(i),st=occ.get(i);
+  const pts=Array.from({length:6},(_,k)=>{let a=(60*k-90)*Math.PI/180;return [x+29*Math.cos(a),y+29*Math.sin(a)].join(',')}).join(' ');
+  let fill=st?(st.id.startsWith('0:')?'#793e41':'#345c89'):'#323c48';
+  const p=svg('polygon',{points:pts,fill,stroke:st&&st.id===sc.actor?'#facc64':highlights.has(i)?'#8de49c':cell===i?'#ddd':'#6a7685','stroke-width':st&&st.id===sc.actor||highlights.has(i)||cell===i?3:1});
+  p.style.cursor='pointer';p.onclick=()=>{cell=cell===i?null:i;refreshActions();draw()};field.append(p);
+  field.append(svg('text',{x:x-15,y:y-11,fill:'#c6ccd6','font-size':9,'pointer-events':'none'},i));
+  if(st&&st.hexes[0]===i){let slot=Number(st.id.split(':')[1]);field.append(svg('text',{x,y:y+2,fill:'#fff','font-size':14,'font-weight':700,'text-anchor':'middle','pointer-events':'none'},abbr[slot]));field.append(svg('text',{x,y:y+16,fill:'#fff','font-size':12,'text-anchor':'middle','pointer-events':'none'},st.stats[0]))}
+ }
+ $('stacks').replaceChildren();for(const st of sc.stacks){const tr=document.createElement('tr');tr.className=st.id.startsWith('0:')?'red':'blue';for(const val of [stackName(st.id)+(st.id===sc.actor?' ★':''),st.stats[0],st.stats[1],st.stats[3],st.can_retaliate?'Да':'Нет']){let td=document.createElement('td');td.textContent=val;tr.append(td)}$('stacks').append(tr)}
+ $('recent').replaceChildren();for(const a of s.recent){let p=document.createElement('p');p.textContent=a.turn+' · '+(a.side===0?'Красные':'Синие')+' · '+types[a.type]+' #'+a.action+' · '+a.values.join(' / ');$('recent').append(p)}
+}
+function refreshActions(){
+ $('actions').replaceChildren();if(!s||s.status!=='turn')return;
+ const type=$('type').value,sc=s.scene,occupant=sc.stacks.find(st=>st.hexes.includes(cell));
+ for(const [id,a] of Object.entries(sc.actions)){
+  if(type!==''&&String(a.type)!==type)continue;
+  if(cell!==null&&!a.end_hexes.includes(cell)&&(!occupant||a.target!==occupant.id))continue;
+  const b=document.createElement('button');b.textContent=actionText(id,a);b.disabled=sent;b.className=chosen===id?'sel':'';
+  b.onclick=()=>{chosen=id;refreshActions();draw()};$('actions').append(b)
+ }
+ $('selection').textContent=chosen===null?'Выберите действие.':actionText(chosen,sc.actions[chosen]);
+ $('send').disabled=chosen===null||sent;
+}
+$('type').onchange=refreshActions;$('clear').onclick=()=>{cell=null;$('type').value='';chosen=null;refreshActions();draw()};
+$('send').onclick=async()=>{if(sent||chosen===null||s.status!=='turn')return;sent=true;refreshActions();try{const r=await fetch('move',{method:'POST',headers:{'Content-Type':'application/json','X-Castle-Token':token},body:JSON.stringify({turn:s.turn,action:Number(chosen)})});if(!r.ok)throw Error(await r.text());$('status').textContent='Ход принят. Ответ нейросети…'}catch(e){sent=false;$('status').textContent=String(e);refreshActions()}};
+async function poll(){try{const r=await fetch('state',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const n=await r.json();const key=n.status+':'+n.turn;if(key!==last){last=key;s=n;cell=null;chosen=null;sent=false;$('type').value='';if(s.status==='turn'){$('status').textContent='Раунд '+s.round+' · ход '+s.turn+' · твой стек: '+stackName(s.scene.actor)+' · стоимость армий '+s.values.join(' / ');refreshActions();draw()}else{$('send').disabled=true;$('actions').replaceChildren();$('selection').textContent='';if(s.status==='complete'){$('status').textContent=s.message;$('note').textContent='Партия сохранена: '+s.archive}else $('status').textContent=s.message|| (s.status==='ai'?'Нейросеть играет…':'Запускается движок…')}}}catch(e){$('status').textContent='Нет связи с тренажёром: '+e.message}finally{setTimeout(poll,700)}}
+poll();
+</script></html>
