@@ -1,0 +1,20 @@
+{
+  "from_generation": 30,
+  "corpus_generation": 31,
+  "epochs": 6,
+  "lr": 0.0004,
+  "teams": {
+    "A": {
+      "examples": 12053,
+      "previous_sha256": "32077e86cb37e181310cc37dae562cc220ecb30f8cf54f15ae916592c73b6077",
+      "corpus_sha256": "a95514166f24fc3bf3bd45022743e1a802f5a0a430a80cc2ffc5962adc328fd2",
+      "model_sha256": "599817c90b418fc9e12e0a44936b3f6edaa1b27c0a6fcb8e7f59a7b12b837869"
+    },
+    "B": {
+      "examples": 11854,
+      "previous_sha256": "d0119a8f037d3326a1ae9299f505b5bf693ae3e1311c15bd76c5254a22551005",
+      "corpus_sha256": "ecbb59f72b17d531a899fadf451ded6e98051a3e0837c17ffcfd9339b6d57bcc",
+      "model_sha256": "01e04353b13d9a2d94ffd389db72737f6d21b369c026cf9caddfa8a11732647d"
+    }
+  }
+}
