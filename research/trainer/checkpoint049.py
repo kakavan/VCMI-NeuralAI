@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Run the known replay with capture-only server and audit checkpoint receipts."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import time
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'041-human'))
+from native_replay042 import run,events
+from replay042 import load
+from import_human041 import read_archive,need,digest,atomic,encoded
+
+ARCHIVE_SHA='7290f33d5e1a8236113db802558edc57deb91d5f93fcf1b25b4eaff6640f590a'
+REPLAY_SHA='48848a7032c670e4545414a837c8cf6ce08ea7e249e0c03a62d37cf39bbddf5a'
+
+def audit(folder,expected):
+    entries=list(folder.iterdir())
+    need({p.name for p in entries}=={str(i) for i in range(1,len(expected)+1)},'checkpoint coverage')
+    rows=[]
+    for i,action in enumerate(expected,1):
+        p=folder/str(i)
+        need(p.is_dir() and not p.is_symlink(),'checkpoint directory')
+        need({x.name for x in p.iterdir()}=={'battle.bin','randomizer.bin','before.txt','accepted.txt'},'checkpoint contents')
+        meta=(p/'before.txt').read_text().splitlines()
+        need(len(meta)==2 and meta[1]==action,'native action mismatch '+str(i))
+        need((p/'accepted.txt').read_text()=='1\n','rejected action '+str(i))
+        rnd,active=map(int,meta[0].split())
+        row=dict(step=i,round=rnd,active=active,action=action)
+        for key in ('battle','randomizer'):
+            f=p/(key+'.bin')
+            need(f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=64*1024**2,'checkpoint size')
+            row[key]=dict(bytes=f.stat().st_size,sha256=digest(f.read_bytes()))
+        rows.append(row)
+    return rows
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ('root','bin','archive'):p.add_argument('--'+k,type=Path,required=True)
+    a=p.parse_args();root=a.root.resolve();binary=a.bin.resolve()/'vcmiclient'
+    need(digest(a.archive.read_bytes())==ARCHIVE_SHA and digest(binary.read_bytes())==REPLAY_SHA,'approved replay identity')
+    plan=load(a.archive);files=read_archive(a.archive)
+    expected=[l.split(' | ')[0][7:].removesuffix(' valid=1') for l in events(files['battle/actions.txt']) if l.startswith('ACTION ')]
+    need(len(expected)==len(plan['steps'])==72,'expected action count')
+    base=root/'castle-checkpoint049';base.mkdir(exist_ok=True)
+    need(shutil.disk_usage(base).free>=5*1024**3,'disk reserve')
+    session=base/(time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid()));session.mkdir(mode=0o700)
+    folder=session/'snapshots';folder.mkdir()
+    report=dict(status='FAILED_OR_INTERRUPTED',training_labels=0,battle_restore_verified=False,archive_sha256=ARCHIVE_SHA,binary_sha256={k:digest((binary.parent/k).read_bytes()) for k in ('vcmiclient','vcmiserver','libvcmi.so')})
+    old=os.environ.get('VCMI_CHECKPOINT049_DIR')
+    try:
+        os.environ['VCMI_CHECKPOINT049_DIR']=str(folder)
+        need(run(root,binary,a.archive.resolve())==0,'native replay observations diverged')
+        rows=audit(folder,expected)
+        report.update(status='CAPTURE049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True)
+    finally:
+        if old is None:os.environ.pop('VCMI_CHECKPOINT049_DIR',None)
+        else:os.environ['VCMI_CHECKPOINT049_DIR']=old
+        atomic(session/'report.json',encoded(report))
+        print('CHECKPOINT049_SUMMARY',session/'report.json',report['status'],flush=True)
+    return 0
+if __name__=='__main__':raise SystemExit(main())

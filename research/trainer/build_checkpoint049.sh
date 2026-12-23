@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+BASE="/mnt/games/LinuxGames/vcmi/castle-native039"
+SRC="$BASE/src"
+BUILD="$BASE/build"
+BIN="$BUILD/bin"
+mountpoint -q /mnt/games
+test -x "$BIN/vcmiclient-replay042"
+test ! -e "$BASE/checkpoint049"
+exec 9>"$BASE/native.lock"
+flock -n 9
+if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x vcmiclient-repl >/dev/null || pgrep -x vcmiclient-trai >/dev/null; then
+    echo "Close all VCMI sessions first."
+    exit 1
+fi
+test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
+python3 -m py_compile "$HERE/checkpoint049_patch.py"
+BACKUP="$(mktemp -d "$BASE/checkpoint049-backup-XXXXXXXX")"
+echo "CHECKPOINT049_BACKUP $BACKUP"
+sources=(server/battles/BattleProcessor.cpp)
+outputs=(vcmiclient vcmiserver libvcmi.so)
+for f in "${sources[@]}"; do
+    test -f "$SRC/$f" && test ! -L "$SRC/$f"
+    mkdir -p "$BACKUP/src/$(dirname "$f")"
+    cp -p "$SRC/$f" "$BACKUP/src/$f"
+done
+for f in "${outputs[@]}"; do
+    test -f "$BIN/$f" && test ! -L "$BIN/$f"
+    mkdir -p "$BACKUP/bin/$(dirname "$f")"
+    cp -p --reflink=auto "$BIN/$f" "$BACKUP/bin/$f"
+done
+mkdir -p "$BACKUP/patched/server/battles"
+python3 "$HERE/checkpoint049_patch.py" "$SRC/server/battles/BattleProcessor.cpp" "$BACKUP/patched/server/battles/BattleProcessor.cpp"
+restore() {
+    local rc=$?
+    trap - EXIT
+    for f in "${sources[@]}"; do cp -p "$BACKUP/src/$f" "$SRC/$f"; done
+    for f in "${outputs[@]}"; do
+        cp -p --reflink=auto "$BACKUP/bin/$f" "$BIN/$f.restore-$$"
+        mv -T "$BIN/$f.restore-$$" "$BIN/$f"
+        cmp "$BACKUP/bin/$f" "$BIN/$f"
+    done
+    echo "CHECKPOINT049_ORIGINAL_RESTORED $BACKUP"
+    exit "$rc"
+}
+trap restore EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+for f in "${sources[@]}"; do cp "$BACKUP/patched/$f" "$SRC/$f"; done
+JOBS="$(nproc)"
+if [ "$JOBS" -gt 20 ]; then JOBS=20; fi
+export NINJA_STATUS='[%f/%t | %p | ETA %E] '
+cmake --build "$BUILD" --target vcmiserver --parallel "$JOBS"
+DEST="$BASE/checkpoint049"
+test ! -e "$DEST"
+STAGE="$(mktemp -d "$BASE/checkpoint049-stage-XXXXXXXX")"
+mkdir -p "$STAGE/bin/AI"
+for f in "$BIN"/*; do
+    n="$(basename "$f")"
+    case "$n" in AI|vcmiclient|vcmiserver|libvcmi.so) continue;; esac
+    ln -s "$f" "$STAGE/bin/$n"
+done
+if [ -d "$BIN/AI" ]; then
+    for f in "$BIN/AI"/*; do
+        [ -e "$f" ] || continue
+        n="$(basename "$f")"
+        ln -s "$f" "$STAGE/bin/AI/$n"
+    done
+fi
+for f in vcmiserver libvcmi.so; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
+cp -p --reflink=auto "$BIN/vcmiclient-replay042" "$STAGE/bin/vcmiclient"
+# Both executables must resolve the new private facade library.
+for executable in vcmiclient vcmiserver; do
+    LD_LIBRARY_PATH="$STAGE/bin" ldd "$STAGE/bin/$executable" > "$BACKUP/$executable.ldd"
+    grep -F "libvcmi.so => $STAGE/bin/libvcmi.so " "$BACKUP/$executable.ldd"
+done
+mv -T "$STAGE" "$DEST"
+echo "CHECKPOINT049_ENGINE_READY $DEST/bin"
