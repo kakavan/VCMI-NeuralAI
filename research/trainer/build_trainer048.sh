@@ -33,10 +33,10 @@ restore() {
     cp -p "$BACKUP/CPlayerInterface.cpp" "$SRC"
     # Restore the normal executable atomically, retaining the backup.
     cp -p --reflink=auto "$BACKUP/vcmiclient" "$BIN/.vcmiclient-restore-$$"
-    mv -T "$BIN/.vcmiclient-restore-$" "$BIN/vcmiclient"
+    mv -T "$BIN/.vcmiclient-restore-$$" "$BIN/vcmiclient"
     for file in libvcmi.so vcmiserver; do
-        cp -p --reflink=auto "$BACKUP/$file" "$BIN/.$file-restore-$"
-        mv -T "$BIN/.$file-restore-$" "$BIN/$file"
+        cp -p --reflink=auto "$BACKUP/$file" "$BIN/.$file-restore-$$"
+        mv -T "$BIN/.$file-restore-$$" "$BIN/$file"
         cmp "$BACKUP/$file" "$BIN/$file"
     done
     cmp "$BACKUP/vcmiclient" "$BIN/vcmiclient"
