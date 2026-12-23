@@ -31,6 +31,15 @@ class PatchTests(unittest.TestCase):
             self.assertIn(token,lib)
         server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
         self.assertIn('049 original changed after shadow restore',server)
+    def test_shadow_stage_diagnostics(self):
+        lib=patch_library(LIB_ANCHOR)
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        for stage in ('after_world_save','after_world_construct','after_world_load','after_battle_decode','after_local_init','after_unit_load','before_destroy'):
+            self.assertIn('inspectOriginal("'+stage+'")',lib)
+        for stage in ('baseline','after_destroy'):
+            self.assertIn('inspectOriginal("'+stage+'")',server)
+        self.assertIn('shadow-stages.txt',server)
+        self.assertIn('if(originalChanged)',server)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):

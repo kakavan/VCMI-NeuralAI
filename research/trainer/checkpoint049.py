@@ -52,9 +52,12 @@ def audit(folder,expected,stack_rows):
         p=folder/str(i)
         need(p.is_dir() and not p.is_symlink(),'checkpoint directory')
         wanted={'battle.bin','randomizer.bin','units.bin','units.txt','before.txt','accepted.txt'}
-        if i in SHADOW_STEPS:wanted.update(('world.bin','shadow.txt'))
+        if i in SHADOW_STEPS:wanted.update(('world.bin','shadow.txt','shadow-stages.txt'))
         need({x.name for x in p.iterdir()}==wanted,'checkpoint contents')
-        if i in SHADOW_STEPS:need((p/'shadow.txt').read_text()=='SHADOW_MATCH\n','shadow receipt')
+        if i in SHADOW_STEPS:
+            need((p/'shadow.txt').read_text()=='SHADOW_MATCH\n','shadow receipt')
+            stages=('baseline','after_world_save','after_world_construct','after_world_load','after_battle_decode','after_local_init','after_unit_load','before_destroy','after_destroy')
+            need((p/'shadow-stages.txt').read_text().splitlines()==[x+' battle=1 units=1 proof=1 rng=1' for x in stages],'shadow stage evidence')
         meta=(p/'before.txt').read_text().splitlines()
         need(len(meta)==2 and meta[1]==action,'native action mismatch '+str(i))
         need((p/'accepted.txt').read_text()=='1\n','rejected action '+str(i))
