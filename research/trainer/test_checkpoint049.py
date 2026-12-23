@@ -7,6 +7,11 @@ class PatchTests(unittest.TestCase):
         self.assertLess(s.index('auto battleBytes'),s.index(ACTION))
         self.assertGreater(s.index('std::ofstream receipt'),s.index(ACTION))
         self.assertIn('reader.iser & independent;',s)
+    def test_complete_bonus_types(self):
+        src=FUNCTION+'\n'+ACTION+'\n}\n'
+        s=patch(src)
+        for header in ('BonusParameters.h','Propagators.h','Updaters.h'):
+            self.assertIn('#include "../../lib/bonuses/'+header+'"',s)
     def test_missing(self):
         with self.assertRaises(ValueError):patch(FUNCTION+'\n}')
     def test_duplicate(self):

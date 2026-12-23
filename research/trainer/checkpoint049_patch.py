@@ -75,6 +75,9 @@ def patch(source):
     return ('#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
             '#include "../../lib/serializer/CMemorySerializer.h"\n'
             '#include "../../lib/callback/GameRandomizer.h"\n'
+            '#include "../../lib/bonuses/BonusParameters.h"\n'
+            '#include "../../lib/bonuses/Propagators.h"\n'
+            '#include "../../lib/bonuses/Updaters.h"\n'
             +source[:pos]+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
