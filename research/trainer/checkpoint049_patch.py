@@ -196,6 +196,28 @@ CAPTURE=r'''
 					evidence.close();
 					if(!(sameBattle && sameUnits && sameRng))
 						throw std::runtime_error("049 historical action result mismatch");
+					inspectOriginal("after_shadow_resolution");
+					// Extend the real action resolution into native turn/round flow.
+					// This pilot uses only nonterminal, non-tactics field positions.
+					if(restoredBattle->battleGetTacticDist() != 0
+						|| restoredBattle->battleIsFinished()
+						|| handler.battles->resultProcessor->battleIsEnding(*restoredBattle))
+						throw std::runtime_error("049 unsupported terminal/tactics flow");
+					const auto packsBeforeFlow = localServer.applied;
+					handler.battles->flowProcessor->onActionMade(*restoredBattle, recorded.second, true);
+					if(handler.gameState().getBattle(battleID) != restoredBattle
+						|| handler.battles->resultProcessor->battleIsEnding(*restoredBattle)
+						|| localServer.applied <= packsBeforeFlow)
+						throw std::runtime_error("049 flow missing next battle state");
+					std::string nextProof;
+					writeBlob((stagePrefix + "next-battle.bin").c_str(), checkpoint049SerializeBattle(*restoredBattle));
+					writeBlob((stagePrefix + "next-units.bin").c_str(), checkpoint049SerializeUnits(*restoredBattle, nextProof));
+					writeBlob((stagePrefix + "next-randomizer.bin").c_str(), captureRandomizer(*handler.randomizer));
+					std::ofstream next(checkpoint049 / (stagePrefix + "next.txt"));
+					next.exceptions(std::ios::badbit | std::ios::failbit);
+					next << restoredBattle->getRound() << " " << restoredBattle->getActiveStackID()
+						<< " " << (localServer.applied - packsBeforeFlow) << "\n";
+					next.close();
 				};
 				const auto restoredWorld = checkpoint049VerifyShadow(world, *battle, oldBattle, oldUnits, inspectOriginal,
 					&oldWorld, readText("units.txt"), readText("derived.txt"), oldRng, executeHistorical);

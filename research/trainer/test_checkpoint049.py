@@ -77,6 +77,14 @@ class PatchTests(unittest.TestCase):
         self.assertIn('~Checkpoint049LogScope() { checkpoint049SetTrainingLog(previous); }',server)
         self.assertIn('thread_local const char * checkpoint049LogPath',lib)
         self.assertIn('std::getenv("VCMI_TRAIN_LOG")',lib)
+    def test_native_flow_after_resolution(self):
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        check=server.index('if(!(sameBattle && sameUnits && sameRng))')
+        flow=server.index('handler.battles->flowProcessor->onActionMade')
+        self.assertLess(check,flow)
+        self.assertLess(server.index('inspectOriginal("after_shadow_resolution")'),flow)
+        self.assertGreater(server.index('writeBlob((stagePrefix + "next-units.bin")'),flow)
+        self.assertIn('049 unsupported terminal/tactics flow',server)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):
