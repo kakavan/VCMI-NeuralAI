@@ -162,14 +162,14 @@ def main():
             traceback.print_exc()
             os._exit(1)
     args=dict(opponent="OTHER_ENV",mapname="gym/ml-mini.vmap",seed=a.seed,role="attacker",
-              render_each_step=False,boot_timeout=90,vcmi_timeout=0,user_timeout=0,
+              render_each_step=False,boot_timeout=0,vcmi_timeout=0,user_timeout=0,
               allow_invalid_actions=False,allow_retreat=False,random_heroes=0,random_armies=False,
               random_obstacles=0,random_terrain_chance=0,town_chance=0,warmachine_chance=0,
               creature_bank_chance=0,vcmi_stats_mode="disabled",mana_min=0,mana_max=0,
               random_primary_skills=0,tight_formation_chance=0,mirror_armies=False)
     main_env=VcmiEnv(**args)
     # Strong references in the parent and in each parked worker until os._exit.
-    other_env=VcmiEnv(opponent="OTHER_ENV",main_env=main_env,allow_retreat=False,allow_invalid_actions=False,user_timeout=0,vcmi_timeout=0,boot_timeout=90)
+    other_env=VcmiEnv(opponent="OTHER_ENV",main_env=main_env,allow_retreat=False,allow_invalid_actions=False,user_timeout=0,vcmi_timeout=0,boot_timeout=0)
     envs=(main_env,other_env)
     workers=[threading.Thread(target=loop,args=(env,side),daemon=True,name=f"castle-side-{side}") for side,env in enumerate(envs)]
     for thread in workers:thread.start()
