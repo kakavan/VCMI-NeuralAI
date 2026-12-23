@@ -78,7 +78,8 @@ def main():
                 row={"side":side,"local_step":n,"round":int(g.BATTLE_ROUND),"policy":specs[side],
                      "legal_ids":ids,"action_types":{str(k):v for k,v in kind.items()},"chosen":-1,
                      "values":values(env,obs),"slots":{k:cells(text,k) for k in ROWS},
-                     "graph_sha256":hashlib.sha256(payload).hexdigest()}
+                     "graph_sha256":hashlib.sha256(payload).hexdigest(),
+                     "canonical_sha256":hashlib.sha256(normalize(payload)).hexdigest()}
                 scores=None;tactical=None
                 if side in model:
                     graph=json.loads(normalize(payload))
@@ -103,7 +104,14 @@ def main():
                     with lock:
                         # A round limit is an exam result (nobody wins), not a failure.
                         now=values(env,obs);first_values=rows[0]["values"]
+                        raw=encoded(obs)
+                        gp=out/"round-limit-graph.json.gz"
+                        with gzip.open(gp,"xb") as f:f.write(raw)
+                        with gp.open("rb") as f:os.fsync(f.fileno())
+                        require({s:model_digest(specs[s][6:]) for s in model}==model_sha,"checkpoint changed during fight")
                         limit={"status":"ROUND_LIMIT","winner":None,"seed":a.seed,"players":list(specs),
+                               "round":int(final.BATTLE_ROUND),"max_rounds":int(MAX_ROUNDS),
+                               "graph_sha256":hashlib.sha256(raw).hexdigest(),"initial_values":first_values,"final_values":now,
                                "model_sha256":model_sha,"decisions":len(rows),
                                "loss_pct":[100*(x-y)/x for x,y in zip(first_values,now)]}
                         with (out/"result.json").open("xb") as f:

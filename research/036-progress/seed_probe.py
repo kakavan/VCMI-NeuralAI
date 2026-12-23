@@ -19,8 +19,15 @@ from castle_tactics007 import tactics
 def positions(root, team, limit, seed=36):
     """Baseline-battle positions of one team with a real choice, newest batches first."""
     base = Path(root).resolve() / 'data/factions/castle/counterfactuals'
-    journals = sorted(base.glob('CASTLE-008-*/seed-*/*-baseline/battle/decisions.jsonl'),
-                      key=lambda p: p.stat().st_mtime, reverse=True)[:64]
+    journals=[]
+    for summary in W.state_dir(root).glob('*/summary.json'):
+        for entry in json.loads(summary.read_text())['batches']:
+            if entry['status']!='TRAINED':continue
+            batch=Path(entry['batch'])
+            for seed in entry['accepted_seeds']:
+                journal=batch/f'seed-{seed}'/f'{seed}-baseline/battle/decisions.jsonl'
+                if journal.is_file():journals.append(journal)
+    journals=sorted(set(journals),key=lambda p:p.stat().st_mtime,reverse=True)[:64]
     found = []
     for path in journals:
         rows = [json.loads(line) for line in path.read_text().splitlines()]
@@ -36,7 +43,9 @@ def load_position(folder, rows, j):
     with gzip.open(folder / f"graph-{row['turn']:04d}.json.gz", 'rb') as f:
         raw = f.read()
     require(hashlib.sha256(raw).hexdigest() == row['graph_sha256'], 'graph hash')
-    graph = json.loads(normalize(raw))
+    norm=normalize(raw)
+    require(hashlib.sha256(norm).hexdigest()==row['canonical_sha256'],'canonical graph hash')
+    graph = json.loads(norm)
     return graph, row, rows[:j]
 
 

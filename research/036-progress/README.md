@@ -53,3 +53,6 @@ $PY -u exam.py --root "$ROOT" --run g20 \
 - Отбор поколений не реализован: экзамен только измеряет и ничего не принимает и не отклоняет.
 - Бои экзамена не попадают в корпус.
 - На настоящем движке этот код ещё не запускался (проверен тестами и на макете).
+
+## R1 strength-first campaign
+Use `python -u run_strength036.py --root "$ROOT" --run castle-r1 --workers 8` with self-play stopped. See [R1 protocol](PROGRESS036-R1.md). Primary verdict differs from descriptive net margin. R1 requires fresh run names (old exam result files lack lifecycle receipts).

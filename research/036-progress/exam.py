@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Item 3: fixed exam. Candidates against opponents that never change. Read-only for self-play."""
 import argparse
+import gzip
+import hashlib
+from strength import check_receipt,paired_strength,sha
 import fcntl
 import json
 import queue
@@ -133,7 +136,7 @@ def main():
     locks = [exclusive(state / 'night.lock'), exclusive(lab / '026C.lock')]
 
     import castle_pilot011 as P
-    from castle_common import scenario, make_map, KNOWLEDGE
+    from castle_common import scenario, make_map, KNOWLEDGE, validate_records, validate_initial
     from lesson_maps029 import BASE_SHA, private_map_dir, digest
     F, L = P.F, P.L
     gym = lab / 'src'
@@ -168,15 +171,26 @@ def main():
             copy.parent.mkdir(parents=True, exist_ok=True)
             if not copy.exists():
                 shutil.copy2(path, copy)
+            require(T.digest(copy)==T.digest(path),'candidate copy hash')
             candidates[name][team] = copy
             shas[f'{name}/{team}'] = T.digest(copy)
+    for team,path in frozen.items():
+        copy=out/'weights'/'frozen-G0006'/team/'weights.json'
+        copy.parent.mkdir(parents=True,exist_ok=True)
+        if not copy.exists():shutil.copy2(path,copy)
+        require(T.digest(copy)==W.FROZEN_G0006[team],'frozen copy hash')
+        frozen[team]=copy
+    model_hashes={str(p):shas[f'{name}/{team}'] for name,teams in candidates.items() for team,p in teams.items()}
+    model_hashes.update({str(p):W.FROZEN_G0006[t] for t,p in frozen.items()})
+    def expected(job):
+        return {str(side):model_hashes[spec[6:]] for side,spec in enumerate((job['left'],job['right'])) if spec.startswith('model:')}
     manifest = {'candidates': specs, 'weights_sha256': shas, 'frozen_sha256': W.FROZEN_G0006,
                 'seed_set': a.set, 'seeds': [SEEDS[a.set] + i for i in range(a.seeds)],
                 'task_commit': subprocess.check_output(['git', '-C', str(HERE), 'rev-parse', 'HEAD'], text=True).strip()}
     mpath = out / 'manifest.json'
     if mpath.exists():
         old = json.loads(mpath.read_text())
-        require(all(old[k] == manifest[k] for k in manifest if k != 'candidates'),
+        require(old == manifest,
                 'this run name belongs to a different exam; choose another --run')
     else:
         mpath.write_text(json.dumps(manifest, indent=2) + '\n')
@@ -186,7 +200,8 @@ def main():
     battles.mkdir(exist_ok=True)
 
     def done(job):
-        return (battles / job['id'] / 'battle/result.json').is_file()
+        case=battles/job['id']
+        return (case/'battle/result.json').is_file() and (case/'lifecycle.json').is_file()
 
     todo = [j for j in jobs if not done(j)]
     print('EXAM', len(jobs), 'battles,', len(todo), 'to play', flush=True)
@@ -214,7 +229,8 @@ def main():
             try:
                 case = battles / job['id']
                 if case.exists():
-                    shutil.rmtree(case)  # unfinished attempt from an interrupted run
+                    old=out/'unfinished';old.mkdir(exist_ok=True)
+                    case.rename(old/f'{job["id"]}-{time.time_ns()}')
                 case.mkdir()
                 env = F.env_for(case, binpath, gym)
                 env['PYTHONPATH'] = str(P.AUDIT) + ':' + env.get('PYTHONPATH', '')
@@ -231,6 +247,11 @@ def main():
                     failures.append(job['id'])
                     print('EXAM_FAILED', job['id'], case / 'process.log', flush=True)
                 else:
+                    result=case/'battle/result.json'
+                    require(result.is_file(),'missing successful result')
+                    F.dump(case/'lifecycle.json',dict(job=job,model_sha256=expected(job),result_sha256=sha(result),
+                           journal_sha256=sha(case/'battle/decisions.jsonl'),lifecycle=st))
+                    check_receipt(case,job,expected(job))
                     print('EXAM_BATTLE', job['id'], sum(map(done, jobs)), '/', len(jobs),
                           'min', round((time.monotonic() - started) / 60, 1), flush=True)
             finally:
@@ -244,16 +265,39 @@ def main():
         print('EXAM_INCOMPLETE', len(failures), 'failed; run the same command again to retry them.')
         return 1
 
-    rows = [score(j, json.loads((battles / j['id'] / 'battle/result.json').read_text())) for j in jobs]
+    require(all(T.digest(Path(p))==h for p,h in model_hashes.items()),'weights changed during exam')
+    rows=[]
+    for j in jobs:
+        case=battles/j['id'];r=check_receipt(case,j,expected(j));bp=case/'battle'
+        journal=bp/'decisions.jsonl';receipt=json.loads((case/'lifecycle.json').read_text())
+        require(sha(journal)==receipt['journal_sha256'],'journal hash')
+        decisions=[json.loads(line) for line in journal.read_text().splitlines()]
+        require(decisions and [v['turn'] for v in decisions]==list(range(1,len(decisions)+1)),'journal coverage')
+        validate_initial(decisions[0])
+        require(all(v['side'] in (0,1) and v['policy']==(j['left'],j['right'])[v['side']] and v['chosen'] in v['legal_ids'] for v in decisions),'journal policy/legality')
+        if r['status']=='COMPLETE':
+            ends={s:json.loads((bp/f'terminal-{s}.json').read_text()) for s in (0,1)}
+            for s in ends:
+                with gzip.open(bp/f'terminal-{s}-graph.json.gz','rb') as f:raw=f.read()
+                require(hashlib.sha256(raw).hexdigest()==ends[s]['graph_sha256'],'terminal graph hash')
+            audited=validate_records(decisions,ends)
+            require(all(r[k]==v for k,v in audited.items()),'independent terminal journal validation')
+            require(r['final_values'][1-r['winner']]==0,'loser value')
+        else:
+            with gzip.open(bp/'round-limit-graph.json.gz','rb') as f:raw=f.read()
+            require(hashlib.sha256(raw).hexdigest()==r['graph_sha256'] and r['round']>=r['max_rounds'] and len(decisions)==r['decisions'],'round cap evidence')
+            require(r['initial_values']==decisions[0]['values'] and r['loss_pct']==[100*(x-y)/x for x,y in zip(r['initial_values'],r['final_values'])],'round cap losses')
+        rows.append(dict(score(j,r),initial_sha256=decisions[0]['canonical_sha256'],result_sha256=receipt['result_sha256']))
     reference = next(iter(candidates))
-    report = {**manifest, 'reference': reference, **summarize(rows, reference), 'battles': rows}
+    descriptive=summarize(rows,reference)
+    for v in descriptive['versus_reference']:v['margin_verdict_not_primary']=v.pop('verdict')
+    report = {**manifest, 'reference': reference, **descriptive, **paired_strength(rows,reference,interval), 'battles': rows}
     (out / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     for c in report['cells']:
         print(f"{c['candidate']:>8} {c['team']} {c['opponent']:<18} wins {c['wins']:>2}/{c['battles']} "
               f"enemy {c['enemy_loss']:5.1f}% own {c['own_loss']:5.1f}%")
-    for v in report['versus_reference']:
-        print(f"{v['candidate']} vs {v['reference']} team {v['team']}: margin {v['margin_diff_pp']:+.2f} pp "
-              f"CI95 [{v['margin_ci95'][0]:+.2f}, {v['margin_ci95'][1]:+.2f}] {v['verdict']}")
+    for v in report['primary_comparisons']:
+        print('EXAM_PRIMARY',json.dumps(v,sort_keys=True),flush=True)
     print('REPORT', out / 'report.json')
     del locks
     return 0
