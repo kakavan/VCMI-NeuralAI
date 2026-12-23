@@ -23,7 +23,7 @@ mkdir -p "$REMOTE/programs"
 STAGE="$(mktemp -d "$REMOTE/programs/.dual042-transfer-XXXXXXXX")"
 echo "DUAL042_TRANSFER_STAGE $STAGE"
 mkdir -p "$STAGE/bin" "$STAGE/profile/config/vcmi" "$STAGE/profile/data/vcmi" "$STAGE/trainer021/cases/B13" "$STAGE/native-docs"
-copy() { rsync -aL --no-owner --no-group --info=progress2 -- "$@"; }
+copy() { rsync -aL --no-owner --no-group --info=progress2 "$@"; }
 copy --exclude='*.a' "$BIN/" "$STAGE/bin/"
 copy "$PROFILE/config/vcmi/settings.json" "$PROFILE/config/vcmi/modSettings.json" "$STAGE/profile/config/vcmi/"
 for n in Data Mods Mp3; do
