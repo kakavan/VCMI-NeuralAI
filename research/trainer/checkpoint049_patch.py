@@ -27,6 +27,10 @@ CAPTURE=r'''
 			return mem.extractBuffer();
 		};
 		auto battleBytes = captureBattle();
+		std::string unitProof, repeatProof;
+		auto unitBytes = checkpoint049SerializeUnits(*battle, unitProof);
+		if(unitBytes != checkpoint049SerializeUnits(*battle, repeatProof) || unitProof != repeatProof)
+			throw std::runtime_error("049 repeated unit capture mismatch");
 		auto rngBytes = captureRandomizer(*gameHandler->randomizer);
 		if(battleBytes != captureBattle() || rngBytes != captureRandomizer(*gameHandler->randomizer))
 			throw std::runtime_error("049 repeated serialization mismatch");
@@ -49,6 +53,11 @@ CAPTURE=r'''
 			std::filesystem::rename(tmp, dst);
 		};
 		writeBlob("battle.bin", battleBytes);
+		writeBlob("units.bin", unitBytes);
+		std::ofstream units(checkpoint049 / "units.txt");
+		units.exceptions(std::ios::badbit | std::ios::failbit);
+		units << unitProof;
+		units.close();
 		writeBlob("randomizer.bin", rngBytes);
 		std::ofstream meta(checkpoint049 / "before.txt");
 		meta.exceptions(std::ios::badbit | std::ios::failbit);
@@ -73,13 +82,16 @@ def patch(source):
     return ('#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
             '#include "../../lib/serializer/CMemorySerializer.h"\n'
             '#include "../../lib/callback/GameRandomizer.h"\n'
-            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
+            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
 LIB_ANCHOR='#include "BattleInfo.h"\n'
 LIB_HEADERS=(
     '#include "../serializer/CMemorySerializer.h"\n'
     '#include "../bonuses/BonusParameters.h"\n'
     '#include "../bonuses/Propagators.h"\n'
     '#include "../bonuses/Updaters.h"\n'
+    '#include "../CStack.h"\n'
+    '#include "../json/JsonNode.h"\n'
+    '#include <sstream>\n'
 )
 LIB_CAPTURE=r'''
 // Instantiate battle serialization inside libvcmi; internal ID encoders are not exported.
@@ -87,7 +99,57 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo
 {
 	CMemorySerializer mem;
 	mem.oser & battle;
+	// BattleInfo::serialize omits layout. Record explicit layout fields.
+	const auto layout = battle.getLayout();
+	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+	{
+		for(const auto & hex : layout.units[side]) mem.oser & hex;
+		for(const auto & hex : layout.warMachines[side]) mem.oser & hex;
+		mem.oser & layout.commanders[side];
+	}
+	mem.oser & layout.tacticsAllowed;
+	mem.oser & layout.obstaclesAllowed;
 	return mem.extractBuffer();
+}
+
+// CStack::serialize intentionally omits CUnitState. Capture it separately,
+// through detached copies, using the existing unit-state JSON API.
+DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof)
+{
+	using Row = std::pair<uint32_t, JsonNode>;
+	std::vector<Row> states;
+	for(const auto & stack : battle.stacks)
+	{
+		auto copy = stack->acquireState();
+		states.emplace_back(stack->unitId(), copy->save());
+	}
+	CMemorySerializer mem;
+	mem.oser & states;
+	auto bytes = mem.extractBuffer();
+	CMemorySerializer reader(bytes);
+	std::vector<Row> restored;
+	reader.iser & restored;
+	if(!reader.isFullyRead() || restored != states)
+		throw std::runtime_error("049 unit bytes roundtrip mismatch");
+	std::ostringstream out;
+	for(size_t i=0; i<restored.size(); ++i)
+	{
+		const auto & stack = battle.stacks.at(i);
+		auto copy = stack->acquireState();
+		copy->load(restored[i].second);
+		if(restored[i].first != stack->unitId() || !(copy->save() == states[i].second)
+			|| copy->getCount() != stack->getCount()
+			|| copy->getPosition() != stack->getPosition()
+			|| copy->getFirstHPleft() != stack->getFirstHPleft()
+			|| copy->getAvailableHealth() != stack->getAvailableHealth()
+			|| copy->getTurnStatus() != stack->getTurnStatus())
+			throw std::runtime_error("049 detached unit restore mismatch");
+		out << stack->unitId() << " " << static_cast<int>(stack->unitSide()) << " "
+			<< copy->getCount() << " " << copy->getPosition().toInt() << " "
+			<< copy->getFirstHPleft() << " " << copy->getAvailableHealth() << "\n";
+	}
+	proof = out.str();
+	return bytes;
 }
 '''
 def patch_library(source):

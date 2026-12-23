@@ -6,7 +6,7 @@ SRC="$BASE/src"
 BUILD="$BASE/build"
 BIN="$BUILD/bin"
 mountpoint -q /mnt/games
-test ! -e "$BASE/checkpoint049-r3"
+test ! -e "$BASE/checkpoint049-r4"
 exec 9>"$BASE/native.lock"
 flock -n 9
 if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x vcmiclient-repl >/dev/null || pgrep -x vcmiclient-trai >/dev/null; then
@@ -15,7 +15,7 @@ if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x 
 fi
 test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 python3 -m py_compile "$HERE/checkpoint049_patch.py"
-BACKUP="$(mktemp -d "$BASE/checkpoint049-r3-backup-XXXXXXXX")"
+BACKUP="$(mktemp -d "$BASE/checkpoint049-r4-backup-XXXXXXXX")"
 echo "CHECKPOINT049_BACKUP $BACKUP"
 sources=(server/battles/BattleProcessor.cpp lib/battle/BattleInfo.cpp client/CPlayerInterface.cpp)
 outputs=(vcmiclient vcmiserver libvcmi.so)
@@ -55,9 +55,10 @@ export NINJA_STATUS='[%f/%t | %p | ETA %E] '
 cmake --build "$BUILD" --target vcmiserver vcmiclient --parallel "$JOBS"
 nm -D --defined-only -C "$BIN/libvcmi.so" > "$BACKUP/libvcmi.symbols"
 grep -F "checkpoint049SerializeBattle(BattleInfo const&)" "$BACKUP/libvcmi.symbols"
-DEST="$BASE/checkpoint049-r3"
+grep -F "checkpoint049SerializeUnits(" "$BACKUP/libvcmi.symbols"
+DEST="$BASE/checkpoint049-r4"
 test ! -e "$DEST"
-STAGE="$(mktemp -d "$BASE/checkpoint049-r3-stage-XXXXXXXX")"
+STAGE="$(mktemp -d "$BASE/checkpoint049-r4-stage-XXXXXXXX")"
 mkdir -p "$STAGE/bin/AI"
 for f in "$BIN"/*; do
     n="$(basename "$f")"

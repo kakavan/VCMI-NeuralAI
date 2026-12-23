@@ -19,6 +19,12 @@ class PatchTests(unittest.TestCase):
         self.assertNotIn('mem.oser & *battle',server)
         self.assertIn('DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle)',lib)
         self.assertIn('mem.oser & battle;',lib)
+    def test_dynamic_unit_capture(self):
+        lib=patch_library(LIB_ANCHOR)
+        for token in ('stack->acquireState()', 'copy->save()', 'copy->load(restored[i].second)', 'reader.iser & restored', 'layout.warMachines[side]'):
+            self.assertIn(token,lib)
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        self.assertIn('writeBlob("units.bin", unitBytes)',server)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):

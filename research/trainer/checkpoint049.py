@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the known replay with capture-only server and audit checkpoint receipts."""
 import argparse
-import hashlib
+import re
 import json
 import os
 from pathlib import Path
@@ -31,7 +31,18 @@ def verify_build(folder):
         if name=='vcmiclient':need(b'VCMI_REPLAY042_HUMAN\x00' in raw,'replay hook absent')
     return actual
 
-def audit(folder,expected):
+def stack_proof(line):
+    out={}
+    for token in line.split(' | ')[1:]:
+        m=re.fullmatch(r'(\d+):([01]):core:\w+:(\d+)@(-?\d+)',token)
+        need(m is not None,'archive stack row')
+        uid,side,count,pos=map(int,m.groups())
+        need(uid not in out,'duplicate archived stack')
+        out[uid]=(side,count,pos)
+    need(len(out)==14,'expected 14 castle stacks')
+    return out
+
+def audit(folder,expected,stack_rows):
     entries=list(folder.iterdir())
     actual={p.name for p in entries};wanted={str(i) for i in range(1,len(expected)+1)}
     need(actual==wanted,f'checkpoint coverage: actual {len(actual)}, expected {len(wanted)}, missing {sorted(wanted-actual)}, extra {sorted(actual-wanted)}')
@@ -39,17 +50,25 @@ def audit(folder,expected):
     for i,action in enumerate(expected,1):
         p=folder/str(i)
         need(p.is_dir() and not p.is_symlink(),'checkpoint directory')
-        need({x.name for x in p.iterdir()}=={'battle.bin','randomizer.bin','before.txt','accepted.txt'},'checkpoint contents')
+        need({x.name for x in p.iterdir()}=={'battle.bin','randomizer.bin','units.bin','units.txt','before.txt','accepted.txt'},'checkpoint contents')
         meta=(p/'before.txt').read_text().splitlines()
         need(len(meta)==2 and meta[1]==action,'native action mismatch '+str(i))
         need((p/'accepted.txt').read_text()=='1\n','rejected action '+str(i))
         rnd,active=map(int,meta[0].split())
         row=dict(step=i,round=rnd,active=active,action=action)
-        for key in ('battle','randomizer'):
+        observed={};health={}
+        for line in (p/'units.txt').read_text().splitlines():
+            uid,side,count,pos,first,hp=map(int,line.split())
+            need(uid not in observed and count>=0 and hp>=0 and first>=0,'unit proof values')
+            observed[uid]=(side,count,pos);health[uid]=(first,hp)
+        need(observed==stack_rows[i-1],f'unit proof vs archive mismatch at {i}: {observed} != {stack_rows[i-1]}')
+        row['units_observed']=len(observed);row['unit_health']=health
+        for key in ('battle','randomizer','units'):
             f=p/(key+'.bin')
             need(f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=64*1024**2,'checkpoint size')
             row[key]=dict(bytes=f.stat().st_size,sha256=digest(f.read_bytes()))
         rows.append(row)
+    need(rows[0]['units']['sha256']!=rows[16]['units']['sha256'],'known changing unit state not captured')
     return rows
 
 def main():
@@ -59,7 +78,9 @@ def main():
     need(digest(a.archive.read_bytes())==ARCHIVE_SHA,'approved archive identity')
     binaries=verify_build(binary.parent)
     plan=load(a.archive);files=read_archive(a.archive)
-    expected=[l.split(' | ')[0][7:].removesuffix(' valid=1') for l in events(files['battle/actions.txt']) if l.startswith('ACTION ')]
+    actions=[l for l in events(files['battle/actions.txt']) if l.startswith('ACTION ')]
+    expected=[l.split(' | ')[0][7:].removesuffix(' valid=1') for l in actions]
+    stack_rows=[stack_proof(l) for l in actions]
     need(len(expected)==len(plan['steps'])==72,'expected action count')
     base=root/'castle-checkpoint049';base.mkdir(exist_ok=True)
     need(shutil.disk_usage(base).free>=5*1024**3,'disk reserve')
@@ -70,8 +91,8 @@ def main():
     try:
         os.environ['VCMI_CHECKPOINT049_DIR']=str(folder)
         need(run(root,binary,a.archive.resolve())==0,'native replay observations diverged')
-        rows=audit(folder,expected)
-        report.update(status='CAPTURE049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True)
+        rows=audit(folder,expected,stack_rows)
+        report.update(status='UNIT_CAPTURE049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows))
     except Exception as e:
         report['error']=repr(e)
         raise
