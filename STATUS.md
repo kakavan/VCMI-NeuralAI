@@ -201,3 +201,8 @@
 - CASTLE Qwen010: GitHub publication works; 3 published cycles trained through G0009 but all Qwen requests timed out. Compact prompt, 1024 token cap, 600s timeout and explicit no-thinking request prepared; same state and weights, server validation pending.
 
 - CASTLE 011 prepared: exact graph/renderer identities, measured mentor memory, explicit loss percentages and structured action echo; no inference wall-clock deadline, STOP cancellation. Same state/weights. Two synthetic context tests passed, native integration pending.
+
+
+## 2026-12-23 — PROGRESS037 and universal trainer decision
+- PROGRESS037 holdout: all 576 complete, no caps/mismatches; G0031 B 87/96 wins, enemy98.46%/own73.11%; G0020 A 75/96, enemy96.32%/own84.76%. G31 A worse than G20 A under primary; G31 B primary vs G20 B inconclusive despite more wins and lower own losses. One initial formation only. [Full analysis](research/037-progress/HOLDOUT-RESULT.md). Preserve candidates, no automatic promotion. Research next; independent future test split needed.
+- User approved [Universal Trainer Core 0.4.0](research/trainer/UNIVERSAL-TRAINER-ARCHITECTURE.md): native GUI, replaceable scenario and model packages, versioned protocol, no recompilation for compatible packages. Defer implementation until next models to test. No browser trainer; Native039 experimental only. No engine/model code changes in this documentation update.

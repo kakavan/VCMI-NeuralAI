@@ -304,3 +304,8 @@ Published192 battles/12960 decisions/1752 examples, generation9; Qwen0/3 accepte
 
 ## 2026-12-23 — CASTLE Qwen011
 010 four accepted queries/eight verified actions,6 better than baseline/0 better than prior best; actor/percentage errors observed. 011 adds graph/renderer join, measured historical memory, exact structured action echo and long thinking with STOP cancellation. Preserve weights, feature schema and cursor; two local context tests pass, server integration pending.
+
+
+## 2026-12-23 — PROGRESS037 and universal trainer decision
+- PROGRESS037 holdout: all 576 complete, no caps/mismatches; G0031 B 87/96 wins, enemy98.46%/own73.11%; G0020 A 75/96, enemy96.32%/own84.76%. G31 A worse than G20 A under primary; G31 B primary vs G20 B inconclusive despite more wins and lower own losses. One initial formation only. [Full analysis](research/037-progress/HOLDOUT-RESULT.md). Preserve candidates, no automatic promotion. Research next; independent future test split needed.
+- User approved [Universal Trainer Core 0.4.0](research/trainer/UNIVERSAL-TRAINER-ARCHITECTURE.md): native GUI, replaceable scenario and model packages, versioned protocol, no recompilation for compatible packages. Defer implementation until next models to test. No browser trainer; Native039 experimental only. No engine/model code changes in this documentation update.

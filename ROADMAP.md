@@ -17,3 +17,6 @@
 Начать с оценки вариантов через движок и обучения ранжированию действий/предсказанию результата. Сравнить с imitation learning, PPO/DQN, MCTS с узлами случайности и self-play. Не назначать победителя без измерений. Полный перебор корневых легальных действий — цель пилота; глубина и число rollout ограничены бюджетом. Сценарии: ближний бой, ожидание, стрелки и прикрытие, быстрые/летающие существа, способности, магия, неравные армии, осады. Не подгонять правила только под B9.
 
 Параллельная задача: [база знаний](knowledge/README.md) → карточки механик → тестовые сценарии → измеренные результаты → обучающие примеры.
+
+## 0.4.0 — Universal Trainer (deferred)
+User decision 2026-12-23: implement with the next combat-model testing stage, not now. [Architecture and acceptance criteria](research/trainer/UNIVERSAL-TRAINER-ARCHITECTURE.md). Priority now: strength research following [PROGRESS037](research/037-progress/HOLDOUT-RESULT.md).
