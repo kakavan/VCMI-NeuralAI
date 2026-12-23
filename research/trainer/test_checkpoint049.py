@@ -5,7 +5,12 @@ class PatchTests(unittest.TestCase):
         src=FUNCTION+'\n'+ACTION+'\n}\n'
         s=patch(src)
         self.assertLess(s.index('auto battleBytes'),s.index(ACTION))
-        self.assertGreater(s.index('std::ofstream receipt'),s.index(ACTION))
+        accepted='std::ofstream receipt(checkpoint049 / "accepted.txt");'
+        historical='std::ofstream receipt(checkpoint049 / (stagePrefix + "receipt.txt"));'
+        self.assertEqual(s.count(accepted),1)
+        self.assertEqual(s.count(historical),1)
+        self.assertLess(s.index(historical),s.index(ACTION))
+        self.assertGreater(s.index(accepted),s.index(ACTION))
         self.assertIn('reader.iser & independent;',s)
     def test_complete_bonus_types(self):
         src=FUNCTION+'\n'+ACTION+'\n}\n'
