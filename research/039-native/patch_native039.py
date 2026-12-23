@@ -119,7 +119,7 @@ def transform(path,s):
                '''\tif(std::getenv("VCMI_CASTLE_NATIVE"))
 \t{
 \t\t// Training arena only: exclude the saved heroes' bonus trees.
-\t\tattachTo(*battle);
+\t\tattachTo(*battleInfo);
 \t\tattachToSource(*typeID.toCreature());
 \t}
 \telse if(base) //stack originating from "real" stack in garrison -> attach to it''')
@@ -137,6 +137,19 @@ def main():
     stamp=src/'.castle-native039'
     if stamp.exists():
         if stamp.read_text().strip()!=PIN:raise ValueError('patch stamp mismatch')
+        path=src/FILES[2]
+        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(src):
+            raise ValueError('unsafe private source path: '+str(path))
+        data=path.read_text()
+        old='\t\t// Training arena only: exclude the saved heroes\' bonus trees.\n\t\tattachTo(*battle);'
+        new=old.replace('attachTo(*battle);','attachTo(*battleInfo);')
+        if data.count(old)==1 and new not in data:
+            path.write_text(data.replace(old,new,1))
+            print('NATIVE039_R1_CSTACK_FIXED',flush=True)
+        elif data.count(new)==1 and old not in data:
+            print('NATIVE039_R1_ALREADY_FIXED',flush=True)
+        else:
+            raise ValueError('unexpected installed CStack patch; refusing to overwrite')
         print('NATIVE_PATCH_ALREADY_APPLIED');return
     for f in FILES:
         path=src/f
