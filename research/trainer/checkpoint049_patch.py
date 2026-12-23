@@ -156,6 +156,11 @@ CAPTURE=r'''
 				const auto & recorded = recordedActions049.at(source);
 				auto executeHistorical = [&](CGameState & shadowWorld, GameRandomizer & restoredRng)
 				{
+					// Route existing server/lib training writers only on this thread.
+					const auto shadowLog = (checkpoint049 / (stagePrefix + "actions.txt")).string();
+					if(std::filesystem::exists(shadowLog))
+						throw std::runtime_error("049 shadow action log already exists");
+					Checkpoint049LogScope logScope(shadowLog.c_str());
 					// No network connections, no packets sent to the actual game.
 					Checkpoint049LocalServer localServer(shadowWorld);
 					auto borrowedWorld = std::shared_ptr<CGameState>(&shadowWorld, [](CGameState *){});
@@ -230,8 +235,19 @@ AFTER=r'''
 	}
 '''
 LOCAL_SERVER=r'''
+DLL_LINKAGE const char * checkpoint049SetTrainingLog(const char * path);
 namespace
 {
+class Checkpoint049LogScope final
+{
+	const char * previous;
+public:
+	explicit Checkpoint049LogScope(const char * path) : previous(checkpoint049SetTrainingLog(path)) {}
+	~Checkpoint049LogScope() { checkpoint049SetTrainingLog(previous); }
+	Checkpoint049LogScope(const Checkpoint049LogScope &) = delete;
+	Checkpoint049LogScope & operator=(const Checkpoint049LogScope &) = delete;
+};
+
 class Checkpoint049LocalServer final : public IGameServer
 {
 	CGameState & world;
@@ -269,11 +285,28 @@ LIB_HEADERS=(
     '#include "../CStack.h"\n'
     '#include "../json/JsonNode.h"\n'
     '#include <sstream>\n'
+    '#include <cstdlib>\n'
     '#include <functional>\n'
     '#include "../gameState/CGameState.h"\n'
     '#include "../callback/GameRandomizer.h"\n'
 )
 LIB_CAPTURE=r'''
+// Thread-scoped routing; the real log remains the default. No setenv/unsetenv.
+namespace
+{
+thread_local const char * checkpoint049LogPath = nullptr;
+}
+DLL_LINKAGE const char * checkpoint049SetTrainingLog(const char * path)
+{
+	const auto * previous = checkpoint049LogPath;
+	checkpoint049LogPath = path;
+	return previous;
+}
+DLL_LINKAGE const char * checkpoint049TrainingLog()
+{
+	return checkpoint049LogPath ? checkpoint049LogPath : std::getenv("VCMI_TRAIN_LOG");
+}
+
 // Instantiate battle serialization inside libvcmi; internal ID encoders are not exported.
 DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle)
 {

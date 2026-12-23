@@ -60,6 +60,7 @@ def audit(folder,expected,stack_rows):
         for source in HISTORY.get(i,[]):
             wanted.update((f'history-{source}-shadow-stages.txt',f'history-{source}-receipt.txt',f'history-{source}-execution.txt'))
             wanted.update(f'history-{source}-{name}' for name in POST_FILES)
+            wanted.add(f'history-{source}-actions.txt')
         need({x.name for x in p.iterdir()}==wanted,'checkpoint contents')
         if i in SHADOW_STEPS:
             need((p/'shadow.txt').read_text()=='SHADOW_MATCH\n','shadow receipt')
@@ -72,6 +73,12 @@ def audit(folder,expected,stack_rows):
                 executed_stages=stage_lines[:-2]+['after_shadow_action battle=1 units=1 proof=1 rng=1']+stage_lines[-2:]
                 need((p/f'history-{source}-shadow-stages.txt').read_text().splitlines()==executed_stages,'historical isolation evidence')
                 need(re.fullmatch(r'battle=1 units=1 rng=1 packs=[1-9]\d*\n',(p/f'history-{source}-execution.txt').read_text()) is not None,'historical execution evidence')
+                log=(p/f'history-{source}-actions.txt').read_bytes()
+                shadow_actions=[l for l in events(log) if l.startswith('ACTION ')]
+                need(len(shadow_actions)==1,'historical action log coverage')
+                line=shadow_actions[0]
+                need(line.split(' | ')[0][7:]==expected[source-1]+' valid=1','historical logged action mismatch')
+                need(stack_proof(line)==stack_rows[source-1],'historical logged state mismatch')
                 for name in POST_FILES:
                     actual_blob=(p/f'history-{source}-{name}').read_bytes()
                     reference=(folder/str(source)/name).read_bytes()
@@ -102,7 +109,7 @@ def audit(folder,expected,stack_rows):
             row['post_action']={name:dict(bytes=(p/name).stat().st_size,sha256=digest((p/name).read_bytes())) for name in POST_FILES}
             need(all(0<x['bytes']<=64*1024**2 for x in row['post_action'].values()),'post action blob size')
         if HISTORY.get(i):
-            row['executions']=[dict(source=source,receipt=(p/f'history-{source}-execution.txt').read_text().strip(),
+            row['executions']=[dict(source=source,receipt=(p/f'history-{source}-execution.txt').read_text().strip(),action_log_sha256=digest((p/f'history-{source}-actions.txt').read_bytes()),
                 post_action={name:dict(bytes=(p/f'history-{source}-{name}').stat().st_size,sha256=digest((p/f'history-{source}-{name}').read_bytes())) for name in POST_FILES})
                 for source in HISTORY[i]]
         rows.append(row)

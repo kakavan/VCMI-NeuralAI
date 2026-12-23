@@ -70,6 +70,13 @@ class PatchTests(unittest.TestCase):
         self.assertIn('postUnits == readBlob("post-units.bin")',server)
         self.assertGreater(server.index('writeBlob("post-units.bin", checkpoint049SerializeUnits(*battle, postProof))'),server.index(ACTION))
         self.assertIn('execute(shadow, shadowRng);',lib)
+    def test_scoped_recording(self):
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        lib=patch_library(LIB_ANCHOR)
+        self.assertIn('Checkpoint049LogScope logScope(shadowLog.c_str());',server)
+        self.assertIn('~Checkpoint049LogScope() { checkpoint049SetTrainingLog(previous); }',server)
+        self.assertIn('thread_local const char * checkpoint049LogPath',lib)
+        self.assertIn('std::getenv("VCMI_TRAIN_LOG")',lib)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):
