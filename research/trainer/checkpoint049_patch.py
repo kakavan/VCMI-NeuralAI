@@ -6,6 +6,21 @@ FUNCTION='bool BattleProcessor::makePlayerBattleAction(const BattleID & battleID
 ACTION='\tbool result = actionsProcessor->makePlayerBattleAction(*battle, player, ba);'
 CAPTURE=r'''
 	std::filesystem::path checkpoint049;
+	bool recordAction049 = false;
+	// Only value-type BattleAction data (IDs and hexes), no live unit pointers.
+	static std::map<unsigned, std::pair<PlayerColor, BattleAction>> recordedActions049;
+	auto writeBlob = [&](const char * name, const std::vector<std::byte> & bytes)
+	{
+		if(bytes.empty() || bytes.size() > 64ULL * 1024 * 1024)
+			throw std::runtime_error("049 invalid checkpoint size");
+		const auto dst = checkpoint049 / name;
+		const auto tmp = dst.string() + ".tmp";
+		std::ofstream out(tmp, std::ios::binary);
+		out.exceptions(std::ios::badbit | std::ios::failbit);
+		out.write(reinterpret_cast<const char *>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+		out.close();
+		std::filesystem::rename(tmp, dst);
+	};
 	if(const auto * directory = std::getenv("VCMI_CHECKPOINT049_DIR"))
 	{
 		static unsigned sequence049 = 0;
@@ -13,6 +28,9 @@ CAPTURE=r'''
 		if(!std::filesystem::is_directory(base))
 			throw std::runtime_error("049 checkpoint directory missing");
 		checkpoint049 = base / std::to_string(++sequence049);
+		recordAction049 = sequence049 == 1 || sequence049 == 17 || sequence049 == 32 || sequence049 == 33;
+		if(recordAction049 && !recordedActions049.emplace(sequence049, std::make_pair(player, ba)).second)
+			throw std::runtime_error("049 duplicate recorded action");
 		if(!std::filesystem::create_directory(checkpoint049))
 			throw std::runtime_error("049 checkpoint already exists");
 		// Serialize only. Never copy or replace a live BattleInfo.
@@ -40,18 +58,6 @@ CAPTURE=r'''
 		reader.iser & independent;
 		if(!reader.isFullyRead() || captureRandomizer(independent) != rngBytes)
 			throw std::runtime_error("049 randomizer roundtrip mismatch");
-		auto writeBlob = [&](const char * name, const std::vector<std::byte> & bytes)
-		{
-			if(bytes.empty() || bytes.size() > 64ULL * 1024 * 1024)
-				throw std::runtime_error("049 invalid checkpoint size");
-			const auto dst = checkpoint049 / name;
-			const auto tmp = dst.string() + ".tmp";
-			std::ofstream out(tmp, std::ios::binary);
-			out.exceptions(std::ios::badbit | std::ios::failbit);
-			out.write(reinterpret_cast<const char *>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
-			out.close();
-			std::filesystem::rename(tmp, dst);
-		};
 		writeBlob("battle.bin", battleBytes);
 		writeBlob("units.bin", unitBytes);
 		std::ofstream units(checkpoint049 / "units.txt");
@@ -147,8 +153,47 @@ CAPTURE=r'''
 					throw std::runtime_error("049 historical state not distinct");
 				stagePrefix = "history-" + std::to_string(source) + "-";
 				inspectOriginal("baseline");
+				const auto & recorded = recordedActions049.at(source);
+				auto executeHistorical = [&](CGameState & shadowWorld, GameRandomizer & restoredRng)
+				{
+					// No network connections, no packets sent to the actual game.
+					Checkpoint049LocalServer localServer(shadowWorld);
+					auto borrowedWorld = std::shared_ptr<CGameState>(&shadowWorld, [](CGameState *){});
+					CGameHandler handler(localServer, borrowedWorld);
+					CMemorySerializer savedRng;
+					savedRng.oser & restoredRng;
+					auto bytes = savedRng.extractBuffer();
+					CMemorySerializer restoredReader(bytes);
+					restoredReader.iser & *handler.randomizer;
+					if(!restoredReader.isFullyRead() || captureRandomizer(*handler.randomizer) != oldRng)
+						throw std::runtime_error("049 execution RNG mismatch");
+					const auto * restoredBattle = handler.gameState().getBattle(battleID);
+					if(!restoredBattle || restoredBattle == battle)
+						throw std::runtime_error("049 execution battle identity");
+					if(!handler.battles->actionsProcessor->makePlayerBattleAction(*restoredBattle, recorded.first, recorded.second))
+						throw std::runtime_error("049 historical action rejected");
+					if(handler.gameState().getBattle(battleID) != restoredBattle || localServer.applied == 0)
+						throw std::runtime_error("049 execution unexpectedly ended battle or applied no packs");
+					std::string postProof;
+					auto postBattle = checkpoint049SerializeBattle(*restoredBattle);
+					auto postUnits = checkpoint049SerializeUnits(*restoredBattle, postProof);
+					auto postRng = captureRandomizer(*handler.randomizer);
+					writeBlob((stagePrefix + "post-battle.bin").c_str(), postBattle);
+					writeBlob((stagePrefix + "post-units.bin").c_str(), postUnits);
+					writeBlob((stagePrefix + "post-randomizer.bin").c_str(), postRng);
+					std::ofstream evidence(checkpoint049 / (stagePrefix + "execution.txt"));
+					evidence.exceptions(std::ios::badbit | std::ios::failbit);
+					const bool sameBattle = postBattle == readBlob("post-battle.bin");
+					const bool sameUnits = postUnits == readBlob("post-units.bin");
+					const bool sameRng = postRng == readBlob("post-randomizer.bin");
+					evidence << "battle=" << sameBattle << " units=" << sameUnits << " rng=" << sameRng
+						<< " packs=" << localServer.applied << "\n";
+					evidence.close();
+					if(!(sameBattle && sameUnits && sameRng))
+						throw std::runtime_error("049 historical action result mismatch");
+				};
 				const auto restoredWorld = checkpoint049VerifyShadow(world, *battle, oldBattle, oldUnits, inspectOriginal,
-					&oldWorld, readText("units.txt"), readText("derived.txt"), oldRng);
+					&oldWorld, readText("units.txt"), readText("derived.txt"), oldRng, executeHistorical);
 				inspectOriginal("after_destroy");
 				if(originalChanged || restoredWorld != oldWorld)
 					throw std::runtime_error("049 historical restore isolation mismatch");
@@ -167,21 +212,54 @@ CAPTURE=r'''
 AFTER=r'''
 	if(!checkpoint049.empty())
 	{
+		if(recordAction049)
+		{
+			if(!result || gameHandler->gameState().getBattle(battleID) != battle)
+				throw std::runtime_error("049 original source action rejected or removed battle");
+			std::string postProof;
+			writeBlob("post-battle.bin", checkpoint049SerializeBattle(*battle));
+			writeBlob("post-units.bin", checkpoint049SerializeUnits(*battle, postProof));
+			CMemorySerializer postRng;
+			postRng.oser & *gameHandler->randomizer;
+			writeBlob("post-randomizer.bin", postRng.extractBuffer());
+		}
 		std::ofstream receipt(checkpoint049 / "accepted.txt");
 		receipt.exceptions(std::ios::badbit | std::ios::failbit);
 		receipt << (result ? 1 : 0) << "\n";
 		receipt.close();
 	}
 '''
+LOCAL_SERVER=r'''
+namespace
+{
+class Checkpoint049LocalServer final : public IGameServer
+{
+	CGameState & world;
+public:
+	size_t applied = 0;
+	explicit Checkpoint049LocalServer(CGameState & gs) : world(gs) {}
+	void setState(EServerState) override { throw std::runtime_error("049 unexpected server transition"); }
+	EServerState getState() const override { return EServerState::GAMEPLAY; }
+	bool isPlayerHost(const PlayerColor &) const override { return false; }
+	bool hasPlayerAt(PlayerColor, GameConnectionID) const override { return false; }
+	bool hasBothPlayersAtSameConnection(PlayerColor, PlayerColor) const override { return false; }
+	void applyPack(CPackForClient & pack) override { world.apply(pack); ++applied; }
+	void sendPack(CPackForClient &, GameConnectionID) override { throw std::runtime_error("049 unexpected network send"); }
+	bool canSaveGame() const override { return false; }
+};
+}
+'''
 def patch(source):
     if source.count(FUNCTION)!=1 or 'VCMI_CHECKPOINT049_DIR' in source:raise ValueError('function anchor mismatch')
     pos=source.index(FUNCTION)
     tail=source[pos:]
     if tail.count(ACTION)!=1:raise ValueError('action anchor mismatch')
-    return ('#include <functional>\n#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
+    return ('#include <map>\n#include <functional>\n#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
             '#include "../../lib/serializer/CMemorySerializer.h"\n'
             '#include "../../lib/callback/GameRandomizer.h"\n'
-            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\nDLL_LINKAGE std::string checkpoint049DerivedProof(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle, const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes, const std::function<void(const char *)> & inspectOriginal, const std::vector<std::byte> * historicalWorld, const std::string & expectedProof, const std::string & expectedDerived, const std::vector<std::byte> & rngBytes);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
+            '#include "../IGameServer.h"\n'
+            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\nDLL_LINKAGE std::string checkpoint049DerivedProof(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle, const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes, const std::function<void(const char *)> & inspectOriginal, const std::vector<std::byte> * historicalWorld, const std::string & expectedProof, const std::string & expectedDerived, const std::vector<std::byte> & rngBytes, const std::function<void(CGameState &, GameRandomizer &)> & execute = {});\n'
+            +LOCAL_SERVER+'\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
 LIB_ANCHOR='#include "BattleInfo.h"\n'
 LIB_HEADERS=(
     '#include "../serializer/CMemorySerializer.h"\n'
@@ -276,7 +354,8 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world,
 	const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes,
 	const std::function<void(const char *)> & inspectOriginal,
 	const std::vector<std::byte> * historicalWorld, const std::string & expectedProof,
-	const std::string & expectedDerived, const std::vector<std::byte> & rngBytes)
+	const std::string & expectedDerived, const std::vector<std::byte> & rngBytes,
+	const std::function<void(CGameState &, GameRandomizer &)> & execute)
 {
 	auto worldBytes = historicalWorld ? *historicalWorld : world.saveToMemory();
 	inspectOriginal("after_world_save");
@@ -356,6 +435,11 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world,
 	rngAfter.oser & shadowRng;
 	if(rngAfter.extractBuffer() != rngBytes)
 		throw std::runtime_error("049 shadow RNG changed during inspection");
+	if(execute)
+	{
+		execute(shadow, shadowRng);
+		inspectOriginal("after_shadow_action");
+	}
 	inspectOriginal("before_destroy");
 	return worldBytes;
 }

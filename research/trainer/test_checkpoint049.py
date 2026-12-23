@@ -59,6 +59,17 @@ class PatchTests(unittest.TestCase):
             self.assertIn(token,lib)
         for token in ('sources = {32, 1, 33}', 'readBlob("world.bin")', 'readBlob("randomizer.bin")', 'readText("derived.txt")', 'oldUnits == unitBytes', 'HISTORY_MATCH'):
             self.assertIn(token,server)
+    def test_historical_action_execution(self):
+        src=FUNCTION+'\n'+ACTION+'\n}\n'
+        server=patch(src)
+        lib=patch_library(LIB_ANCHOR)
+        self.assertIn('Checkpoint049LocalServer localServer(shadowWorld)',server)
+        self.assertIn('handler.battles->actionsProcessor->makePlayerBattleAction',server)
+        self.assertIn('world.apply(pack); ++applied;',server)
+        self.assertIn('throw std::runtime_error("049 unexpected network send")',server)
+        self.assertIn('postUnits == readBlob("post-units.bin")',server)
+        self.assertGreater(server.index('writeBlob("post-units.bin", checkpoint049SerializeUnits(*battle, postProof))'),server.index(ACTION))
+        self.assertIn('execute(shadow, shadowRng);',lib)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):
