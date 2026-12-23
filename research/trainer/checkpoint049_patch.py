@@ -268,8 +268,10 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world,
 		throw std::runtime_error("049 reconstructed battle mismatch");
 	for(size_t i=0; i<copy->stacks.size(); ++i)
 	{
-		const auto & a = battle.stacks.at(i);
-		const auto & z = copy->stacks.at(i);
+		// Read derived stats on detached states: ableToRetaliate() lazily
+		// updates CRetaliations::totalCache even though it is const.
+		const auto a = battle.stacks.at(i)->acquireState();
+		const auto z = copy->stacks.at(i)->acquireState();
 		if(a->getCount() != z->getCount() || a->getPosition() != z->getPosition()
 			|| a->getAvailableHealth() != z->getAvailableHealth()
 			|| a->getMaxHealth() != z->getMaxHealth()
@@ -281,6 +283,11 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world,
 			|| a->getDefense(false) != z->getDefense(false))
 			throw std::runtime_error("049 shadow derived stats mismatch");
 	}
+	inspectOriginal("after_derived_checks");
+	if(checkpoint049SerializeBattle(*copy) != battleBytes
+		|| checkpoint049SerializeUnits(*copy, proof) != unitBytes
+		|| proof != originalProof)
+		throw std::runtime_error("049 shadow changed during detached stat checks");
 	inspectOriginal("before_destroy");
 	return worldBytes;
 }

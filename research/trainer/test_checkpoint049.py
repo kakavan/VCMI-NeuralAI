@@ -40,6 +40,13 @@ class PatchTests(unittest.TestCase):
             self.assertIn('inspectOriginal("'+stage+'")',server)
         self.assertIn('shadow-stages.txt',server)
         self.assertIn('if(originalChanged)',server)
+    def test_derived_checks_use_detached_states(self):
+        lib=patch_library(LIB_ANCHOR)
+        self.assertIn('const auto a = battle.stacks.at(i)->acquireState();',lib)
+        self.assertIn('const auto z = copy->stacks.at(i)->acquireState();',lib)
+        self.assertNotIn('const auto & a = battle.stacks.at(i);',lib)
+        self.assertIn('inspectOriginal("after_derived_checks")',lib)
+        self.assertIn('049 shadow changed during detached stat checks',lib)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):
