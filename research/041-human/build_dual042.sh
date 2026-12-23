@@ -17,7 +17,7 @@ python3 -m py_compile "$HERE/patch_dual042.py" "$HERE/dual042.py"
 BACKUP="$(mktemp -d "$BASE/dual042-backup-XXXXXXXX")"
 echo "DUAL042_BACKUP $BACKUP"
 sources=(client/Client.cpp AI/MMAI/BAI/v15/castle_native039.h AI/MMAI/BAI/v15/BAI_v15.cpp server/battles/BattleProcessor.cpp)
-outputs=(vcmiclient vcmiserver AI/libMMAI.so)
+outputs=(vcmiclient vcmiserver libvcmi.so)
 for f in "${sources[@]}"; do
     test -f "$SRC/$f" && test ! -L "$SRC/$f"
     mkdir -p "$BACKUP/src/$(dirname "$f")"
@@ -55,13 +55,21 @@ STAGE="$(mktemp -d "$BASE/dual042-stage-XXXXXXXX")"
 mkdir -p "$STAGE/bin/AI"
 for f in "$BIN"/*; do
     n="$(basename "$f")"
-    case "$n" in AI|vcmiclient|vcmiserver) continue;; esac
+    case "$n" in AI|vcmiclient|vcmiserver|libvcmi.so) continue;; esac
     ln -s "$f" "$STAGE/bin/$n"
 done
-for f in "$BIN/AI"/*; do
-    n="$(basename "$f")"
-    if [ "$n" != libMMAI.so ]; then ln -s "$f" "$STAGE/bin/AI/$n"; fi
-done
+if [ -d "$BIN/AI" ]; then
+    for f in "$BIN/AI"/*; do
+        [ -e "$f" ] || continue
+        n="$(basename "$f")"
+        ln -s "$f" "$STAGE/bin/AI/$n"
+    done
+fi
 for f in "${outputs[@]}"; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
+# Both executables must resolve the new private facade library.
+for executable in vcmiclient vcmiserver; do
+    LD_LIBRARY_PATH="$STAGE/bin" ldd "$STAGE/bin/$executable" > "$BACKUP/$executable.ldd"
+    grep -F "libvcmi.so => $STAGE/bin/libvcmi.so " "$BACKUP/$executable.ldd"
+done
 mv -T "$STAGE" "$DEST"
 echo "DUAL042_ENGINE_READY $DEST/bin"

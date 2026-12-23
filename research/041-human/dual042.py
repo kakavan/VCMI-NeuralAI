@@ -17,7 +17,7 @@ MODEL_SHA='0c471bc85ff9c0cbac2c7ac62a34c478faf4d49885fe05aef1feb03d8f2db1bd'
 
 class Headless(ProcessAPI):
     def Popen(self,args,**kw):
-        kw['env']=dict(kw['env'],SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy')
+        kw['env']=dict(kw['env'],SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',LD_LIBRARY_PATH=os.environ['LD_LIBRARY_PATH'])
         return super().Popen([*args,'--headless'],**kw)
 
 def read_log(bp):
@@ -119,6 +119,8 @@ def run(root,bin,trainer,P,model,plan,files,choices,mode,rep):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--bin',type=Path,required=True);p.add_argument('--archive',type=Path,required=True);a=p.parse_args()
     root=a.root.resolve();bin=a.bin.resolve();plan,files,choices,_,_=setup(a.archive)
+    need(all((bin/k).is_file() and not (bin/k).is_symlink() for k in ('vcmiclient','vcmiserver','libvcmi.so')),'private dual executables/facade required')
+    os.environ['LD_LIBRARY_PATH']=str(bin)+(':'+os.environ['LD_LIBRARY_PATH'] if os.environ.get('LD_LIBRARY_PATH') else '')
     sys.path.insert(0,str(root/'programs/vcmi-native039-docs/research/039-native'))
     import play_native039 as P
     weight=root/'models/CASTLE/G0031-B/weights.json';need(digest(weight.read_bytes())==MODEL_SHA,'frozen model identity')
@@ -137,7 +139,7 @@ def main():
                 need(all(reports[-1][k]==reports[-2][k] for k in ('decision_sha256','action_sha256','terminal')),'nonrepeatable terminal branch')
             status='DUAL_PILOT_PASS'
         finally:
-            atomic(summary,encoded(dict(status=status,reports=reports,training_labels=0,full_state_verified=False,model_sha256=MODEL_SHA,binary_sha256={k:digest((bin/k).read_bytes()) for k in ('vcmiclient','vcmiserver','AI/libMMAI.so')})))
+            atomic(summary,encoded(dict(status=status,reports=reports,training_labels=0,full_state_verified=False,model_sha256=MODEL_SHA,binary_sha256={k:digest((bin/k).read_bytes()) for k in ('vcmiclient','vcmiserver','libvcmi.so')})))
             print('DUAL042_SUMMARY',summary,status,flush=True)
     return 0
 if __name__=='__main__':raise SystemExit(main())
