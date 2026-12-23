@@ -138,6 +138,10 @@ def main():
     if stamp.exists():
         if stamp.read_text().strip()!=PIN:raise ValueError('patch stamp mismatch')
         print('NATIVE_PATCH_ALREADY_APPLIED');return
+    for f in FILES:
+        path=src/f
+        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(src):
+            raise ValueError('unsafe private source path: '+str(path))
     changes={f:transform(f,(src/f).read_text()) for f in FILES}
     for f,s in changes.items():(src/f).write_text(s)
     shutil.copy2(HERE/'castle_native039.h',src/'AI/MMAI/BAI/v15/castle_native039.h')

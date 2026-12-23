@@ -33,6 +33,24 @@ if [ ! -f "$WEIGHTS" ]; then
     cp "$MODEL" "$WEIGHTS"
 fi
 printf '%s  %s\n' "$SHA" "$WEIGHTS" | sha256sum -c -
+echo "===== CHECK SAVED TWO-HERO FIELD CASE ====="
+"$PY" - "$ROOT" <<'PYCODE'
+import importlib.util
+import sys
+from pathlib import Path
+td=Path(sys.argv[1])/'trainer021'
+spec=importlib.util.spec_from_file_location('trainer021_preflight',td/'trainer.py')
+trainer=importlib.util.module_from_spec(spec);spec.loader.exec_module(trainer)
+found=[]
+for key in trainer.REF:
+    case=td/'cases'/key
+    if not case.is_dir():continue
+    _,a,b,h,k,t=map(int,(case/'start.args').read_text().split()[:6])
+    if h>=0 and k>=0 and h==a and k==b and t<0:
+        trainer.check(case);found.append(key)
+if not found:raise SystemExit('No two-hero field case: do not build yet.')
+print('CASTLE_CASES',','.join(found))
+PYCODE
 echo "===== SOURCE / WEIGHTS VERIFIED ====="
 "$PY" -m py_compile "$HERE/patch_native039.py" "$HERE/play_native039.py"
 if [ ! -d "$SRC" ]; then
