@@ -42,11 +42,18 @@ class PatchTests(unittest.TestCase):
         self.assertIn('if(originalChanged)',server)
     def test_derived_checks_use_detached_states(self):
         lib=patch_library(LIB_ANCHOR)
-        self.assertIn('const auto a = battle.stacks.at(i)->acquireState();',lib)
-        self.assertIn('const auto z = copy->stacks.at(i)->acquireState();',lib)
+        self.assertIn('const auto a = stack->acquireState();',lib)
+        self.assertIn('checkpoint049DerivedProof(*copy) != expectedDerived',lib)
         self.assertNotIn('const auto & a = battle.stacks.at(i);',lib)
         self.assertIn('inspectOriginal("after_derived_checks")',lib)
         self.assertIn('049 shadow changed during detached stat checks',lib)
+    def test_historical_restore(self):
+        lib=patch_library(LIB_ANCHOR)
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        for token in ('historicalWorld ? *historicalWorld : world.saveToMemory()', 'GameRandomizer shadowRng(shadow)', 'proof != expectedProof', 'checkpoint049DerivedProof(*copy) != expectedDerived'):
+            self.assertIn(token,lib)
+        for token in ('sources = {32, 1, 33}', 'readBlob("world.bin")', 'readBlob("randomizer.bin")', 'readText("derived.txt")', 'oldUnits == unitBytes', 'HISTORY_MATCH'):
+            self.assertIn(token,server)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):

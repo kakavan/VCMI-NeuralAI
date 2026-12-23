@@ -16,6 +16,7 @@ from import_human041 import read_archive,need,digest,atomic,encoded
 ARCHIVE_SHA='7290f33d5e1a8236113db802558edc57deb91d5f93fcf1b25b4eaff6640f590a'
 BINARIES=('vcmiclient','vcmiserver','libvcmi.so')
 SHADOW_STEPS={1,17,32,33,72}
+HISTORY={17:[1],33:[17],72:[32,1,33]}
 
 def verify_build(folder):
     pairs=[line.split() for line in (folder/'SHA256SUMS').read_text().splitlines()]
@@ -52,12 +53,20 @@ def audit(folder,expected,stack_rows):
         p=folder/str(i)
         need(p.is_dir() and not p.is_symlink(),'checkpoint directory')
         wanted={'battle.bin','randomizer.bin','units.bin','units.txt','before.txt','accepted.txt'}
-        if i in SHADOW_STEPS:wanted.update(('world.bin','shadow.txt','shadow-stages.txt'))
+        if i in SHADOW_STEPS:wanted.update(('world.bin','shadow.txt','shadow-stages.txt','derived.txt'))
+        for source in HISTORY.get(i,[]):
+            wanted.update((f'history-{source}-shadow-stages.txt',f'history-{source}-receipt.txt'))
         need({x.name for x in p.iterdir()}==wanted,'checkpoint contents')
         if i in SHADOW_STEPS:
             need((p/'shadow.txt').read_text()=='SHADOW_MATCH\n','shadow receipt')
             stages=('baseline','after_world_save','after_world_construct','after_world_load','after_battle_decode','after_local_init','after_unit_load','after_derived_checks','before_destroy','after_destroy')
-            need((p/'shadow-stages.txt').read_text().splitlines()==[x+' battle=1 units=1 proof=1 rng=1' for x in stages],'shadow stage evidence')
+            stage_lines=[x+' battle=1 units=1 proof=1 rng=1' for x in stages]
+            need((p/'shadow-stages.txt').read_text().splitlines()==stage_lines,'shadow stage evidence')
+            stats=[list(map(int,l.split())) for l in (p/'derived.txt').read_text().splitlines()]
+            need(len(stats)==14 and all(len(x)==11 for x in stats) and {x[0] for x in stats}==set(range(14)),'derived proof shape')
+            for source in HISTORY.get(i,[]):
+                need((p/f'history-{source}-shadow-stages.txt').read_text().splitlines()==stage_lines,'historical isolation evidence')
+                need((p/f'history-{source}-receipt.txt').read_text()==f'HISTORY_MATCH {source} {i}\n','historical receipt')
         meta=(p/'before.txt').read_text().splitlines()
         need(len(meta)==2 and meta[1]==action,'native action mismatch '+str(i))
         need((p/'accepted.txt').read_text()=='1\n','rejected action '+str(i))
@@ -74,6 +83,11 @@ def audit(folder,expected,stack_rows):
             f=p/(key+'.bin')
             need(f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=64*1024**2,'checkpoint size')
             row[key]=dict(bytes=f.stat().st_size,sha256=digest(f.read_bytes()))
+        if i in SHADOW_STEPS:
+            row['derived_sha256']=digest((p/'derived.txt').read_bytes())
+            row['history_sources']=HISTORY.get(i,[])
+            for source in row['history_sources']:
+                need(rows[source-1]['units']['sha256']!=row['units']['sha256'],'historical root distinctness')
         rows.append(row)
     need(rows[0]['units']['sha256']!=rows[16]['units']['sha256'],'known changing unit state not captured')
     return rows
@@ -99,7 +113,7 @@ def main():
         os.environ['VCMI_CHECKPOINT049_DIR']=str(folder)
         need(run(root,binary,a.archive.resolve())==0,'native replay observations diverged')
         rows=audit(folder,expected,stack_rows)
-        report.update(status='SHADOW049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows),shadow_steps=sorted(SHADOW_STEPS),shadow_restores=sum('world' in x for x in rows),world_bytes=sum(x['world']['bytes'] for x in rows if 'world' in x))
+        report.update(status='HISTORY049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows),shadow_steps=sorted(SHADOW_STEPS),shadow_restores=sum('world' in x for x in rows),world_bytes=sum(x['world']['bytes'] for x in rows if 'world' in x),history_restores=sum(len(x.get('history_sources',[])) for x in rows),history_pairs=[[source,x['step']] for x in rows for source in x.get('history_sources',[])])
     except Exception as e:
         report['error']=repr(e)
         raise

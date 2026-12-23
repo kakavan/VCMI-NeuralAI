@@ -62,6 +62,7 @@ CAPTURE=r'''
 		if(sequence049 == 1 || sequence049 == 17 || sequence049 == 32 || sequence049 == 33 || sequence049 == 72)
 		{
 			bool originalChanged = false;
+			std::string stagePrefix;
 			auto inspectOriginal = [&](const char * stage)
 			{
 				std::string proofNow;
@@ -72,14 +73,14 @@ CAPTURE=r'''
 				const bool sameUnits = unitsNow == unitBytes;
 				const bool sameProof = proofNow == unitProof;
 				const bool sameRng = rngNow == rngBytes;
-				std::ofstream stages(checkpoint049 / "shadow-stages.txt", std::ios::app);
+				std::ofstream stages(checkpoint049 / (stagePrefix + "shadow-stages.txt"), std::ios::app);
 				stages.exceptions(std::ios::badbit | std::ios::failbit);
 				stages << stage << " battle=" << sameBattle << " units=" << sameUnits
 					<< " proof=" << sameProof << " rng=" << sameRng << "\n";
 				stages.close();
 				auto keepDifference = [&](const char * name, const std::vector<std::byte> & bytes)
 				{
-					const auto filename = std::string(stage) + "-" + name + ".bin";
+					const auto filename = stagePrefix + stage + "-" + name + ".bin";
 					writeBlob(filename.c_str(), bytes);
 				};
 				if(!sameBattle) keepDifference("battle", battleNow);
@@ -87,15 +88,18 @@ CAPTURE=r'''
 				if(!sameRng) keepDifference("randomizer", rngNow);
 				if(!sameProof)
 				{
-					std::ofstream proofFile(checkpoint049 / (std::string(stage) + "-units.txt"));
+					std::ofstream proofFile(checkpoint049 / (stagePrefix + stage + "-units.txt"));
 					proofFile.exceptions(std::ios::badbit | std::ios::failbit);
 					proofFile << proofNow;
 					proofFile.close();
 				}
 				originalChanged |= !(sameBattle && sameUnits && sameProof && sameRng);
 			};
+			auto & world = gameHandler->gameInfo().gameState();
+			const auto derived = checkpoint049DerivedProof(*battle);
 			inspectOriginal("baseline");
-			auto worldBytes = checkpoint049VerifyShadow(gameHandler->gameInfo().gameState(), *battle, battleBytes, unitBytes, inspectOriginal);
+			auto worldBytes = checkpoint049VerifyShadow(world, *battle, battleBytes, unitBytes, inspectOriginal,
+				nullptr, unitProof, derived, rngBytes);
 			inspectOriginal("after_destroy");
 			if(originalChanged)
 				throw std::runtime_error("049 original changed after shadow restore; inspect shadow-stages.txt");
@@ -104,6 +108,55 @@ CAPTURE=r'''
 			shadow.exceptions(std::ios::badbit | std::ios::failbit);
 			shadow << "SHADOW_MATCH\n";
 			shadow.close();
+			std::ofstream stats(checkpoint049 / "derived.txt");
+			stats.exceptions(std::ios::badbit | std::ios::failbit);
+			stats << derived;
+			stats.close();
+			// Restore OLD persisted captures, not another copy of the current root.
+			std::vector<unsigned> sources;
+			if(sequence049 == 17) sources = {1};
+			if(sequence049 == 33) sources = {17};
+			if(sequence049 == 72) sources = {32, 1, 33};
+			for(auto source : sources)
+			{
+				const auto old = base / std::to_string(source);
+				auto readBlob = [&](const char * name)
+				{
+					const auto path = old / name;
+					const auto size = std::filesystem::file_size(path);
+					if(size == 0 || size > 64ULL * 1024 * 1024)
+						throw std::runtime_error("049 historical blob size");
+					std::vector<std::byte> bytes(static_cast<size_t>(size));
+					std::ifstream in(path, std::ios::binary);
+					in.exceptions(std::ios::badbit | std::ios::failbit);
+					in.read(reinterpret_cast<char *>(bytes.data()), static_cast<std::streamsize>(size));
+					return bytes;
+				};
+				auto readText = [&](const char * name)
+				{
+					const auto bytes = readBlob(name);
+					return std::string(reinterpret_cast<const char *>(bytes.data()), bytes.size());
+				};
+				if(readText("accepted.txt") != "1\n" || readText("shadow.txt") != "SHADOW_MATCH\n")
+					throw std::runtime_error("049 historical source not approved");
+				const auto oldWorld = readBlob("world.bin");
+				const auto oldBattle = readBlob("battle.bin");
+				const auto oldUnits = readBlob("units.bin");
+				const auto oldRng = readBlob("randomizer.bin");
+				if(oldUnits == unitBytes)
+					throw std::runtime_error("049 historical state not distinct");
+				stagePrefix = "history-" + std::to_string(source) + "-";
+				inspectOriginal("baseline");
+				const auto restoredWorld = checkpoint049VerifyShadow(world, *battle, oldBattle, oldUnits, inspectOriginal,
+					&oldWorld, readText("units.txt"), readText("derived.txt"), oldRng);
+				inspectOriginal("after_destroy");
+				if(originalChanged || restoredWorld != oldWorld)
+					throw std::runtime_error("049 historical restore isolation mismatch");
+				std::ofstream receipt(checkpoint049 / (stagePrefix + "receipt.txt"));
+				receipt.exceptions(std::ios::badbit | std::ios::failbit);
+				receipt << "HISTORY_MATCH " << source << " " << sequence049 << "\n";
+				receipt.close();
+			}
 		}
 		std::ofstream meta(checkpoint049 / "before.txt");
 		meta.exceptions(std::ios::badbit | std::ios::failbit);
@@ -128,7 +181,7 @@ def patch(source):
     return ('#include <functional>\n#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
             '#include "../../lib/serializer/CMemorySerializer.h"\n'
             '#include "../../lib/callback/GameRandomizer.h"\n'
-            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\nDLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle, const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes, const std::function<void(const char *)> & inspectOriginal);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
+            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\nDLL_LINKAGE std::string checkpoint049DerivedProof(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle, const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes, const std::function<void(const char *)> & inspectOriginal, const std::vector<std::byte> * historicalWorld, const std::string & expectedProof, const std::string & expectedDerived, const std::vector<std::byte> & rngBytes);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
 LIB_ANCHOR='#include "BattleInfo.h"\n'
 LIB_HEADERS=(
     '#include "../serializer/CMemorySerializer.h"\n'
@@ -140,6 +193,7 @@ LIB_HEADERS=(
     '#include <sstream>\n'
     '#include <functional>\n'
     '#include "../gameState/CGameState.h"\n'
+    '#include "../callback/GameRandomizer.h"\n'
 )
 LIB_CAPTURE=r'''
 // Instantiate battle serialization inside libvcmi; internal ID encoders are not exported.
@@ -200,18 +254,44 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo 
 	return bytes;
 }
 
+// Read potentially cache-changing stats only on detached unit states.
+DLL_LINKAGE std::string checkpoint049DerivedProof(const BattleInfo & battle)
+{
+	std::ostringstream out;
+	for(const auto & stack : battle.stacks)
+	{
+		const auto a = stack->acquireState();
+		out << a->unitId() << " " << a->getCount() << " " << a->getPosition().toInt()
+			<< " " << a->getAvailableHealth() << " " << a->getMaxHealth()
+			<< " " << a->getInitiative() << " " << a->getMovementRange()
+			<< " " << a->ableToRetaliate() << " " << a->canShoot()
+			<< " " << a->getAttack(false) << " " << a->getDefense(false) << "\n";
+	}
+	return out.str();
+}
+
 // Compare a whole battle in a separately owned world. Never attach a
 // temporary BattleInfo to the original armies.
 DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle,
 	const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes,
-	const std::function<void(const char *)> & inspectOriginal)
+	const std::function<void(const char *)> & inspectOriginal,
+	const std::vector<std::byte> * historicalWorld, const std::string & expectedProof,
+	const std::string & expectedDerived, const std::vector<std::byte> & rngBytes)
 {
-	auto worldBytes = world.saveToMemory();
+	auto worldBytes = historicalWorld ? *historicalWorld : world.saveToMemory();
 	inspectOriginal("after_world_save");
 	CGameState shadow;
 	shadow.preInit(LIBRARY);
 	inspectOriginal("after_world_construct");
 	shadow.loadFromMemory(worldBytes, nullptr);
+	// Bind restored randomizer to the historical world, never the live one.
+	GameRandomizer shadowRng(shadow);
+	CMemorySerializer rngReader(rngBytes);
+	rngReader.iser & shadowRng;
+	CMemorySerializer rngWriter;
+	rngWriter.oser & shadowRng;
+	if(!rngReader.isFullyRead() || rngWriter.extractBuffer() != rngBytes)
+		throw std::runtime_error("049 shadow RNG mismatch");
 	inspectOriginal("after_world_load");
 	if(!shadow.currentBattles.empty())
 		throw std::runtime_error("049 shadow already has battle");
@@ -260,34 +340,22 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world,
 		unit->load(states[i].second);
 	}
 	inspectOriginal("after_unit_load");
-	std::string proof, originalProof;
+	std::string proof;
 	if(checkpoint049SerializeBattle(*copy) != battleBytes
 		|| checkpoint049SerializeUnits(*copy, proof) != unitBytes
-		|| checkpoint049SerializeUnits(battle, originalProof) != unitBytes
-		|| proof != originalProof)
+		|| proof != expectedProof)
 		throw std::runtime_error("049 reconstructed battle mismatch");
-	for(size_t i=0; i<copy->stacks.size(); ++i)
-	{
-		// Read derived stats on detached states: ableToRetaliate() lazily
-		// updates CRetaliations::totalCache even though it is const.
-		const auto a = battle.stacks.at(i)->acquireState();
-		const auto z = copy->stacks.at(i)->acquireState();
-		if(a->getCount() != z->getCount() || a->getPosition() != z->getPosition()
-			|| a->getAvailableHealth() != z->getAvailableHealth()
-			|| a->getMaxHealth() != z->getMaxHealth()
-			|| a->getInitiative() != z->getInitiative()
-			|| a->getMovementRange() != z->getMovementRange()
-			|| a->ableToRetaliate() != z->ableToRetaliate()
-			|| a->canShoot() != z->canShoot()
-			|| a->getAttack(false) != z->getAttack(false)
-			|| a->getDefense(false) != z->getDefense(false))
-			throw std::runtime_error("049 shadow derived stats mismatch");
-	}
+	if(checkpoint049DerivedProof(*copy) != expectedDerived)
+		throw std::runtime_error("049 shadow derived stats mismatch");
 	inspectOriginal("after_derived_checks");
 	if(checkpoint049SerializeBattle(*copy) != battleBytes
 		|| checkpoint049SerializeUnits(*copy, proof) != unitBytes
-		|| proof != originalProof)
+		|| proof != expectedProof)
 		throw std::runtime_error("049 shadow changed during detached stat checks");
+	CMemorySerializer rngAfter;
+	rngAfter.oser & shadowRng;
+	if(rngAfter.extractBuffer() != rngBytes)
+		throw std::runtime_error("049 shadow RNG changed during inspection");
 	inspectOriginal("before_destroy");
 	return worldBytes;
 }
