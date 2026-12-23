@@ -14,11 +14,27 @@ from replay042 import load
 from import_human041 import read_archive,need,digest,atomic,encoded
 
 ARCHIVE_SHA='7290f33d5e1a8236113db802558edc57deb91d5f93fcf1b25b4eaff6640f590a'
-REPLAY_SHA='48848a7032c670e4545414a837c8cf6ce08ea7e249e0c03a62d37cf39bbddf5a'
+BINARIES=('vcmiclient','vcmiserver','libvcmi.so')
+
+def verify_build(folder):
+    pairs=[line.split() for line in (folder/'SHA256SUMS').read_text().splitlines()]
+    need(len(pairs)==3 and all(len(p)==2 for p in pairs),'build manifest shape')
+    expected={name:sha for sha,name in pairs}
+    need(set(expected)==set(BINARIES),'build manifest coverage')
+    actual={}
+    for name in BINARIES:
+        f=folder/name
+        need(f.is_file() and not f.is_symlink(),'private binary identity')
+        raw=f.read_bytes();actual[name]=digest(raw)
+        need(actual[name]==expected[name],'build checksum mismatch '+name)
+        if name!='libvcmi.so':need(b'VCMI_CHECKPOINT049_DIR\x00' in raw,'capture hook absent '+name)
+        if name=='vcmiclient':need(b'VCMI_REPLAY042_HUMAN\x00' in raw,'replay hook absent')
+    return actual
 
 def audit(folder,expected):
     entries=list(folder.iterdir())
-    need({p.name for p in entries}=={str(i) for i in range(1,len(expected)+1)},'checkpoint coverage')
+    actual={p.name for p in entries};wanted={str(i) for i in range(1,len(expected)+1)}
+    need(actual==wanted,f'checkpoint coverage: actual {len(actual)}, expected {len(wanted)}, missing {sorted(wanted-actual)}, extra {sorted(actual-wanted)}')
     rows=[]
     for i,action in enumerate(expected,1):
         p=folder/str(i)
@@ -40,7 +56,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('root','bin','archive'):p.add_argument('--'+k,type=Path,required=True)
     a=p.parse_args();root=a.root.resolve();binary=a.bin.resolve()/'vcmiclient'
-    need(digest(a.archive.read_bytes())==ARCHIVE_SHA and digest(binary.read_bytes())==REPLAY_SHA,'approved replay identity')
+    need(digest(a.archive.read_bytes())==ARCHIVE_SHA,'approved archive identity')
+    binaries=verify_build(binary.parent)
     plan=load(a.archive);files=read_archive(a.archive)
     expected=[l.split(' | ')[0][7:].removesuffix(' valid=1') for l in events(files['battle/actions.txt']) if l.startswith('ACTION ')]
     need(len(expected)==len(plan['steps'])==72,'expected action count')
@@ -48,14 +65,18 @@ def main():
     need(shutil.disk_usage(base).free>=5*1024**3,'disk reserve')
     session=base/(time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid()));session.mkdir(mode=0o700)
     folder=session/'snapshots';folder.mkdir()
-    report=dict(status='FAILED_OR_INTERRUPTED',training_labels=0,battle_restore_verified=False,archive_sha256=ARCHIVE_SHA,binary_sha256={k:digest((binary.parent/k).read_bytes()) for k in ('vcmiclient','vcmiserver','libvcmi.so')})
+    report=dict(status='FAILED_OR_INTERRUPTED',training_labels=0,battle_restore_verified=False,archive_sha256=ARCHIVE_SHA,binary_sha256=binaries)
     old=os.environ.get('VCMI_CHECKPOINT049_DIR')
     try:
         os.environ['VCMI_CHECKPOINT049_DIR']=str(folder)
         need(run(root,binary,a.archive.resolve())==0,'native replay observations diverged')
         rows=audit(folder,expected)
         report.update(status='CAPTURE049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True)
+    except Exception as e:
+        report['error']=repr(e)
+        raise
     finally:
+        report['snapshot_entries']=sorted(x.name for x in folder.iterdir())
         if old is None:os.environ.pop('VCMI_CHECKPOINT049_DIR',None)
         else:os.environ['VCMI_CHECKPOINT049_DIR']=old
         atomic(session/'report.json',encoded(report))

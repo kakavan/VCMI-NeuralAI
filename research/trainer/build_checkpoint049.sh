@@ -6,8 +6,7 @@ SRC="$BASE/src"
 BUILD="$BASE/build"
 BIN="$BUILD/bin"
 mountpoint -q /mnt/games
-test -x "$BIN/vcmiclient-replay042"
-test ! -e "$BASE/checkpoint049"
+test ! -e "$BASE/checkpoint049-r3"
 exec 9>"$BASE/native.lock"
 flock -n 9
 if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x vcmiclient-repl >/dev/null || pgrep -x vcmiclient-trai >/dev/null; then
@@ -16,9 +15,9 @@ if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x 
 fi
 test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 python3 -m py_compile "$HERE/checkpoint049_patch.py"
-BACKUP="$(mktemp -d "$BASE/checkpoint049-backup-XXXXXXXX")"
+BACKUP="$(mktemp -d "$BASE/checkpoint049-r3-backup-XXXXXXXX")"
 echo "CHECKPOINT049_BACKUP $BACKUP"
-sources=(server/battles/BattleProcessor.cpp lib/battle/BattleInfo.cpp)
+sources=(server/battles/BattleProcessor.cpp lib/battle/BattleInfo.cpp client/CPlayerInterface.cpp)
 outputs=(vcmiclient vcmiserver libvcmi.so)
 for f in "${sources[@]}"; do
     test -f "$SRC/$f" && test ! -L "$SRC/$f"
@@ -30,7 +29,8 @@ for f in "${outputs[@]}"; do
     mkdir -p "$BACKUP/bin/$(dirname "$f")"
     cp -p --reflink=auto "$BIN/$f" "$BACKUP/bin/$f"
 done
-mkdir -p "$BACKUP/patched/server/battles" "$BACKUP/patched/lib/battle"
+mkdir -p "$BACKUP/patched/server/battles" "$BACKUP/patched/lib/battle" "$BACKUP/patched/client"
+python3 "$HERE/../041-human/native_replay042.py" patch "$SRC/client/CPlayerInterface.cpp" "$BACKUP/patched/client/CPlayerInterface.cpp"
 python3 "$HERE/checkpoint049_patch.py" "$SRC/server/battles/BattleProcessor.cpp" "$BACKUP/patched/server/battles/BattleProcessor.cpp"
 python3 "$HERE/checkpoint049_patch.py" --library "$SRC/lib/battle/BattleInfo.cpp" "$BACKUP/patched/lib/battle/BattleInfo.cpp"
 restore() {
@@ -52,12 +52,12 @@ for f in "${sources[@]}"; do cp "$BACKUP/patched/$f" "$SRC/$f"; done
 JOBS="$(nproc)"
 if [ "$JOBS" -gt 20 ]; then JOBS=20; fi
 export NINJA_STATUS='[%f/%t | %p | ETA %E] '
-cmake --build "$BUILD" --target vcmiserver --parallel "$JOBS"
+cmake --build "$BUILD" --target vcmiserver vcmiclient --parallel "$JOBS"
 nm -D --defined-only -C "$BIN/libvcmi.so" > "$BACKUP/libvcmi.symbols"
 grep -F "checkpoint049SerializeBattle(BattleInfo const&)" "$BACKUP/libvcmi.symbols"
-DEST="$BASE/checkpoint049"
+DEST="$BASE/checkpoint049-r3"
 test ! -e "$DEST"
-STAGE="$(mktemp -d "$BASE/checkpoint049-stage-XXXXXXXX")"
+STAGE="$(mktemp -d "$BASE/checkpoint049-r3-stage-XXXXXXXX")"
 mkdir -p "$STAGE/bin/AI"
 for f in "$BIN"/*; do
     n="$(basename "$f")"
@@ -71,8 +71,14 @@ if [ -d "$BIN/AI" ]; then
         ln -s "$f" "$STAGE/bin/AI/$n"
     done
 fi
-for f in vcmiserver libvcmi.so; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
-cp -p --reflink=auto "$BIN/vcmiclient-replay042" "$STAGE/bin/vcmiclient"
+for f in vcmiclient vcmiserver libvcmi.so; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
+# Do not use grep -q in a pipe with pipefail: consume the complete strings stream.
+for executable in vcmiclient vcmiserver; do
+    strings "$STAGE/bin/$executable" | grep -Fx "VCMI_CHECKPOINT049_DIR"
+done
+strings "$STAGE/bin/vcmiclient" | grep -Fx "VCMI_REPLAY042_HUMAN"
+(cd "$STAGE/bin" && sha256sum vcmiclient vcmiserver libvcmi.so > SHA256SUMS)
+cat "$STAGE/bin/SHA256SUMS"
 # Both executables must resolve the new private facade library.
 for executable in vcmiclient vcmiserver; do
     LD_LIBRARY_PATH="$STAGE/bin" ldd "$STAGE/bin/$executable" > "$BACKUP/$executable.ldd"
