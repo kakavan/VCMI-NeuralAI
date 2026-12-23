@@ -105,9 +105,10 @@ class App:
         active=self.proc is not None
         self.startbtn.configure(state='disabled' if active else 'normal')
         self.modelbtn.configure(state='disabled' if active else 'normal')
-        ready=bool(active and self.index and self.at_prompt() and not self.gate)
-        self.back.configure(state='normal' if ready and len(self.index)>1 else 'disabled')
-        self.choosebtn.configure(state='normal' if ready and len(self.index)>1 else 'disabled')
+        ready=bool((active and self.at_prompt() and not self.gate) or (not active and self.archive))
+        available=len(self.index)-(1 if active else 0)
+        self.back.configure(state='normal' if ready and available>0 else 'disabled')
+        self.choosebtn.configure(state='normal' if ready and available>0 else 'disabled')
         self.stopbtn.configure(state='normal' if active else 'disabled')
         self.sendbtn.configure(state='normal' if self.archive else 'disabled')
     def at_prompt(self):
@@ -149,10 +150,12 @@ class App:
         self.status.set('Восстанавливаем позицию…' if branch else 'Игра запущена')
         self.started=time.monotonic()
     def rewind(self,last):
-        if not self.proc or self.gate or not self.at_prompt():return
+        active=self.proc is not None
+        if self.gate or (active and not self.at_prompt()) or (not active and not self.archive):return
+        available=len(self.index)-(1 if active else 0)
         sel=self.list.curselection()
-        i=len(self.index)-2 if last else (sel[0] if sel else -1)
-        if not 0<=i<len(self.index)-1:return
+        i=available-1 if last else (sel[0] if sel else -1)
+        if not 0<=i<available:return
         try:
             obs=events((self.bp/'actions.txt').read_bytes())
             need(obs==self.obs,'ход уже изменился; выберите снова')
@@ -165,9 +168,14 @@ class App:
             need(events((self.bp/'actions.txt').read_bytes())==obs,'ход изменился; попробуйте снова')
             parent=self.run
             atomic(parent/'branch-status.json',encoded(dict(status='SUPERSEDED_BY_REWIND',target_step=b['step'],training_labels=0)))
-            stop_group(self.proc);self.proc=None
+            if self.proc is not None:stop_group(self.proc);self.proc=None
             self.launch(b,parent)
-        except Exception as e:self.fail(e)
+        except Exception as e:
+            # A stale UI selection is not a reason to kill a live game.
+            if self.proc is not None:
+                self.status.set('Возврат отменён: '+str(e))
+                messagebox.showwarning('Перемотка',str(e))
+            else:self.fail(e)
     def tick(self):
         try:
             if self.proc is not None:self.poll()
@@ -184,10 +192,14 @@ class App:
                 self.meta['handoff_observations_match']=True
                 atomic(self.run/'branch.json',encoded(self.meta))
                 self.status.set('Позиция восстановлена — теперь твой ход')
+                print('TRAINER048_HANDOFF',self.run,self.branch['step'],flush=True)
             else:need(time.monotonic()-self.started<180,'rewind timeout')
         req=self.bridge/f'request-{self.serial}.json'
         if req.is_file():
             payload=req.read_bytes();q=json.loads(payload)
+            raw=p.read_bytes()
+            obs=events(raw)
+            if self.gate:check_prefix(self.branch['expected'],obs)
             need(q['serial']==self.serial,'request serial')
             proof=self.bp/'castle-initial.txt'
             need(proof.is_file() and [list(map(int,l.split()))[:2] for l in proof.read_text().splitlines()]==[[i,n] for i,n in enumerate(self.P.QTY)],'initial proof')
@@ -200,6 +212,9 @@ class App:
             with (self.bridge/'decisions.jsonl').open('a') as f:f.write(json.dumps(ev,ensure_ascii=False)+'\n')
             atomic(self.bridge/f'reply-{self.serial}.txt',(str(aid)+'\n').encode())
             self.serial+=1
+        self.update_history(obs)
+        if self.proc.poll() is not None:self.finish()
+    def update_history(self,obs):
         if obs!=self.obs:
             self.obs=obs;new=prompts(obs)
             # Update list without stealing the selected entry when nothing changed.
@@ -211,11 +226,11 @@ class App:
                     label=TYPES.get(int(m[1]),'?') if m else 'Твой ход'
                     self.list.insert('end',f'{step:3d} · стек {actor%7+1} · {label}')
                 self.list.see('end')
-        if self.proc.poll() is not None:self.finish()
     def finish(self):
         rc=self.proc.returncode;stop_group(self.proc);self.proc=None
         need(not self.gate,'client exited before rewind handoff')
         raw=(self.bp/'actions.txt').read_bytes();console=(self.bp/'console.log').read_text(errors='replace')
+        self.update_history(events(raw))
         result=self.bp/'B13.result'
         report=dict(status='NATIVE_EXPERIMENT_COMPLETE',candidate=self.manifest['id'],model_sha256=self.wsha,source_case='B13',experimental=True,training=False,engine='5f7a0bc-native',exit_code=rc,model_decisions=self.serial-1,initial_proof=(self.bp/'castle-initial.txt').is_file(),result_present=result.is_file(),manual=b'PROMPT ' in raw and b'\nAUTO\n' not in b'\n'+raw+b'\n',fallback=bool(re.search(r'falling back to BattleAI|fallback to BattleAI|CASTLE_NATIVE_FAILED',console,re.I)),model_unchanged=digest((self.run/'weights.json').read_bytes())==self.wsha,trainer048=self.meta)
         need(rc==0 and report['model_decisions']>0 and report['result_present'] and not report['fallback'],'incomplete battle')
@@ -229,7 +244,8 @@ class App:
         summary,_=inspect(temp)
         need(not final.exists(),'archive already exists')
         temp.rename(final);self.archive=final
-        self.status.set(f"Бой завершён. {summary['positions']} решений. Архив готов к отправке.")
+        outcome='Победа' if summary['winner_recorded']==0 else 'Поражение'
+        self.status.set(f"{outcome}. {summary['positions']} решений. Можно вернуться к ходу или отправить архив.")
         print('TRAINER048_ARCHIVE',final,digest(final.read_bytes()),flush=True)
     def send(self):
         if not self.archive:return

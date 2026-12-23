@@ -12,6 +12,7 @@ mountpoint -q /mnt/games
 test -f "$SRC" && test ! -L "$SRC"
 test -x "$BIN/vcmiclient" && test ! -L "$BIN/vcmiclient"
 test -x "$BIN/vcmiserver"
+test -f "$BIN/libvcmi.so" && test ! -L "$BIN/libvcmi.so"
 test "$(git -C "$BASE/src" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 exec 9>"$BASE/native.lock"
 flock -n 9
@@ -23,6 +24,8 @@ python3 -m py_compile "$HERE/rewind048_patch.py"
 BACKUP="$(mktemp -d "$BASE/trainer048-backup-XXXXXXXX")"
 cp -p "$SRC" "$BACKUP/CPlayerInterface.cpp"
 cp -p --reflink=auto "$BIN/vcmiclient" "$BACKUP/vcmiclient"
+cp -p --reflink=auto "$BIN/libvcmi.so" "$BACKUP/libvcmi.so"
+cp -p --reflink=auto "$BIN/vcmiserver" "$BACKUP/vcmiserver"
 python3 "$HERE/rewind048_patch.py" patch "$SRC" "$BACKUP/patched.cpp"
 restore() {
     local rc=$?
@@ -30,7 +33,13 @@ restore() {
     cp -p "$BACKUP/CPlayerInterface.cpp" "$SRC"
     # Restore the normal executable atomically, retaining the backup.
     cp -p --reflink=auto "$BACKUP/vcmiclient" "$BIN/.vcmiclient-restore-$$"
-    mv -T "$BIN/.vcmiclient-restore-$$" "$BIN/vcmiclient"
+    mv -T "$BIN/.vcmiclient-restore-$" "$BIN/vcmiclient"
+    for file in libvcmi.so vcmiserver; do
+        cp -p --reflink=auto "$BACKUP/$file" "$BIN/.$file-restore-$"
+        mv -T "$BIN/.$file-restore-$" "$BIN/$file"
+        cmp "$BACKUP/$file" "$BIN/$file"
+    done
+    cmp "$BACKUP/vcmiclient" "$BIN/vcmiclient"
     echo "TRAINER048_ORIGINAL_RESTORED $BACKUP"
     exit "$rc"
 }
