@@ -59,6 +59,19 @@ CAPTURE=r'''
 		units << unitProof;
 		units.close();
 		writeBlob("randomizer.bin", rngBytes);
+		if(sequence049 == 1 || sequence049 == 17 || sequence049 == 32 || sequence049 == 33 || sequence049 == 72)
+		{
+			auto worldBytes = checkpoint049VerifyShadow(gameHandler->gameInfo().gameState(), *battle, battleBytes, unitBytes);
+			// Destroyed shadow must not have modified original battle.
+			if(battleBytes != captureBattle() || unitBytes != checkpoint049SerializeUnits(*battle, repeatProof)
+				|| unitProof != repeatProof || rngBytes != captureRandomizer(*gameHandler->randomizer))
+				throw std::runtime_error("049 original changed after shadow restore");
+			writeBlob("world.bin", worldBytes);
+			std::ofstream shadow(checkpoint049 / "shadow.txt");
+			shadow.exceptions(std::ios::badbit | std::ios::failbit);
+			shadow << "SHADOW_MATCH\n";
+			shadow.close();
+		}
 		std::ofstream meta(checkpoint049 / "before.txt");
 		meta.exceptions(std::ios::badbit | std::ios::failbit);
 		meta << battle->getRound() << " " << battle->getActiveStackID() << "\n" << ba.toString() << "\n";
@@ -82,7 +95,7 @@ def patch(source):
     return ('#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n'
             '#include "../../lib/serializer/CMemorySerializer.h"\n'
             '#include "../../lib/callback/GameRandomizer.h"\n'
-            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
+            +source[:pos]+'DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeBattle(const BattleInfo & battle);\nDLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo & battle, std::string & proof);\nDLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle, const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes);\n\n'+tail.replace(ACTION,CAPTURE+ACTION+AFTER,1))
 LIB_ANCHOR='#include "BattleInfo.h"\n'
 LIB_HEADERS=(
     '#include "../serializer/CMemorySerializer.h"\n'
@@ -92,6 +105,7 @@ LIB_HEADERS=(
     '#include "../CStack.h"\n'
     '#include "../json/JsonNode.h"\n'
     '#include <sstream>\n'
+    '#include "../gameState/CGameState.h"\n'
 )
 LIB_CAPTURE=r'''
 // Instantiate battle serialization inside libvcmi; internal ID encoders are not exported.
@@ -150,6 +164,83 @@ DLL_LINKAGE std::vector<std::byte> checkpoint049SerializeUnits(const BattleInfo 
 	}
 	proof = out.str();
 	return bytes;
+}
+
+// Compare a whole battle in a separately owned world. Never attach a
+// temporary BattleInfo to the original armies.
+DLL_LINKAGE std::vector<std::byte> checkpoint049VerifyShadow(CGameState & world, const BattleInfo & battle,
+	const std::vector<std::byte> & battleBytes, const std::vector<std::byte> & unitBytes)
+{
+	auto worldBytes = world.saveToMemory();
+	CGameState shadow;
+	shadow.preInit(LIBRARY);
+	shadow.loadFromMemory(worldBytes, nullptr);
+	if(!shadow.currentBattles.empty())
+		throw std::runtime_error("049 shadow already has battle");
+	// Use original layout to construct this same-time shadow; verify the
+	// independently decoded appended layout below.
+	const auto originalLayout = battle.getLayout();
+	auto restored = std::make_unique<BattleInfo>(&shadow, originalLayout);
+	CMemorySerializer reader(battleBytes);
+	reader.iser.cb = &shadow;
+	reader.iser & *restored;
+	BattleLayout decoded;
+	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+	{
+		for(auto & hex : decoded.units[side]) reader.iser & hex;
+		for(auto & hex : decoded.warMachines[side]) reader.iser & hex;
+		reader.iser & decoded.commanders[side];
+	}
+	reader.iser & decoded.tacticsAllowed;
+	reader.iser & decoded.obstaclesAllowed;
+	if(!reader.isFullyRead() || decoded.tacticsAllowed != originalLayout.tacticsAllowed
+		|| decoded.obstaclesAllowed != originalLayout.obstaclesAllowed)
+		throw std::runtime_error("049 battle layout mismatch");
+	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		if(decoded.units[side] != originalLayout.units[side]
+			|| decoded.warMachines[side] != originalLayout.warMachines[side]
+			|| decoded.commanders[side] != originalLayout.commanders[side])
+			throw std::runtime_error("049 battle layout mismatch");
+	if(restored->getSideArmy(BattleSide::ATTACKER) == battle.getSideArmy(BattleSide::ATTACKER)
+		|| restored->getSideArmy(BattleSide::DEFENDER) == battle.getSideArmy(BattleSide::DEFENDER))
+		throw std::runtime_error("049 shadow army alias");
+	auto * copy = restored.get();
+	shadow.currentBattles.push_back(std::move(restored));
+	copy->localInit();
+	CMemorySerializer unitsReader(unitBytes);
+	std::vector<std::pair<uint32_t, JsonNode>> states;
+	unitsReader.iser & states;
+	if(!unitsReader.isFullyRead() || states.size() != copy->stacks.size())
+		throw std::runtime_error("049 shadow unit coverage");
+	for(size_t i=0; i<states.size(); ++i)
+	{
+		auto & unit = copy->stacks.at(i);
+		if(unit->unitId() != states[i].first)
+			throw std::runtime_error("049 shadow unit ID");
+		unit->load(states[i].second);
+	}
+	std::string proof, originalProof;
+	if(checkpoint049SerializeBattle(*copy) != battleBytes
+		|| checkpoint049SerializeUnits(*copy, proof) != unitBytes
+		|| checkpoint049SerializeUnits(battle, originalProof) != unitBytes
+		|| proof != originalProof)
+		throw std::runtime_error("049 reconstructed battle mismatch");
+	for(size_t i=0; i<copy->stacks.size(); ++i)
+	{
+		const auto & a = battle.stacks.at(i);
+		const auto & z = copy->stacks.at(i);
+		if(a->getCount() != z->getCount() || a->getPosition() != z->getPosition()
+			|| a->getAvailableHealth() != z->getAvailableHealth()
+			|| a->getMaxHealth() != z->getMaxHealth()
+			|| a->getInitiative() != z->getInitiative()
+			|| a->getMovementRange() != z->getMovementRange()
+			|| a->ableToRetaliate() != z->ableToRetaliate()
+			|| a->canShoot() != z->canShoot()
+			|| a->getAttack(false) != z->getAttack(false)
+			|| a->getDefense(false) != z->getDefense(false))
+			throw std::runtime_error("049 shadow derived stats mismatch");
+	}
+	return worldBytes;
 }
 '''
 def patch_library(source):

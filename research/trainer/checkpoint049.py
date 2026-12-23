@@ -15,6 +15,7 @@ from import_human041 import read_archive,need,digest,atomic,encoded
 
 ARCHIVE_SHA='7290f33d5e1a8236113db802558edc57deb91d5f93fcf1b25b4eaff6640f590a'
 BINARIES=('vcmiclient','vcmiserver','libvcmi.so')
+SHADOW_STEPS={1,17,32,33,72}
 
 def verify_build(folder):
     pairs=[line.split() for line in (folder/'SHA256SUMS').read_text().splitlines()]
@@ -50,7 +51,10 @@ def audit(folder,expected,stack_rows):
     for i,action in enumerate(expected,1):
         p=folder/str(i)
         need(p.is_dir() and not p.is_symlink(),'checkpoint directory')
-        need({x.name for x in p.iterdir()}=={'battle.bin','randomizer.bin','units.bin','units.txt','before.txt','accepted.txt'},'checkpoint contents')
+        wanted={'battle.bin','randomizer.bin','units.bin','units.txt','before.txt','accepted.txt'}
+        if i in SHADOW_STEPS:wanted.update(('world.bin','shadow.txt'))
+        need({x.name for x in p.iterdir()}==wanted,'checkpoint contents')
+        if i in SHADOW_STEPS:need((p/'shadow.txt').read_text()=='SHADOW_MATCH\n','shadow receipt')
         meta=(p/'before.txt').read_text().splitlines()
         need(len(meta)==2 and meta[1]==action,'native action mismatch '+str(i))
         need((p/'accepted.txt').read_text()=='1\n','rejected action '+str(i))
@@ -63,7 +67,7 @@ def audit(folder,expected,stack_rows):
             observed[uid]=(side,count,pos);health[uid]=(first,hp)
         need(observed==stack_rows[i-1],f'unit proof vs archive mismatch at {i}: {observed} != {stack_rows[i-1]}')
         row['units_observed']=len(observed);row['unit_health']=health
-        for key in ('battle','randomizer','units'):
+        for key in ('battle','randomizer','units')+(('world',) if i in SHADOW_STEPS else ()):
             f=p/(key+'.bin')
             need(f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=64*1024**2,'checkpoint size')
             row[key]=dict(bytes=f.stat().st_size,sha256=digest(f.read_bytes()))
@@ -92,7 +96,7 @@ def main():
         os.environ['VCMI_CHECKPOINT049_DIR']=str(folder)
         need(run(root,binary,a.archive.resolve())==0,'native replay observations diverged')
         rows=audit(folder,expected,stack_rows)
-        report.update(status='UNIT_CAPTURE049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows))
+        report.update(status='SHADOW049_PASS',snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows),shadow_steps=sorted(SHADOW_STEPS),shadow_restores=sum('world' in x for x in rows),world_bytes=sum(x['world']['bytes'] for x in rows if 'world' in x))
     except Exception as e:
         report['error']=repr(e)
         raise

@@ -25,6 +25,12 @@ class PatchTests(unittest.TestCase):
             self.assertIn(token,lib)
         server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
         self.assertIn('writeBlob("units.bin", unitBytes)',server)
+    def test_shadow_isolation(self):
+        lib=patch_library(LIB_ANCHOR)
+        for token in ('CGameState shadow;', 'reader.iser.cb = &shadow;', 'shadow.currentBattles.push_back', 'copy->localInit()', 'unit->load(states[i].second)'):
+            self.assertIn(token,lib)
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        self.assertIn('049 original changed after shadow restore',server)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):
