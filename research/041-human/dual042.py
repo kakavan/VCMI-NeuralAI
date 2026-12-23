@@ -16,6 +16,11 @@ from import_human041 import atomic,digest,encoded,need,ACTION,STACK,QTY,NAMES
 MODEL_SHA='0c471bc85ff9c0cbac2c7ac62a34c478faf4d49885fe05aef1feb03d8f2db1bd'
 
 class Headless(ProcessAPI):
+    def run(self,args,**kw):
+        # trainer021 also launches a separate --version probe before Popen.
+        kw['env']=dict(kw['env'],LD_LIBRARY_PATH=os.environ['LD_LIBRARY_PATH'])
+        return super().__getattr__('run')(args,**kw)
+
     def Popen(self,args,**kw):
         kw['env']=dict(kw['env'],SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',LD_LIBRARY_PATH=os.environ['LD_LIBRARY_PATH'])
         return super().Popen([*args,'--headless'],**kw)
@@ -133,6 +138,8 @@ def main():
     spec=importlib.util.spec_from_file_location('trainer021_original',td/'trainer.py')
     trainer=importlib.util.module_from_spec(spec);spec.loader.exec_module(trainer);trainer.sp=Headless()
     if runtime:trainer.PROFILE=runtime/'profile'
+    trainer.check(td/'cases/B13')
+    print('DUAL042_CASE_VERIFIED',td/'cases/B13',flush=True)
     base=root/'castle-dual042';base.mkdir(exist_ok=True)
     with (base/'campaign.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

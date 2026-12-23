@@ -32,7 +32,7 @@ for n in Data Mods Mp3; do
     fi
 done
 copy "$ROOT/trainer021/trainer.py" "$STAGE/trainer021/"
-for f in start.args start.packet original.result game.vsgm1; do
+for f in start.args start.packet original.result game.vsgm1 hashes.json; do
     copy "$ROOT/trainer021/cases/B13/$f" "$STAGE/trainer021/cases/B13/"
 done
 copy --exclude='__pycache__' "$NATIVE/research/" "$STAGE/native-docs/research/"
