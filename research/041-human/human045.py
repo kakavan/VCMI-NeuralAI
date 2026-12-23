@@ -34,7 +34,31 @@ def choose(step,facts):
 
 SHOT=re.compile(r"^(ACTION \{BattleAction: side '0', stackNumber '\d+', actionType '9', actionSubtype '-1', target \{)\d+@(\d+,\}\} valid=1)(.*)$")
 
+
+# Castle's pinned creature definitions mark these upgraded units doubleWide.
+DOUBLE_WIDE={'royalGriffin','champion','archangel'}
+CASTLE=('halberdier','marksman','royalGriffin','crusader','zealot','champion','archangel')
+MELEE=re.compile(r"^(ACTION \{BattleAction: side '0', stackNumber '\d+', actionType '8', actionSubtype '-1', target \{\d+,)(\d+)(,\}\} valid=1)(.*)$")
+STACK_ROW=re.compile(r'(\d+):([01]):core:(\w+):(\d+)@(-?\d+)')
+
 def canonical(line):
-    # Native AI writes unit@hex for ranged attack; original human writes hex.
-    # Keep exact target hex, other action fields and all pre-action stacks.
-    return SHOT.sub(r'\1\2\3',line)
+    # Preserve the existing ranged normalization. Melee may use either occupied
+    # cell of the same living enemy; preserve the attacker's endpoint and stacks.
+    line=SHOT.sub(r'\1\2\3',line)
+    m=MELEE.fullmatch(line)
+    if m is None or not m[4].startswith(' | '):return line
+    clicked=int(m[2]);seen=set();hits=[]
+    for token in m[4][3:].split(' | '):
+        s=STACK_ROW.fullmatch(token)
+        if s is None:return line
+        uid,side,name,count,head=s.groups();uid=int(uid);side=int(side);count=int(count);head=int(head)
+        if not (0<=uid<14 and uid not in seen and side==uid//7 and name==CASTLE[uid%7]):return line
+        seen.add(uid)
+        if not count:continue
+        tail=head+(1 if side else -1) if name in DOUBLE_WIDE else head
+        if not (0<=head<187 and 0<=tail<187 and head//17==tail//17 and 1<=head%17<=15 and 1<=tail%17<=15):return line
+        if clicked in (head,tail):hits.append((side,head,tail))
+    if seen!=set(range(14)) or len(hits)!=1:return line
+    side,head,tail=hits[0]
+    if side!=1 or head==tail or clicked!=tail:return line
+    return m[1]+str(head)+m[3]+m[4]
