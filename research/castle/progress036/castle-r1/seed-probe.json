@@ -1,0 +1,24 @@
+{
+  "generation": 31,
+  "seeds": 3,
+  "teams": {
+    "A": {
+      "positions": 600,
+      "examples": 12053,
+      "cold_seed_disagreement": 0.40166666666666667,
+      "warm_seed_disagreement": 0.18499999999999997,
+      "previous_vs_current": 0.5133333333333333,
+      "previous_vs_cold": 0.4633333333333334,
+      "previous_vs_warm": 0.31333333333333335
+    },
+    "B": {
+      "positions": 600,
+      "examples": 11854,
+      "cold_seed_disagreement": 0.5316666666666666,
+      "warm_seed_disagreement": 0.1911111111111111,
+      "previous_vs_current": 0.6366666666666667,
+      "previous_vs_cold": 0.5283333333333333,
+      "previous_vs_warm": 0.22277777777777777
+    }
+  }
+}
