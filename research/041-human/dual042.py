@@ -53,7 +53,7 @@ def terminal(bp,values):
     start=sum(q*v for q,v in zip(QTY,values));remaining=[sum(q*v for q,v in zip(c,values)) for c in counts]
     return dict(winner=winner,final_counts=counts,initial_value=start,remaining_value=remaining,loss_pct=[100*(start-x)/start for x in remaining])
 
-def run(root,bin,trainer,P,model,plan,files,choices,mode,rep):
+def run(root,bin,trainer,P,model,plan,files,choices,mode,rep,td):
     out=root/'castle-dual042'/trainer.stamp();out.mkdir(parents=True,mode=0o700)
     bridge=out/'bridge';bridge.mkdir()
     for s in (0,1):(bridge/f'side-{s}').mkdir()
@@ -64,7 +64,7 @@ def run(root,bin,trainer,P,model,plan,files,choices,mode,rep):
     old={k:os.environ.get(k) for k in ('VCMI_CASTLE_NATIVE','VCMI_CASTLE_DUAL')}
     try:
         os.environ['VCMI_CASTLE_NATIVE']=str(bridge);os.environ['VCMI_CASTLE_DUAL']='1'
-        proc=trainer.start('B13','MMAI',bp,cases=root/'trainer021/cases',b=bin)
+        proc=trainer.start('B13','MMAI',bp,cases=td/'cases',b=bin)
         while True:
             need(time.monotonic()-start<1800 and time.monotonic()-last<90,'dual timeout')
             raw,lines=check_actions(bp,bridge,sent)
@@ -117,17 +117,22 @@ def run(root,bin,trainer,P,model,plan,files,choices,mode,rep):
     return report
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--bin',type=Path,required=True);p.add_argument('--archive',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--bin',type=Path,required=True);p.add_argument('--archive',type=Path,required=True);p.add_argument('--runtime',type=Path,help='verified portable DUAL042 runtime directory');a=p.parse_args()
     root=a.root.resolve();bin=a.bin.resolve();plan,files,choices,_,_=setup(a.archive)
+    runtime=a.runtime.resolve() if a.runtime else None
+    if runtime:
+        need(bin==runtime/'bin','runtime binary directory mismatch')
+        need((runtime/'SHA256SUMS').is_file(),'runtime manifest missing; verify before launch')
     need(all((bin/k).is_file() and not (bin/k).is_symlink() for k in ('vcmiclient','vcmiserver','libvcmi.so')),'private dual executables/facade required')
     os.environ['LD_LIBRARY_PATH']=str(bin)+(':'+os.environ['LD_LIBRARY_PATH'] if os.environ.get('LD_LIBRARY_PATH') else '')
-    sys.path.insert(0,str(root/'programs/vcmi-native039-docs/research/039-native'))
+    sys.path.insert(0,str((runtime/'native-docs' if runtime else root/'programs/vcmi-native039-docs')/'research/039-native'))
     import play_native039 as P
-    weight=root/'models/CASTLE/G0031-B/weights.json';need(digest(weight.read_bytes())==MODEL_SHA,'frozen model identity')
+    weight=(runtime/'weights.json' if runtime else root/'models/CASTLE/G0031-B/weights.json');need(digest(weight.read_bytes())==MODEL_SHA,'frozen model identity')
     model=P.load(weight)
-    td=root/'trainer021';sys.path.insert(0,str(td))
+    td=runtime/'trainer021' if runtime else root/'trainer021';sys.path.insert(0,str(td))
     spec=importlib.util.spec_from_file_location('trainer021_original',td/'trainer.py')
     trainer=importlib.util.module_from_spec(spec);spec.loader.exec_module(trainer);trainer.sp=Headless()
+    if runtime:trainer.PROFILE=runtime/'profile'
     base=root/'castle-dual042';base.mkdir(exist_ok=True)
     with (base/'campaign.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -135,7 +140,7 @@ def main():
         try:
             for mode in ('control','wait','defend'):
                 for rep in (1,2):
-                    z=run(root,bin,trainer,P,model,plan,files,choices,mode,rep);reports.append(z);need(z['status']=='TERMINAL_OBSERVED','terminal pilot failed')
+                    z=run(root,bin,trainer,P,model,plan,files,choices,mode,rep,td);reports.append(z);need(z['status']=='TERMINAL_OBSERVED','terminal pilot failed')
                 need(all(reports[-1][k]==reports[-2][k] for k in ('decision_sha256','action_sha256','terminal')),'nonrepeatable terminal branch')
             status='DUAL_PILOT_PASS'
         finally:
