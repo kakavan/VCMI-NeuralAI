@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "status": "SEARCH051_COMPACT_AUDITED",
+  "report_sha256": "eb1816a0ee172596d1c09f8083f9e6f0d29838d384886a2ccb255703d95b2477",
+  "prior_report_sha256": "85447285b054599b9a7bd190e93afd851603e9ef8f4c6fd2bc8ffde87d2fa7dd",
+  "resume_parent_sha256": "a4cf8295ed4689280ee426abaec2b5beb426d99d7ad94af966e7be0c133c0ff3",
+  "resumed_rows": 2799,
+  "new_rows": 3631,
+  "roots": 70,
+  "source_battles": 2,
+  "unique_pairs": 5876,
+  "terminal": 6430,
+  "repeats_exact": 554,
+  "decisions": 637264,
+  "worker_hours_sum": 28.10837822093667,
+  "median_worker_seconds": 15.088440001942217,
+  "model_sha256": "0c471bc85ff9c0cbac2c7ac62a34c478faf4d49885fe05aef1feb03d8f2db1bd",
+  "binary_sha256": {
+    "libvcmi.so": "11732a2ee2104a4857373defb909894cf987d9754b063de145c10ada52006e59",
+    "vcmiclient": "b13905d39c77d85e40a24fb658503d2ad530fb51fb3cbfcbbca8e484543b6e44",
+    "vcmiserver": "75489758a52cbc701e45c758f04f9cb7d191529f877a71b30db4e5bd5fe6dddc"
+  },
+  "policy": "G0031B_MARGIN025",
+  "margin": 0.025,
+  "selection": "lexicographic maximum enemy value loss, minimum own value loss, smallest action ID tie; root equal weighting; side0 perspective",
+  "metrics_columns": [
+    "wins_or_expected_wins",
+    "enemy_loss_mean_pct",
+    "own_loss_mean_pct"
+  ],
+  "by_evaluation": {
+    "047": {
+      "original": [
+        43,
+        89.80205549177013,
+        77.54452868252368
+      ],
+      "uniform_expectation": [
+        38.17587100022674,
+        87.60646066287077,
+        79.3903386182876
+      ],
+      "best047": [
+        51,
+        93.85602260947981,
+        69.39051089801097
+      ],
+      "best051": [
+        35,
+        85.83134927090936,
+        78.78125421254957
+      ]
+    },
+    "051": {
+      "original": [
+        38,
+        88.67736402471053,
+        75.8397162659031
+      ],
+      "uniform_expectation": [
+        35.17209220476988,
+        85.15706325280293,
+        77.95312439883429
+      ],
+      "best047": [
+        35,
+        84.84263076915926,
+        76.13119448150196
+      ],
+      "best051": [
+        55,
+        96.63679339565195,
+        66.54321320497743
+      ]
+    }
+  },
+  "changed_action_digest": 5755,
+  "changed_terminal": 5608,
+  "changed_winner": 661,
+  "same_tiebroken_best": 6,
+  "transfer_comparison": {
+    "047_to_051": {
+      "better": 21,
+      "tie": 7,
+      "worse": 42
+    },
+    "051_to_047": {
+      "better": 26,
+      "tie": 7,
+      "worse": 37
+    }
+  },
+  "strict_both": {
+    "roots": 52,
+    "actions": 725
+  },
+  "nondominated_both_and_strict_one_or_more": {
+    "roots": 52,
+    "actions": 843
+  },
+  "prefix_projection": {
+    "total_prefix_decisions": 237111,
+    "once_per_root": 2493,
+    "ideal_saved_decisions": 234618,
+    "ideal_fraction": 0.3681645283587336,
+    "ideal_decision_ratio": 1.5826905023271063
+  },
+  "training_labels": 0,
+  "full_state_verified": false,
+  "limits": [
+    "Compact report only, not server raw frames or native states.",
+    "Two dependent human battles, one RNG continuation per action; transfer between two related deterministic policies is not held-out confirmation.",
+    "Action digest changes are not a direct count of changed individual actions.",
+    "Worker hours sum is not campaign wall time.",
+    "Prefix projection excludes restore, startup, validation, terminal handling and parallel scheduling."
+  ]
+}
