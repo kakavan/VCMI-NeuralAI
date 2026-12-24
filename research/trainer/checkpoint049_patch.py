@@ -151,7 +151,14 @@ CAPTURE=r'''
 				const auto oldRng = readBlob("randomizer.bin");
 				if(oldUnits == unitBytes)
 					throw std::runtime_error("049 historical state not distinct");
-				stagePrefix = "history-" + std::to_string(source) + "-";
+				// Repeat each alternative from a fresh reconstruction, never the
+				// already modified shadow. Variant 0 retains the exact R10 control.
+				for(unsigned variant = 0; variant < 3; ++variant)
+				{
+				const bool alternative = variant != 0;
+				stagePrefix = alternative
+					? "alternative-" + std::to_string(source) + "-" + std::to_string(variant) + "-"
+					: "history-" + std::to_string(source) + "-";
 				inspectOriginal("baseline");
 				const auto & recorded = recordedActions049.at(source);
 				auto executeHistorical = [&](CGameState & shadowWorld, GameRandomizer & restoredRng)
@@ -175,7 +182,13 @@ CAPTURE=r'''
 					const auto * restoredBattle = handler.gameState().getBattle(battleID);
 					if(!restoredBattle || restoredBattle == battle)
 						throw std::runtime_error("049 execution battle identity");
-					if(!handler.battles->actionsProcessor->makePlayerBattleAction(*restoredBattle, recorded.first, recorded.second))
+					const auto * activeStack = restoredBattle->battleGetStackByID(recorded.second.stackNumber);
+					if(!activeStack || activeStack->unitId() != restoredBattle->getActiveStackID())
+						throw std::runtime_error("049 alternative active stack mismatch");
+					const auto selected = alternative ? BattleAction::makeDefend(activeStack) : recorded.second;
+					if(alternative && selected.toString() == recorded.second.toString())
+						throw std::runtime_error("049 alternative identical to recorded action");
+					if(!handler.battles->actionsProcessor->makePlayerBattleAction(*restoredBattle, recorded.first, selected))
 						throw std::runtime_error("049 historical action rejected");
 					if(handler.gameState().getBattle(battleID) != restoredBattle || localServer.applied == 0)
 						throw std::runtime_error("049 execution unexpectedly ended battle or applied no packs");
@@ -194,8 +207,13 @@ CAPTURE=r'''
 					evidence << "battle=" << sameBattle << " units=" << sameUnits << " rng=" << sameRng
 						<< " packs=" << localServer.applied << "\n";
 					evidence.close();
-					if(!(sameBattle && sameUnits && sameRng))
-						throw std::runtime_error("049 historical action result mismatch");
+					if(!alternative)
+					{
+						if(!(sameBattle && sameUnits && sameRng))
+							throw std::runtime_error("049 historical action result mismatch");
+					}
+					else if(sameUnits)
+						throw std::runtime_error("049 alternative did not change unit state");
 					inspectOriginal("after_shadow_resolution");
 					// Extend the real action resolution into native turn/round flow.
 					// This pilot uses only nonterminal, non-tactics field positions.
@@ -204,7 +222,7 @@ CAPTURE=r'''
 						|| handler.battles->resultProcessor->battleIsEnding(*restoredBattle))
 						throw std::runtime_error("049 unsupported terminal/tactics flow");
 					const auto packsBeforeFlow = localServer.applied;
-					handler.battles->flowProcessor->onActionMade(*restoredBattle, recorded.second, true);
+					handler.battles->flowProcessor->onActionMade(*restoredBattle, selected, true);
 					if(handler.gameState().getBattle(battleID) != restoredBattle
 						|| handler.battles->resultProcessor->battleIsEnding(*restoredBattle)
 						|| localServer.applied <= packsBeforeFlow)
@@ -228,6 +246,7 @@ CAPTURE=r'''
 				receipt.exceptions(std::ios::badbit | std::ios::failbit);
 				receipt << "HISTORY_MATCH " << source << " " << sequence049 << "\n";
 				receipt.close();
+				}
 			}
 		}
 		std::ofstream meta(checkpoint049 / "before.txt");

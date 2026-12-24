@@ -85,6 +85,16 @@ class PatchTests(unittest.TestCase):
         self.assertLess(server.index('inspectOriginal("after_shadow_resolution")'),flow)
         self.assertGreater(server.index('writeBlob((stagePrefix + "next-units.bin")'),flow)
         self.assertIn('049 unsupported terminal/tactics flow',server)
+    def test_alternative_fresh_restore_and_flow(self):
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        loop=server.index('for(unsigned variant = 0; variant < 3; ++variant)')
+        restore=server.index('const auto restoredWorld = checkpoint049VerifyShadow')
+        self.assertLess(loop,restore)
+        self.assertIn('alternative ? BattleAction::makeDefend(activeStack) : recorded.second',server)
+        self.assertIn('makePlayerBattleAction(*restoredBattle, recorded.first, selected)',server)
+        self.assertIn('onActionMade(*restoredBattle, selected, true)',server)
+        self.assertIn('049 alternative did not change unit state',server)
+        self.assertIn('if(!alternative)',server)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):

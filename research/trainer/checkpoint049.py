@@ -38,6 +38,35 @@ def audit_next(folder,current,source):
         hashes[name]=dict(bytes=len(actual),sha256=digest(actual))
     return dict(next_step=source+1,round=int(observed[0]),active=int(observed[1]),flow_packs=int(observed[2]),blobs=hashes)
 
+def audit_alternative(folder,current,source,variant,expected,stack_rows,stage_lines):
+    p=folder/str(current)
+    prefix=f'alternative-{source}-{variant}-'
+    need((p/(prefix+'shadow-stages.txt')).read_text().splitlines()==stage_lines,'alternative isolation evidence')
+    need((p/(prefix+'receipt.txt')).read_text()==f'HISTORY_MATCH {source} {current}\n','alternative reconstruction receipt')
+    log=(p/(prefix+'actions.txt')).read_bytes()
+    actions=[l for l in events(log) if l.startswith('ACTION ')]
+    need(len(actions)==1,'alternative action count')
+    m=re.fullmatch(r"\{BattleAction: side '([01])', stackNumber '(\d+)', actionType '([68])', actionSubtype '-?\d+', target \{[^}]*\}\}",expected[source-1])
+    need(m is not None,'alternative source must be WAIT or MELEE')
+    side,actor,_=m.groups()
+    defend="{BattleAction: side '%s', stackNumber '%s', actionType '7', actionSubtype '-1', target {}}"%(side,actor)
+    need(actions[0].split(' | ')[0]=='ACTION '+defend+' valid=1','alternative DEFEND acceptance')
+    need(stack_proof(actions[0])==stack_rows[source-1],'alternative root observation mismatch')
+    receipt=(p/(prefix+'execution.txt')).read_text()
+    need(re.fullmatch(r'battle=[01] units=0 rng=[01] packs=[1-9]\d*\n',receipt) is not None,'alternative action evidence')
+    next_fields=list(map(int,(p/(prefix+'next.txt')).read_text().split()))
+    source_round,source_actor=map(int,(folder/str(source)/'before.txt').read_text().splitlines()[0].split())
+    need(len(next_fields)==3 and source_round<=next_fields[0]<=source_round+1 and next_fields[1] in range(14) and next_fields[2]>0,'alternative flow evidence')
+    need(source_actor==int(actor),'alternative active identity')
+    blobs={}
+    for name in POST_FILES+NEXT_FILES:
+        data=(p/(prefix+name)).read_bytes()
+        need(0<len(data)<=64*1024**2,'alternative blob size')
+        blobs[name]=dict(bytes=len(data),sha256=digest(data))
+    need((p/(prefix+'post-units.bin')).read_bytes()!=(folder/str(source)/'post-units.bin').read_bytes(),'alternative post-state must differ')
+    need((p/(prefix+'next-units.bin')).read_bytes()!=(folder/str(source+1)/'units.bin').read_bytes(),'alternative next-state must differ')
+    return dict(source=source,action=defend,execution=receipt.strip(),round=next_fields[0],active=next_fields[1],flow_packs=next_fields[2],action_log_sha256=digest(log),blobs=blobs)
+
 def verify_build(folder):
     pairs=[line.split() for line in (folder/'SHA256SUMS').read_text().splitlines()]
     need(len(pairs)==3 and all(len(p)==2 for p in pairs),'build manifest shape')
@@ -68,7 +97,7 @@ def audit(folder,expected,stack_rows):
     entries=list(folder.iterdir())
     actual={p.name for p in entries};wanted={str(i) for i in range(1,len(expected)+1)}
     need(actual==wanted,f'checkpoint coverage: actual {len(actual)}, expected {len(wanted)}, missing {sorted(wanted-actual)}, extra {sorted(actual-wanted)}')
-    rows=[]
+    rows=[];alternative_refs={}
     for i,action in enumerate(expected,1):
         p=folder/str(i)
         need(p.is_dir() and not p.is_symlink(),'checkpoint directory')
@@ -81,6 +110,9 @@ def audit(folder,expected,stack_rows):
             wanted.add(f'history-{source}-actions.txt')
             wanted.add(f'history-{source}-next.txt')
             wanted.update(f'history-{source}-{name}' for name in NEXT_FILES)
+            for variant in (1,2):
+                prefix=f'alternative-{source}-{variant}-'
+                wanted.update(prefix+name for name in POST_FILES+NEXT_FILES+('shadow-stages.txt','receipt.txt','execution.txt','actions.txt','next.txt'))
         need({x.name for x in p.iterdir()}==wanted,'checkpoint contents')
         if i in SHADOW_STEPS:
             need((p/'shadow.txt').read_text()=='SHADOW_MATCH\n','shadow receipt')
@@ -132,7 +164,18 @@ def audit(folder,expected,stack_rows):
             row['executions']=[dict(source=source,next_state=audit_next(folder,i,source),receipt=(p/f'history-{source}-execution.txt').read_text().strip(),action_log_sha256=digest((p/f'history-{source}-actions.txt').read_bytes()),
                 post_action={name:dict(bytes=(p/f'history-{source}-{name}').stat().st_size,sha256=digest((p/f'history-{source}-{name}').read_bytes())) for name in POST_FILES})
                 for source in HISTORY[i]]
+        if HISTORY.get(i):
+            row['alternatives']=[]
+            for source in HISTORY[i]:
+                a1=audit_alternative(folder,i,source,1,expected,stack_rows,executed_stages)
+                a2=audit_alternative(folder,i,source,2,expected,stack_rows,executed_stages)
+                need(a1==a2,f'alternative exact repeat mismatch {source}->{i}')
+                if source in alternative_refs:
+                    need(a1==alternative_refs[source],f'alternative cross-host mismatch {source}->{i}')
+                alternative_refs[source]=a1
+                row['alternatives'].append(dict(source=source,repeats=[a1,a2]))
         rows.append(row)
+    need(len(alternative_refs)==4,'alternative distinct source coverage')
     need(rows[0]['units']['sha256']!=rows[16]['units']['sha256'],'known changing unit state not captured')
     return rows
 
@@ -157,7 +200,7 @@ def main():
         os.environ['VCMI_CHECKPOINT049_DIR']=str(folder)
         need(run(root,binary,a.archive.resolve())==0,'native replay observations diverged')
         rows=audit(folder,expected,stack_rows)
-        report.update(status='FLOW049_PASS',action_resolution_verified=True,flow_continuation_verified=True,flow_scope='five_nonterminal_single_action_to_next_decision_repeats',historical_action_repeats=sum(len(x.get('executions',[])) for x in rows),snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows),shadow_steps=sorted(SHADOW_STEPS),shadow_restores=sum('world' in x for x in rows),world_bytes=sum(x['world']['bytes'] for x in rows if 'world' in x),history_restores=sum(len(x.get('history_sources',[])) for x in rows),history_pairs=[[source,x['step']] for x in rows for source in x.get('history_sources',[])])
+        report.update(status='ALTERNATIVE049_PASS',alternative_action_verified=True,alternative_repeats=sum(len(a['repeats']) for x in rows for a in x.get('alternatives',[])),alternative_sources=sorted({a['source'] for x in rows for a in x.get('alternatives',[])}),action_resolution_verified=True,flow_continuation_verified=True,flow_scope='five_nonterminal_single_action_to_next_decision_repeats',historical_action_repeats=sum(len(x.get('executions',[])) for x in rows),snapshots=len(rows),rows=rows,battle_bytes=sum(x['battle']['bytes'] for x in rows),randomizer_bytes=sum(x['randomizer']['bytes'] for x in rows),rng_roundtrip_per_snapshot=True,unit_detached_roundtrip_per_snapshot=True,units_bytes=sum(x['units']['bytes'] for x in rows),unit_observations=sum(x['units_observed'] for x in rows),shadow_steps=sorted(SHADOW_STEPS),shadow_restores=sum('world' in x for x in rows),world_bytes=sum(x['world']['bytes'] for x in rows if 'world' in x),history_restores=sum(len(x.get('history_sources',[])) for x in rows),history_pairs=[[source,x['step']] for x in rows for source in x.get('history_sources',[])])
     except Exception as e:
         report['error']=repr(e)
         raise
