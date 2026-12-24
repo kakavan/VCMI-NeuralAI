@@ -6,7 +6,7 @@ SRC="$BASE/src"
 BUILD="$BASE/build"
 BIN="$BUILD/bin"
 mountpoint -q /mnt/games
-test ! -e "$BASE/checkpoint049-r26.2"
+test ! -e "$BASE/checkpoint049-r26.3"
 exec 9>"$BASE/native.lock"
 flock -n 9
 if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x vcmiclient-repl >/dev/null || pgrep -x vcmiclient-trai >/dev/null; then
@@ -15,7 +15,7 @@ if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x 
 fi
 test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 python3 -m py_compile "$HERE/checkpoint049_patch.py"
-BACKUP="$(mktemp -d "$BASE/checkpoint049-r26.2-backup-XXXXXXXX")"
+BACKUP="$(mktemp -d "$BASE/checkpoint049-r26.3-backup-XXXXXXXX")"
 echo "CHECKPOINT049_BACKUP $BACKUP"
 sources=(AI/MMAI/BAI/v15/BAI_v15.cpp server/battles/BattleProcessor.cpp lib/battle/BattleInfo.cpp lib/battle/BattleInfo.h client/CPlayerInterface.cpp client/GameEngine.cpp client/battle/BattleStacksController.cpp client/battle/BattleStacksController.h)
 # Inventory before modifying anything. Do not lose failures through process substitution.
@@ -82,9 +82,9 @@ grep -F "checkpoint049TrainingLog()" "$BACKUP/libvcmi.symbols"
 grep -F "checkpoint049SetTrainingLog(char const*)" "$BACKUP/libvcmi.symbols"
 # std::string return type may add GCC's [abi:cxx11] tag to the demangled name.
 grep -E '^[[:xdigit:]]+[[:space:]]+T[[:space:]]+checkpoint049DerivedProof(\[abi:cxx11\])?\(BattleInfo const&\)$' "$BACKUP/libvcmi.symbols"
-DEST="$BASE/checkpoint049-r26.2"
+DEST="$BASE/checkpoint049-r26.3"
 test ! -e "$DEST"
-STAGE="$(mktemp -d "$BASE/checkpoint049-r26.2-stage-XXXXXXXX")"
+STAGE="$(mktemp -d "$BASE/checkpoint049-r26.3-stage-XXXXXXXX")"
 mkdir -p "$STAGE/bin/AI"
 for f in "$BIN"/*; do
     n="$(basename "$f")"

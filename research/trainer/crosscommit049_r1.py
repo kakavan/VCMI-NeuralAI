@@ -63,7 +63,7 @@ def main():
     for key in ('root','bin','archive'):p.add_argument('--'+key,type=Path,required=True)
     a=p.parse_args();root=a.root.resolve();binary=a.bin.resolve()/'vcmiclient';archive=a.archive.resolve()
     target=root/'castle-commit049';target.mkdir(exist_ok=True)
-    session=Path(tempfile.mkdtemp(prefix='r26.2-',dir=target))
+    session=Path(tempfile.mkdtemp(prefix='r26.3-',dir=target))
     for name in ('snapshots','live','preview','bridge','bin'):(session/name).mkdir()
     print('COMMIT049_SESSION',session,flush=True)
     report=dict(status='FAILED_OR_INTERRUPTED',training_labels=0,terminal=False,scope='cross_round_commit_known_action',full_state_verified=False,ui_rewind_verified=False,reference_sha256=REFERENCE_SHA)

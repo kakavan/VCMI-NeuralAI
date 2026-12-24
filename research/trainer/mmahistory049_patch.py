@@ -2,7 +2,8 @@
 """R26.1 fixed-pair MMAI history restoration. Keep graph verification enabled."""
 import argparse
 from pathlib import Path
-ANCHOR='\tstate->onActiveStack(astack, roundcounter);'
+ANCHOR='\tif(CastleNative::enabled())\n\t{\n\t\tstate->onActiveStack(astack, roundcounter);'
+NORMAL='\tstate->onActiveStack(astack, roundcounter);'
 HOOK=r'''
 	if(const auto * folder = std::getenv("VCMI_CROSSCOMMIT049_DIR"))
 	{
@@ -53,8 +54,9 @@ HOOK=r'''
 '''
 def patch(s):
     if s.count(ANCHOR)!=1 or 'MMAI_HISTORY049_MATCH' in s:
-        raise ValueError('MMAI action boundary')
-    return '#include <cstdlib>\n#include <fstream>\n#include <optional>\n'+s.replace(ANCHOR,HOOK+ANCHOR,1)
+        raise ValueError('MMAI CastleNative action boundary')
+    replacement=ANCHOR.removesuffix('\t\tstate->onActiveStack(astack, roundcounter);')+'\n'.join('\t'+line if line else line for line in HOOK.split('\n'))+'\t\tstate->onActiveStack(astack, roundcounter);'
+    return '#include <cstdlib>\n#include <fstream>\n#include <optional>\n'+s.replace(ANCHOR,replacement,1)
 def main():
     a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('output',type=Path);p=a.parse_args()
     p.output.parent.mkdir(parents=True,exist_ok=True)
