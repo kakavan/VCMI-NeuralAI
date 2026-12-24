@@ -8,8 +8,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 BIN="/mnt/games/LinuxGames/vcmi/castle-native039/checkpoint049-r29.1/bin"
 mkdir -p logs archives
 STAMP="$(date +%Y%m%d-%H%M%S)-$$"
-LOG="$ROOT/logs/checkpoint049-r29.1-$STAMP.log"
-OUT="$ROOT/archives/checkpoint049-r29.1-$STAMP.tar.gz"
+LOG="$ROOT/logs/checkpoint049-r29.2-$STAMP.log"
+OUT="$ROOT/archives/checkpoint049-r29.2-$STAMP.tar.gz"
 collect() {
     local rc=$?
     trap - EXIT
@@ -40,17 +40,18 @@ set +e
 (
     set -euo pipefail
     git -C "$HERE" rev-parse HEAD
-    echo "===== TEST SCRUBPRESENT049 R29.1 ====="
+    echo "===== TEST SCRUBPRESENT049 R29.2 ====="
     python3 -m py_compile "$HERE/scrubpresent049.py" "$HERE/preview049_patch.py" "$HERE/corpse049_patch.py" "$HERE/viewround049_patch.py" "$HERE/scrub049_patch.py" "$HERE/scrubpresent049_patch.py" "$HERE/pack_scrubpresent049.py"
     for test in checkpoint049 recorder049 client049 live049 preview049 corpse049 viewround049 scrub049 scrubpresent049 pack_preview049; do
         python3 "$HERE/test_$test.py" -v
     done
-    echo "===== BUILD SCRUBPRESENT049 R29.1 ====="
-    bash -n "$HERE/build_scrubpresent049.sh"
-    if [ ! -e "$BIN" ]; then bash "$HERE/build_scrubpresent049.sh"; else
+    echo "===== BUILD SCRUBPRESENT049 R29.2 ====="
+    bash -n "$HERE/recover_scrubpresent049.sh"
+    if [ ! -e "$BIN" ]; then
+        bash "$HERE/recover_scrubpresent049.sh"
+    else
         (cd "$BIN" && sha256sum -c SHA256SUMS)
-        strings "$BIN/vcmiclient" | grep -F "SCRUB049_READY"
-        strings "$BIN/vcmiclient" | grep -F "SCRUB049_PRESENTED"
+        strings "$BIN/vcmiclient" | grep -F "049 scrub present boundary"
     fi
     echo "===== NATIVE INDEXED PREVIEW ====="
     python3 -u "$HERE/scrubpresent049.py" --root "$ROOT" --bin "$BIN" --archive "$ROOT/archives/castle-native039-20261223-162913-b2548f.tar.gz"
