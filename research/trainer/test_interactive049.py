@@ -21,7 +21,15 @@ class Tests(unittest.TestCase):
         self.assertNotIn('first.reset();',s)
         self.assertNotIn('cb->battleMakeUnitAction',s)
     def test_input(self):
-        s=patch_dispatch('#include "StdInc.h"\n'+DISPATCH+'\n}\n'+'\n'.join(x+'\n{\n}' for x in BLOCKED))
+        # Match the actual upstream ordering: keyboard and click handlers
+        # precede dispatchMouseScrolled and the helper definition.
+        s=patch_dispatch('#include "StdInc.h"\n'+'\n'.join(x+'\n{\n}' for x in BLOCKED)+'\n'+DISPATCH+'\n}\n')
+        declaration=s.index('namespace { bool interactiveInput049(int direction); }')
+        definition=s.index('bool interactiveInput049(int direction)\n{')
+        for name in BLOCKED:
+            self.assertLess(declaration,s.index(name))
+            self.assertLess(s.index(name),definition)
+        self.assertEqual(s.count('bool interactiveInput049(int direction)\n{'),1)
         self.assertIn('keyName=="Return"',s)
         self.assertIn('interactiveInput049(distance.y<0?-1:1)',s)
     def test_ai(self):

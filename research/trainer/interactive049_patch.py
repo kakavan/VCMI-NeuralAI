@@ -273,7 +273,7 @@ def patch_dispatch(s):
         else:
             hook='\n\tif(interactiveInput049(99)) return;\n'
         s=once(s,a,a+hook)
-    return once(s,'#include "StdInc.h"','#include "StdInc.h"\n#include <cstdlib>\n#include <fstream>\n#include "../battle/BattleWindow.h"')
+    return once(s,'#include "StdInc.h"','#include "StdInc.h"\n#include <cstdlib>\n#include <fstream>\n#include "../battle/BattleWindow.h"\nnamespace { bool interactiveInput049(int direction); }')
 def patch_engine(s):
     # Reuse R29.1 GUI redraw + after-present acknowledgment, no PNG collection.
     s=present_engine(widen_engine(s))

@@ -8,8 +8,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 BIN="/mnt/games/LinuxGames/vcmi/castle-native039/checkpoint049-r30/bin"
 mkdir -p logs archives
 STAMP="$(date +%Y%m%d-%H%M%S)-$$"
-LOG="$ROOT/logs/checkpoint049-r30-$STAMP.log"
-OUT="$ROOT/archives/checkpoint049-r30-$STAMP.tar.gz"
+LOG="$ROOT/logs/checkpoint049-r30.1-$STAMP.log"
+OUT="$ROOT/archives/checkpoint049-r30.1-$STAMP.tar.gz"
 collect() {
     local rc=$?
     trap - EXIT
@@ -40,10 +40,10 @@ set +e
 (
     set -euo pipefail
     git -C "$HERE" rev-parse HEAD
-    echo "===== TEST INTERACTIVE049 R30 ====="
+    echo "===== TEST INTERACTIVE049 R30.1 ====="
     python3 -m py_compile "$HERE/interactive049.py" "$HERE/interactive049_patch.py" "$HERE/interactive049_journal.py" "$HERE/pack_interactive049.py"
     python3 "$HERE/test_interactive049.py" -v
-    echo "===== BUILD INTERACTIVE049 R30 ====="
+    echo "===== BUILD INTERACTIVE049 R30.1 ====="
     bash -n "$HERE/build_interactive049.sh"
     if [ ! -e "$BIN" ]; then bash "$HERE/build_interactive049.sh"; else (cd "$BIN" && sha256sum -c SHA256SUMS); fi
     echo "===== HUMAN CONTROLLED GAME ====="
