@@ -95,6 +95,19 @@ class PatchTests(unittest.TestCase):
         self.assertIn('onActionMade(*restoredBattle, selected, true)',server)
         self.assertIn('049 alternative did not change unit state',server)
         self.assertIn('if(!alternative)',server)
+    def test_chain_same_handler(self):
+        server=patch(FUNCTION+'\n'+ACTION+'\n}\n')
+        loop=server.index('for(unsigned step = 2; step <= 4; ++step)')
+        end=server.index('const auto restoredWorld = checkpoint049VerifyShadow')
+        self.assertLess(loop,end)
+        segment=server[loop:end]
+        self.assertNotIn('CGameHandler handler',segment)
+        self.assertNotIn('checkpoint049VerifyShadow',segment)
+        self.assertIn('source == 1 && step == 2',segment)
+        self.assertIn('makePlayerBattleAction(*restoredBattle, owner, chosen)',segment)
+        self.assertIn('onActionMade(*restoredBattle, chosen, true)',segment)
+        self.assertIn('Checkpoint049LogScope continuationLog',segment)
+        self.assertIn('inspectOriginal(("after_continuation_"',segment)
     def test_library_repatch(self):
         with self.assertRaises(ValueError):patch_library(patch_library(LIB_ANCHOR))
     def test_library_missing(self):

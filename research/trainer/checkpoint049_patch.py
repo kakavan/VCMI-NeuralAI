@@ -29,7 +29,7 @@ CAPTURE=r'''
 			throw std::runtime_error("049 checkpoint directory missing");
 		checkpoint049 = base / std::to_string(++sequence049);
 		recordAction049 = sequence049 == 1 || sequence049 == 17 || sequence049 == 32 || sequence049 == 33;
-		if(recordAction049 && !recordedActions049.emplace(sequence049, std::make_pair(player, ba)).second)
+		if((recordAction049 || sequence049 == 2) && !recordedActions049.emplace(sequence049, std::make_pair(player, ba)).second)
 			throw std::runtime_error("049 duplicate recorded action");
 		if(!std::filesystem::create_directory(checkpoint049))
 			throw std::runtime_error("049 checkpoint already exists");
@@ -236,6 +236,64 @@ CAPTURE=r'''
 					next << restoredBattle->getRound() << " " << restoredBattle->getActiveStackID()
 						<< " " << (localServer.applied - packsBeforeFlow) << "\n";
 					next.close();
+					if(alternative)
+					{
+						// Continue the SAME shadow handler and randomizer. No reconstruction
+						// inside this loop. In root 1 the original enemy attack is still
+						// applicable after DEFEND instead of WAIT; the engine checks it.
+						for(unsigned step = 2; step <= 4; ++step)
+						{
+							const auto sub = stagePrefix + "step-" + std::to_string(step) + "-";
+							const auto * actor = restoredBattle->battleGetStackByID(restoredBattle->getActiveStackID());
+							if(!actor || !actor->alive() || restoredBattle->battleGetTacticDist() != 0)
+								throw std::runtime_error("049 continuation actor missing");
+							const bool enemyAttack = source == 1 && step == 2;
+							const auto chosen = enemyAttack ? recordedActions049.at(2).second : BattleAction::makeDefend(actor);
+							const auto owner = restoredBattle->getSidePlayer(actor->unitSide());
+							if(chosen.stackNumber != actor->unitId() || chosen.side != actor->unitSide()
+								|| (enemyAttack && owner != recordedActions049.at(2).first))
+								throw std::runtime_error("049 continuation actor mismatch");
+							std::string beforeProof;
+							writeBlob((sub + "before-battle.bin").c_str(), checkpoint049SerializeBattle(*restoredBattle));
+							writeBlob((sub + "before-units.bin").c_str(), checkpoint049SerializeUnits(*restoredBattle, beforeProof));
+							writeBlob((sub + "before-randomizer.bin").c_str(), captureRandomizer(*handler.randomizer));
+							std::ofstream before(checkpoint049 / (sub + "before.txt"));
+							before.exceptions(std::ios::badbit | std::ios::failbit);
+							before << restoredBattle->getRound() << " " << actor->unitId() << "\n" << chosen.toString() << "\n" << beforeProof;
+							before.close();
+							const auto logPath = (checkpoint049 / (sub + "actions.txt")).string();
+							if(std::filesystem::exists(logPath))
+								throw std::runtime_error("049 continuation log already exists");
+							Checkpoint049LogScope continuationLog(logPath.c_str());
+							const auto countBefore = localServer.applied;
+							if(!handler.battles->actionsProcessor->makePlayerBattleAction(*restoredBattle, owner, chosen))
+								throw std::runtime_error("049 continuation rejected");
+							if(handler.gameState().getBattle(battleID) != restoredBattle
+								|| handler.battles->resultProcessor->battleIsEnding(*restoredBattle)
+								|| localServer.applied <= countBefore)
+								throw std::runtime_error("049 continuation terminal or missing packs");
+							const auto beforeFlow = localServer.applied;
+							std::string resolvedProof;
+							writeBlob((sub + "post-battle.bin").c_str(), checkpoint049SerializeBattle(*restoredBattle));
+							writeBlob((sub + "post-units.bin").c_str(), checkpoint049SerializeUnits(*restoredBattle, resolvedProof));
+							writeBlob((sub + "post-randomizer.bin").c_str(), captureRandomizer(*handler.randomizer));
+							handler.battles->flowProcessor->onActionMade(*restoredBattle, chosen, true);
+							if(handler.gameState().getBattle(battleID) != restoredBattle
+								|| handler.battles->resultProcessor->battleIsEnding(*restoredBattle)
+								|| localServer.applied <= beforeFlow)
+								throw std::runtime_error("049 continuation missing next decision");
+							std::string continuedProof;
+							writeBlob((sub + "next-battle.bin").c_str(), checkpoint049SerializeBattle(*restoredBattle));
+							writeBlob((sub + "next-units.bin").c_str(), checkpoint049SerializeUnits(*restoredBattle, continuedProof));
+							writeBlob((sub + "next-randomizer.bin").c_str(), captureRandomizer(*handler.randomizer));
+							std::ofstream result(checkpoint049 / (sub + "next.txt"));
+							result.exceptions(std::ios::badbit | std::ios::failbit);
+							result << restoredBattle->getRound() << " " << restoredBattle->getActiveStackID()
+								<< " " << (beforeFlow - countBefore) << " " << (localServer.applied - beforeFlow) << "\n";
+							result.close();
+							inspectOriginal(("after_continuation_" + std::to_string(step)).c_str());
+						}
+					}
 				};
 				const auto restoredWorld = checkpoint049VerifyShadow(world, *battle, oldBattle, oldUnits, inspectOriginal,
 					&oldWorld, readText("units.txt"), readText("derived.txt"), oldRng, executeHistorical);
