@@ -6,7 +6,7 @@ SRC="$BASE/src"
 BUILD="$BASE/build"
 BIN="$BUILD/bin"
 mountpoint -q /mnt/games
-test ! -e "$BASE/checkpoint049-r26.1"
+test ! -e "$BASE/checkpoint049-r26.2"
 exec 9>"$BASE/native.lock"
 flock -n 9
 if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x vcmiclient-repl >/dev/null || pgrep -x vcmiclient-trai >/dev/null; then
@@ -15,7 +15,7 @@ if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x 
 fi
 test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 python3 -m py_compile "$HERE/checkpoint049_patch.py"
-BACKUP="$(mktemp -d "$BASE/checkpoint049-r26.1-backup-XXXXXXXX")"
+BACKUP="$(mktemp -d "$BASE/checkpoint049-r26.2-backup-XXXXXXXX")"
 echo "CHECKPOINT049_BACKUP $BACKUP"
 sources=(AI/MMAI/BAI/v15/BAI_v15.cpp server/battles/BattleProcessor.cpp lib/battle/BattleInfo.cpp lib/battle/BattleInfo.h client/CPlayerInterface.cpp client/GameEngine.cpp client/battle/BattleStacksController.cpp client/battle/BattleStacksController.h)
 # Inventory before modifying anything. Do not lose failures through process substitution.
@@ -29,7 +29,7 @@ for f in "${recorders[@]}"; do
     if [ "$found" = 0 ]; then sources+=("$f"); fi
 done
 cat "$BACKUP/recorder-files.txt"
-outputs=(vcmiclient vcmiserver libvcmi.so AI/libMMAI.so)
+outputs=(vcmiclient vcmiserver libvcmi.so)
 for f in "${sources[@]}"; do
     test -f "$SRC/$f" && test ! -L "$SRC/$f"
     mkdir -p "$BACKUP/src/$(dirname "$f")"
@@ -72,7 +72,7 @@ for f in "${sources[@]}"; do cp "$BACKUP/patched/$f" "$SRC/$f"; done
 JOBS="$(nproc)"
 if [ "$JOBS" -gt 20 ]; then JOBS=20; fi
 export NINJA_STATUS='[%f/%t | %p | ETA %E] '
-cmake --build "$BUILD" --target vcmiserver vcmiclient MMAI --parallel "$JOBS"
+cmake --build "$BUILD" --target vcmiserver vcmiclient --parallel "$JOBS"
 nm -D --defined-only -C "$BIN/libvcmi.so" > "$BACKUP/libvcmi.symbols"
 grep -F "checkpoint049SerializeBattle(BattleInfo const&)" "$BACKUP/libvcmi.symbols"
 grep -F "checkpoint049SerializeUnits(" "$BACKUP/libvcmi.symbols"
@@ -82,9 +82,9 @@ grep -F "checkpoint049TrainingLog()" "$BACKUP/libvcmi.symbols"
 grep -F "checkpoint049SetTrainingLog(char const*)" "$BACKUP/libvcmi.symbols"
 # std::string return type may add GCC's [abi:cxx11] tag to the demangled name.
 grep -E '^[[:xdigit:]]+[[:space:]]+T[[:space:]]+checkpoint049DerivedProof(\[abi:cxx11\])?\(BattleInfo const&\)$' "$BACKUP/libvcmi.symbols"
-DEST="$BASE/checkpoint049-r26.1"
+DEST="$BASE/checkpoint049-r26.2"
 test ! -e "$DEST"
-STAGE="$(mktemp -d "$BASE/checkpoint049-r26.1-stage-XXXXXXXX")"
+STAGE="$(mktemp -d "$BASE/checkpoint049-r26.2-stage-XXXXXXXX")"
 mkdir -p "$STAGE/bin/AI"
 for f in "$BIN"/*; do
     n="$(basename "$f")"
@@ -95,14 +95,12 @@ if [ -d "$BIN/AI" ]; then
     for f in "$BIN/AI"/*; do
         [ -e "$f" ] || continue
         n="$(basename "$f")"
-        if [ "$n" = libMMAI.so ]; then continue; fi
         ln -s "$f" "$STAGE/bin/AI/$n"
     done
 fi
-for f in vcmiclient vcmiserver libvcmi.so AI/libMMAI.so; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
-strings "$STAGE/bin/AI/libMMAI.so" | grep -Fx "MMAI_HISTORY049_MATCH 5 16 round=1 actor=8"
-(cd "$STAGE/bin" && sha256sum AI/libMMAI.so > MMAI.SHA256)
-cat "$STAGE/bin/MMAI.SHA256"
+for f in vcmiclient vcmiserver libvcmi.so; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
+# MMAI is an OBJECT library linked into the shared vcmi facade at 5f7a0bc.
+strings "$STAGE/bin/libvcmi.so" | grep -F "MMAI_HISTORY049_MATCH 5 16 round=1 actor=8"
 # Do not use grep -q in a pipe with pipefail: consume the complete strings stream.
 for executable in vcmiclient vcmiserver; do
     strings "$STAGE/bin/$executable" | grep -Fx "VCMI_CHECKPOINT049_DIR"

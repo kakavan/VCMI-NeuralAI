@@ -63,18 +63,16 @@ def main():
     for key in ('root','bin','archive'):p.add_argument('--'+key,type=Path,required=True)
     a=p.parse_args();root=a.root.resolve();binary=a.bin.resolve()/'vcmiclient';archive=a.archive.resolve()
     target=root/'castle-commit049';target.mkdir(exist_ok=True)
-    session=Path(tempfile.mkdtemp(prefix='r26.1-',dir=target))
+    session=Path(tempfile.mkdtemp(prefix='r26.2-',dir=target))
     for name in ('snapshots','live','preview','bridge','bin'):(session/name).mkdir()
     print('COMMIT049_SESSION',session,flush=True)
     report=dict(status='FAILED_OR_INTERRUPTED',training_labels=0,terminal=False,scope='cross_round_commit_known_action',full_state_verified=False,ui_rewind_verified=False,reference_sha256=REFERENCE_SHA)
     proc=None;old={};bp=session/'battle';bridge=session/'bridge'
     try:
         report['binary_sha256']=verify_build(binary.parent)
-        plugin=binary.parent/'AI/libMMAI.so'
-        need(plugin.is_file() and not plugin.is_symlink(),'private MMAI plugin')
-        raw=plugin.read_bytes();sha=N.digest(raw)
-        need((binary.parent/'MMAI.SHA256').read_text().split()==[sha,'AI/libMMAI.so'] and b'MMAI_HISTORY049_MATCH 5 16 round=1 actor=8' in raw,'MMAI identity')
-        report['binary_sha256']['AI/libMMAI.so']=sha
+        facade=binary.parent/'libvcmi.so'
+        need(b'MMAI_HISTORY049_MATCH 5 16 round=1 actor=8' in facade.read_bytes(),'MMAI history hook absent in verified facade')
+        report['mmai_facade_sha256']=report['binary_sha256']['libvcmi.so']
         need(N.digest(archive.read_bytes())==ARCHIVE_SHA,'archive identity')
         data=N.read_archive(archive);plan=N.load(archive)
         prefix=expected_prefix(data['battle/actions.txt'])
