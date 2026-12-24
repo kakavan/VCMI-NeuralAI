@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+BASE="/mnt/games/LinuxGames/vcmi/castle-native039"
+SRC="$BASE/src"
+BUILD="$BASE/build"
+BIN="$BUILD/bin"
+mountpoint -q /mnt/games
+exec 9>"$BASE/native.lock"
+flock -n 9
+if pgrep -x vcmiclient >/dev/null || pgrep -x vcmiserver >/dev/null || pgrep -x vcmiclient-repl >/dev/null; then
+    echo "Close all VCMI sessions first."
+    exit 1
+fi
+test "$(git -C "$SRC" rev-parse HEAD)" = 5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
+python3 -m py_compile "$HERE/patch_dual042.py" "$HERE/dual042.py"
+BACKUP="$(mktemp -d "$BASE/checkpoint-search-r1a-backup-XXXXXXXX")"
+echo "DUAL042_BACKUP $BACKUP"
+sources=(client/Client.cpp AI/MMAI/BAI/v15/castle_native039.h AI/MMAI/BAI/v15/BAI_v15.cpp server/battles/BattleProcessor.cpp)
+test ! -e "$BASE/checkpoint-search-r1a"
+sources+=(lib/battle/BattleInfo.cpp)
+python3 "$HERE/recorder049.py" "$SRC" > "$BACKUP/recorder-files.txt"
+mapfile -t recorders < "$BACKUP/recorder-files.txt"
+for f in "${recorders[@]}"; do
+    found=0
+    for existing in "${sources[@]}"; do
+        if [ "$existing" = "$f" ]; then found=1; break; fi
+    done
+    if [ "$found" = 0 ]; then sources+=("$f"); fi
+done
+outputs=(vcmiclient vcmiserver libvcmi.so)
+for f in "${sources[@]}"; do
+    test -f "$SRC/$f" && test ! -L "$SRC/$f"
+    mkdir -p "$BACKUP/src/$(dirname "$f")"
+    cp -p "$SRC/$f" "$BACKUP/src/$f"
+done
+for f in "${outputs[@]}"; do
+    test -f "$BIN/$f" && test ! -L "$BIN/$f"
+    mkdir -p "$BACKUP/bin/$(dirname "$f")"
+    cp -p --reflink=auto "$BIN/$f" "$BACKUP/bin/$f"
+done
+python3 "$HERE/patch_dual042.py" "$SRC" "$BACKUP/patched"
+python3 "$HERE/capture_search_patch.py" "$SRC" "$BACKUP/patched"
+python3 "$HERE/recorder049.py" "$SRC" --stage "$BACKUP/patched"
+restore() {
+    local rc=$?
+    trap - EXIT
+    for f in "${sources[@]}"; do cp -p "$BACKUP/src/$f" "$SRC/$f"; cmp "$BACKUP/src/$f" "$SRC/$f"; done
+    for f in "${outputs[@]}"; do
+        cp -p --reflink=auto "$BACKUP/bin/$f" "$BIN/$f.restore-$$"
+        mv -T "$BIN/$f.restore-$$" "$BIN/$f"
+        cmp "$BACKUP/bin/$f" "$BIN/$f"
+    done
+    echo "DUAL042_ORIGINAL_RESTORED $BACKUP"
+    exit "$rc"
+}
+trap restore EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+for f in "${sources[@]}"; do cp "$BACKUP/patched/$f" "$SRC/$f"; done
+JOBS="$(nproc)"
+if [ "$JOBS" -gt 20 ]; then JOBS=20; fi
+export NINJA_STATUS='[%f/%t | %p | ETA %E] '
+cmake --build "$BUILD" --target vcmiclient vcmiserver --parallel "$JOBS"
+DEST="$BASE/checkpoint-search-r1a"
+test ! -e "$DEST"
+STAGE="$(mktemp -d "$BASE/checkpoint-search-r1a-stage-XXXXXXXX")"
+mkdir -p "$STAGE/bin/AI"
+for f in "$BIN"/*; do
+    n="$(basename "$f")"
+    case "$n" in AI|vcmiclient|vcmiserver|libvcmi.so) continue;; esac
+    ln -s "$f" "$STAGE/bin/$n"
+done
+if [ -d "$BIN/AI" ]; then
+    for f in "$BIN/AI"/*; do
+        [ -e "$f" ] || continue
+        n="$(basename "$f")"
+        ln -s "$f" "$STAGE/bin/AI/$n"
+    done
+fi
+for f in "${outputs[@]}"; do cp -p --reflink=auto "$BIN/$f" "$STAGE/bin/$f"; done
+# Both executables must resolve the new private facade library.
+for executable in vcmiclient vcmiserver; do
+    LD_LIBRARY_PATH="$STAGE/bin" ldd "$STAGE/bin/$executable" > "$BACKUP/$executable.ldd"
+    grep -F "libvcmi.so => $STAGE/bin/libvcmi.so " "$BACKUP/$executable.ldd"
+done
+nm -D --defined-only -C "$STAGE/bin/libvcmi.so" > "$BACKUP/symbols.txt"
+grep -F 'checkpoint049VerifyShadow(' "$BACKUP/symbols.txt"
+strings "$STAGE/bin/vcmiclient" | grep -Fx VCMI_CHECKPOINT_SEARCH_DIR
+strings "$STAGE/bin/vcmiserver" | grep -Fx VCMI_CHECKPOINT_SEARCH_DIR
+(cd "$STAGE/bin" && sha256sum vcmiclient vcmiserver libvcmi.so > SHA256SUMS)
+mv -T "$STAGE" "$DEST"
+echo "DUAL042_ENGINE_READY $DEST/bin"
