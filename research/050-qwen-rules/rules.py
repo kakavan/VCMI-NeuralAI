@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Steps 4-6: Qwen proposes declarative rules from TRAIN positions; Python judges them.
 
-A rule is data, never code. TEST results are reported but never written to the memory Qwen reads.
+A rule is data, never code. Qwen and its memory see only TRAIN positions on SELECT seeds. Results
+on EVAL seeds and on TEST positions go to the ledger, which Qwen never reads.
 """
 import argparse
 import json
@@ -11,7 +12,8 @@ import numpy as np
 import common as C
 import qwen as Q
 from common import require
-from compare import complete, score
+import outcomes as O
+from compare import score
 
 OPS = {'<=': lambda a, b: a <= b, '>=': lambda a, b: a >= b, '==': lambda a, b: abs(a - b) < 1e-9}
 FEATURES = tuple(C.ACTION_FEATURES)
@@ -79,21 +81,28 @@ def apply(rule, context, actions, order):
     return max(matches, key=lambda a: sign * actions[str(a)]['features'][rule['prefer']])
 
 
-def judge(rule, positions, table):
-    groups, applied, changed, better, worse = {}, 0, 0, 0, 0
+def judge(rule, positions, table, block):
+    """One rule on one seed block. Positions without enough finished seeds are left out."""
+    groups, applied, changed, skipped = {}, 0, 0, 0
+    count = {'better': 0, 'worse': 0, 'stable_better': 0, 'stable_worse': 0}
     for p in positions:
+        entry = table[p['id']]
+        if not O.complete(entry, block):
+            skipped += 1
+            continue
         action = apply(rule, p['context'], p['actions'], [p['baseline']] + p['alternatives'])
         if action is None:
             continue
         applied += 1
-        s = score(p, table[p['id']], action)
+        s = score(p, entry, action, block)
         groups.setdefault(p['battle'], []).append(s['gain'])
         if action != p['baseline']:
             changed += 1
-            better += s['improved']
-            base, o = table[p['id']][str(p['baseline'])], table[p['id']][str(action)]
-            worse += C.better((base['enemy'], base['own']), (o['enemy'], o['own']))
-    result = {'applied': applied, 'changed': changed, 'better': int(better), 'worse': int(worse)}
+            count['better'] += int(s['improved'])
+            count['worse'] += int(C.better(O.mean(entry, block, p['baseline']), O.mean(entry, block, action)))
+            count['stable_better'] += int(s['stable_better'])
+            count['stable_worse'] += int(s['stable_worse'])
+    result = {'applied': applied, 'changed': changed, 'skipped': skipped, **count}
     if not applied:
         return dict(result, mean_gain_pp=None, ci95=None, verdict='NOT_APPLICABLE')
     mean, ci = C.interval(groups)
@@ -104,29 +113,39 @@ def judge(rule, positions, table):
 
 
 def lessons(positions, table, limit=24):
-    """What Qwen sees: TRAIN positions only, best verified alternative against the recorded choice."""
-    examples, deltas = [], {}
+    """What Qwen sees: TRAIN positions, SELECT seeds only; reliable successes and failures."""
+    examples, deltas = [], {'positive': {}, 'negative': {}}
+    positions = [p for p in positions if O.complete(table[p['id']], 'select')]
     for p in positions:
         require(p['split'] == 'train', 'test position offered to rule synthesis')
-        outcomes = table[p['id']]
-        base = outcomes[str(p['baseline'])]
-        best = max(p['alternatives'], key=lambda a: (outcomes[str(a)]['enemy'], -outcomes[str(a)]['own'], -a))
-        o = outcomes[str(best)]
-        found = C.better((o['enemy'], o['own']), (base['enemy'], base['own']))
-        if found:
-            for k in FEATURES:
-                deltas.setdefault(k, []).append(p['actions'][str(best)]['features'][k]
-                                                - p['actions'][str(p['baseline'])]['features'][k])
+        entry, base = table[p['id']], p['baseline']
+        stats = {a: O.paired(entry, 'select', a, base) for a in p['alternatives']}
         compact = lambda a: {'type': p['actions'][str(a)]['type'],
                              **{k: round(v, 2) for k, v in p['actions'][str(a)]['features'].items() if round(v, 2)}}
-        examples.append((abs(o['enemy'] - base['enemy']),
-                         {'context': p['context'], 'recorded': compact(p['baseline']), 'alternative': compact(best),
-                          'enemy_loss_change_pp': round(o['enemy'] - base['enemy'], 1),
-                          'alternative_was_better': found}))
-    examples.sort(key=lambda x: -x[0])
+        for a, s in stats.items():
+            if s['verdict'] in deltas:
+                for k in FEATURES:
+                    deltas[s['verdict']].setdefault(k, []).append(
+                        p['actions'][str(a)]['features'][k] - p['actions'][str(base)]['features'][k])
+        ranked = sorted(stats, key=lambda a: (stats[a]['gain'], -stats[a]['own_change'], -a))
+        for a in dict.fromkeys([ranked[-1], ranked[0]]):  # the best and the worst alternative
+            s = stats[a]
+            examples.append((s['verdict'] != 'unclear', abs(s['gain']),
+                             {'context': p['context'], 'recorded': compact(base), 'alternative': compact(a),
+                              'enemy_loss_change_pp': round(s['gain'], 1), 'own_loss_change_pp': round(s['own_change'], 1),
+                              'seeds': s['seeds'], 'better_share': round(s['better_share'], 2),
+                              'worse_share': round(s['worse_share'], 2), 'evidence': s['verdict']}))
+    examples.sort(key=lambda x: (not x[0], -x[1]))
+    # Half successes, half failures where both exist, so the failures are not crowded out.
+    good = [e for _, _, e in examples if e['enemy_loss_change_pp'] > 0]
+    bad = [e for _, _, e in examples if e['enemy_loss_change_pp'] <= 0]
+    half = limit // 2
+    picked = good[:max(half, limit - len(bad))] + bad[:max(half, limit - len(good))]
+    average = lambda d: {k: round(float(np.mean(v)), 3) for k, v in d.items()}
     return {'positions': len(positions),
-            'mean_feature_change_when_better': {k: round(float(np.mean(v)), 3) for k, v in deltas.items()},
-            'examples': [e for _, e in examples[:limit]]}
+            'mean_feature_change_when_reliably_better': average(deltas['positive']),
+            'mean_feature_change_when_reliably_worse': average(deltas['negative']),
+            'examples': picked[:limit]}
 
 
 def read_memory(path, limit=30):
@@ -136,7 +155,7 @@ def read_memory(path, limit=30):
     latest = {}
     for line in path.read_text().splitlines():
         entry = json.loads(line)
-        require(entry['split'] == 'train', 'memory must hold train evidence only')
+        require(entry['split'] == 'train' and entry['block'] == 'select', 'memory must hold train/select evidence only')
         old = latest.get(entry['rule_id'], {'confirmed': set(), 'refuted': set()})
         # One position set (run) counts once, however often the rule is proposed on it.
         seen = {k: set(old[k]) for k in ('confirmed', 'refuted')}
@@ -168,11 +187,12 @@ def main():
     out = C.out_dir(a.root, a.run)
     positions = C.load(out / 'positions.json')
     table = C.load(out / 'table.json')
-    used = [x for x in positions if complete(x, table)]
+    used = [x for x in positions if x['id'] in table]
     train = [x for x in used if x['split'] == 'train']
     test = [x for x in used if x['split'] == 'test']
     require(train and test, 'need both splits')
-    memory = out.parent / 'memory.jsonl'  # shared by all runs, append only
+    memory = out.parent / 'memory.jsonl'  # shared by all runs, append only; Qwen reads this
+    ledger = out.parent / 'ledger.jsonl'  # every result, positive or negative; Qwen never reads it
     path = out / f'rules-round{a.round}.json'
     require(not path.exists(), 'round already recorded')
     if a.rules_file:
@@ -186,22 +206,26 @@ def main():
             C.dump(out / f'rules-round{a.round}-failed.json', record)
             raise SystemExit('Qwen gave no valid JSON, see rules-round*-failed.json')
         proposed = answer['rules']
-    results, lines = [], []
+    results, lines, full = [], [], []
     for rule in proposed:
         try:
             validate(rule)
         except ValueError as e:
             results.append({'rule': rule, 'rejected': str(e)})
+            full.append({'run': a.run, 'round': a.round, 'rule': rule, 'rejected': str(e)})
             continue
-        on_train, on_test = judge(rule, train, table), judge(rule, test, table)
-        results.append({'rule_id': rule_id(rule), 'rule': rule, 'train': on_train, 'test': on_test})
-        lines.append(json.dumps({'run': a.run, 'round': a.round, 'split': 'train', 'rule_id': rule_id(rule),
-                                 'rule': rule, 'result': on_train}, sort_keys=True))
-        print('RULE', rule['name'], 'train', on_train['verdict'], on_train['mean_gain_pp'],
-              'test', on_test['verdict'], on_test['mean_gain_pp'], flush=True)
+        judged = {'train_select': judge(rule, train, table, 'select'), 'train_eval': judge(rule, train, table, 'eval'),
+                  'test_eval': judge(rule, test, table, 'eval')}
+        results.append({'rule_id': rule_id(rule), 'rule': rule, **judged})
+        base = {'run': a.run, 'round': a.round, 'rule_id': rule_id(rule), 'rule': rule}
+        lines.append(dict(base, split='train', block='select', result=judged['train_select']))
+        full.append(dict(base, **judged))
+        print('RULE', rule['name'], *[f"{k} {v['verdict']} {v['mean_gain_pp']}" for k, v in judged.items()],
+              flush=True)
     C.dump(path, {'round': a.round, 'model': record, 'rules': results})
-    with memory.open('a') as f:
-        f.writelines(line + '\n' for line in lines)
+    for target, entries in ((memory, lines), (ledger, full)):
+        with target.open('a') as f:
+            f.writelines(json.dumps(e, sort_keys=True) + '\n' for e in entries)
     print('REPORT', path)
 
 

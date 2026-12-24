@@ -7,7 +7,7 @@ from pathlib import Path
 import common as C
 import castle_publish009 as pub
 
-NAMES = ('positions.json', 'table.json', 'compare.json', 'engine-cost.json', 'select-*.json',
+NAMES = ('positions.json', 'reseed-check.json', 'table.json', 'compare.json', 'engine-cost.json', 'select-*.json',
          'rules-round*.json', 'confirm-*/report.json', 'bench-*.json')
 
 
@@ -29,11 +29,12 @@ def main():
     a = p.parse_args()
     out = C.out_dir(a.root, a.run)
     pub.PREFIX = 'research/qwen050'
-    memory = out.parent / 'memory.jsonl'
-    if memory.exists():
-        raw = memory.read_bytes()
-        remote = f'{pub.PREFIX}/{a.run}/memory-{pub.digest(raw)[:8]}.jsonl'
-        print('PUBLISHED', pub.publish(C.HERE, remote, raw), remote, flush=True)
+    for name in ('memory', 'ledger'):
+        source = out.parent / f'{name}.jsonl'
+        if source.exists():
+            raw = source.read_bytes().replace(str(a.root.resolve()).encode(), b'$ROOT')
+            remote = f'{pub.PREFIX}/{a.run}/{name}-{pub.digest(raw)[:8]}.jsonl'
+            print('PUBLISHED', pub.publish(C.HERE, remote, raw), remote, flush=True)
     for pattern in NAMES:
         for path in sorted(out.glob(pattern)):
             content = scrub(C.load(path), a.root.resolve())

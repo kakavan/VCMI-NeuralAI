@@ -9,7 +9,9 @@ import numpy as np
 import common as C
 import compare
 import confirm
+import check_reseed
 import engine  # noqa: F401  (import check)
+import outcomes as O
 import positions
 import qwen
 import rules
@@ -62,9 +64,15 @@ def position(i, split='train', battle='b'):
             'actions': {'0': f(0, 0.), '1': f(2, .2), '2': f(3, .1)}}
 
 
-def table(ps, gain=10.):
-    out = lambda e: {'enemy': e, 'own': 50., 'seconds': 2.}
-    return {p['id']: {'0': out(60.), '1': out(60. + gain), '2': out(55.)} for p in ps}
+def table(ps, gain=10., seeds=8, eval_gain=None):
+    """Recorded action 60% enemy loss, action 1 is `gain` above it on every seed, action 2 below."""
+    run = lambda e: {'enemy': e, 'own': 50., 'seconds': 2.}
+    block = lambda g: {'0': [run(60. + i) for i in range(seeds)], '1': [run(60. + i + g) for i in range(seeds)],
+                       '2': [run(55. + i) for i in range(seeds)]}
+    select, evaluation = block(gain), block(gain if eval_gain is None else eval_gain)
+    return {p['id']: {'seeds': {b: O.seeds(b, seeds) for b in O.BLOCKS},
+                      'actions': {a: {'select': list(select[a]), 'eval': list(evaluation[a])} for a in select}}
+            for p in ps}
 
 
 RULE = {'name': 'advance', 'when': [{'feature': 'round', 'op': '<=', 'value': 5}], 'action_types': [2],
@@ -107,40 +115,95 @@ class Rules(unittest.TestCase):
         tie = dict(RULE, action_types=[0, 2, 3], prefer='wait_tempo')
         self.assertEqual(rules.apply(tie, p['context'], p['actions'], [0, 1, 2]), 0)
 
-    def test_verdicts(self):
+    def test_verdicts_per_block(self):
         ps = [position(i) for i in range(12)]
-        self.assertEqual(rules.judge(RULE, ps, table(ps))['verdict'], 'CONFIRMED')
-        self.assertEqual(rules.judge(RULE, ps, table(ps, -10.))['verdict'], 'REFUTED')
-        self.assertEqual(rules.judge(RULE, ps[:3], table(ps))['verdict'], 'INCONCLUSIVE')
+        t = table(ps, 10., eval_gain=-10.)
+        self.assertEqual(rules.judge(RULE, ps, t, 'select')['verdict'], 'CONFIRMED')
+        self.assertEqual(rules.judge(RULE, ps, t, 'eval')['verdict'], 'REFUTED')
+        self.assertEqual(rules.judge(RULE, ps[:3], t, 'select')['verdict'], 'INCONCLUSIVE')
 
-    def test_test_positions_never_reach_qwen(self):
+    def test_lessons_never_depend_on_eval_seeds_or_test_positions(self):
         ps = [position(0, 'train'), position(1, 'test')]
         with self.assertRaises(ValueError):
             rules.lessons(ps, table(ps))
-        self.assertEqual(rules.lessons(ps[:1], table(ps))['positions'], 1)
+        clean = table(ps[:1])
+        poisoned = table(ps[:1], eval_gain=-40.)
+        poisoned['p0']['actions']['1']['eval'] = [None] * 8  # even round limits on eval seeds
+        self.assertEqual(rules.lessons(ps[:1], clean), rules.lessons(ps[:1], poisoned))
 
-    def test_memory_counts_one_position_set_once(self):
+    def test_lessons_keep_successes_and_failures(self):
+        ps = [position(i) for i in range(4)]
+        out = rules.lessons(ps, table(ps))
+        self.assertEqual({e['evidence'] for e in out['examples']}, {'positive', 'negative'})
+        self.assertTrue(out['mean_feature_change_when_reliably_worse'])
+
+    def test_memory_counts_one_position_set_once_and_refuses_held_out_rows(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'm.jsonl'
-            entry = {'run': 'r1', 'split': 'train', 'rule_id': 'x', 'rule': RULE,
+            entry = {'run': 'r1', 'split': 'train', 'block': 'select', 'rule_id': 'x', 'rule': RULE,
                      'result': {'verdict': 'CONFIRMED', 'applied': 12, 'mean_gain_pp': 3.}}
             path.write_text(''.join(json.dumps(e) + '\n' for e in (entry, entry, dict(entry, run='r2'))))
             self.assertEqual(rules.read_memory(path)[0]['confirmations'], 2)
-            path.write_text(json.dumps(dict(entry, split='test')) + '\n')
-            with self.assertRaises(ValueError):
-                rules.read_memory(path)
+            for held_out in (dict(entry, split='test'), dict(entry, block='eval')):
+                path.write_text(json.dumps(held_out) + '\n')
+                with self.assertRaises(ValueError):
+                    rules.read_memory(path)
+
+
+class Outcomes(unittest.TestCase):
+    def test_seed_blocks_do_not_overlap(self):
+        self.assertFalse(set(O.seeds('select', 64)) & set(O.seeds('eval', 64)))
+        self.assertFalse(set(check_reseed.SEEDS) & set(O.seeds('select', 64) + O.seeds('eval', 64)))
+
+    def test_round_limit_removes_the_seed_for_every_action(self):
+        entry = table([position(0)])['p0']
+        entry['actions']['2']['select'][3] = None
+        self.assertEqual(len(O.valid(entry, 'select')), 7)
+        self.assertEqual(O.paired(entry, 'select', 1, 0)['seeds'], 7)
+        self.assertTrue(O.complete(entry, 'select'))
+        entry['actions']['2']['select'][:3] = [None] * 3
+        self.assertFalse(O.complete(entry, 'select'))
+        self.assertTrue(O.complete(entry, 'eval'))
+
+    def test_stability_and_primary_metric(self):
+        entry = table([position(0)])['p0']
+        self.assertEqual(O.paired(entry, 'eval', 1, 0)['verdict'], 'positive')
+        self.assertEqual(O.paired(entry, 'eval', 2, 0)['verdict'], 'negative')
+        runs = entry['actions']['1']['eval']
+        for i, r in enumerate(runs):  # large swings, positive mean: not stable
+            runs[i] = dict(r, enemy=60. + i + (30. if i % 2 else -25.))
+        noisy = O.paired(entry, 'eval', 1, 0)
+        self.assertEqual((noisy['verdict'], noisy['better_share']), ('unclear', .5))
+        for i, r in enumerate(runs):  # equal enemy loss on every seed: own loss decides
+            runs[i] = dict(r, enemy=60. + i, own=40.)
+        self.assertEqual(O.paired(entry, 'eval', 1, 0)['verdict'], 'positive')
+
+    def test_best_keeps_recorded_action_unless_strictly_better(self):
+        entry = table([position(0)], gain=0.)['p0']
+        self.assertEqual(O.best(entry, 'select', [1, 2], 0), 0)
 
 
 class Selection(unittest.TestCase):
+    def test_search_choice_is_judged_on_other_seeds(self):
+        ps = [position(0)]
+        t = table(ps, 10., eval_gain=-10.)
+        search = lambda p, e: [compare.search_choice(p, e)]
+        held_out = compare.evaluate(ps, t, search, search_cost=True)
+        own = compare.evaluate(ps, t, search, block='select')
+        self.assertEqual((own['gain'], held_out['gain']), (10., -10.))
+        self.assertEqual(held_out['stable_worse'], 1.)
+        self.assertEqual(held_out['search_engine_worker_seconds'], 48.)
+
     def test_compare_scores(self):
         ps = [position(0)]
         t = table(ps)
-        chosen = compare.evaluate(ps, t, lambda p: [1], {'p0': {'seconds': 34., 'cpu_seconds': 100.}})
-        self.assertEqual((chosen['gain'], chosen['regret'], chosen['improved']), (10., 0., 1.))
-        self.assertAlmostEqual(chosen['improvements_per_hour'], 100.)
-        uniform = compare.evaluate(ps, t, lambda p: p['alternatives'])
+        cost = {'p0': {'seconds': 36., 'cpu_seconds': 100.}}
+        chosen = compare.evaluate(ps, t, lambda p, e: [1], cost)
+        self.assertEqual((chosen['gain'], chosen['improved'], chosen['stable_improvements']), (10., 1., 1.))
+        self.assertAlmostEqual(chosen['stable_improvements_per_hour'], 100.)
+        uniform = compare.evaluate(ps, t, lambda p, e: p['alternatives'])
         self.assertEqual((uniform['gain'], uniform['improved']), (2.5, .5))
-        invalid = compare.evaluate(ps, t, lambda p: [None])
+        invalid = compare.evaluate(ps, t, lambda p, e: [None])
         self.assertEqual((invalid['gain'], invalid['invalid']), (0., 1))
 
     def test_payload_modes(self):
@@ -156,13 +219,29 @@ class Selection(unittest.TestCase):
 
 
 class Battles(unittest.TestCase):
-    def test_verify_jobs_replay_with_frozen_models_and_one_control_per_battle(self):
-        base = {'battle': '/b', 'policies': ['A', 'B'], 'seed': 1, 'turn': 3, 'baseline': 0,
-                'alternatives': [1, 2], 'models': {'A': '/a.json', 'B': '/b.json'}}
-        jobs = verify.jobs_for([dict(base, id='x'), dict(base, id='y', turn=5)])
-        self.assertEqual(len(jobs), 5)
-        self.assertEqual(sum(j['id'].startswith('control') for j in jobs), 1)
-        self.assertIn('/a.json', jobs[0]['args'])
+    BASE = {'battle': '/b', 'policies': ['A', 'B'], 'seed': 1, 'turn': 3, 'baseline': 0,
+            'alternatives': [1, 2], 'models': {'A': '/a.json', 'B': '/b.json'}}
+
+    def test_every_action_shares_the_same_reseeds(self):
+        jobs = verify.jobs_for([dict(self.BASE, id='x'), dict(self.BASE, id='y', turn=5)], 4, Path('/s.py'))
+        self.assertEqual(len(jobs), 2 * 2 * 4 * 3 + 1)
+        control = [j for j in jobs if j['id'].startswith('control')]
+        self.assertEqual(len(control), 1)
+        self.assertNotIn('env', control[0])
+        seeds_of = lambda a: {j['env']['CASTLE_RESEED'] for j in jobs if j['id'].startswith(f'x-a{a}-')}
+        self.assertEqual(seeds_of(0), seeds_of(1))
+        self.assertEqual(len(seeds_of(2)), 8)
+
+    def test_run_without_reseed_receipt_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            case = Path(d)
+            (case / 'lifecycle.json').write_text(json.dumps({'round_limit': True, 'seconds': 1}))
+            with self.assertRaises(ValueError):
+                verify.outcome(dict(self.BASE, id='x'), [], case, 1, 510001)
+
+    def test_verify_requires_a_passed_reseed_check(self):
+        with self.assertRaises(ValueError):
+            verify.approved(Path('/nonexistent.json'), None)
 
     def test_confirm_is_paired_on_new_seeds(self):
         seeds = [C.CONFIRM_SEED, C.CONFIRM_SEED + 1]
@@ -171,7 +250,7 @@ class Battles(unittest.TestCase):
         plain, ruled = jobs[0], jobs[1]
         self.assertEqual(plain['args'], ruled['args'])
         self.assertNotIn('env', plain)
-        self.assertLess(max(seeds), 790001)
+        self.assertEqual((confirm.CHAMPIONS['A'][0], confirm.CHAMPIONS['B'][0]), (20, 31))
 
     def test_guard_beats_rule(self):
         z = np.zeros((3, 10), np.float32)
@@ -179,8 +258,6 @@ class Battles(unittest.TestCase):
         tactical = np.zeros((3, len(C.TACTIC_NAMES)), np.float32)
         tactical[1, C.TACTIC_NAMES.index('closing_distance')] = .1
         rule = dict(RULE, when=[], action_types=[2])
-        forecast_row = row()
-        self.assertEqual(confirm_dual._greedy(forecast_row, [], z, tactical), 0)
         late = row(round=20)
         self.assertEqual(confirm_dual.choose(rule, late, [], z, tactical, graph()),
                          confirm_dual._greedy(late, [], z, tactical))

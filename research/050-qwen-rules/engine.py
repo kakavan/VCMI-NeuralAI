@@ -1,8 +1,10 @@
 """Run sandboxed VCMI battles in parallel, with the same guards as the exam."""
+import os
 import queue
 import resource
 import shutil
 import subprocess
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,12 +41,17 @@ class Engine:
         for path, ref in ((self.gym, '9cdfe841ba9aa6f72a9508ec0c2eafff97efd99b'), (vc, KNOWLEDGE['source_commit'])):
             require(subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip() == ref,
                     'source pin')
-        require(digest(self.binpath / 'libmlclient.so') ==
-                '9cfc966e21b7e8dff29b4258f2fc178bb28dd8b278575cbdaa170fc30dceba93', 'engine pin')
+        # A reseed-capable build has another hash: name it explicitly, check_reseed.py then records it.
+        pin = os.environ.get('QWEN050_LIBMLCLIENT_SHA', '9cfc966e21b7e8dff29b4258f2fc178bb28dd8b278575cbdaa170fc30dceba93')
+        require(digest(self.binpath / 'libmlclient.so') == pin, 'engine pin')
         self.source = self.gym / 'maps/gym/ml-mini.vmap'
         require(digest(self.source) == BASE_SHA, 'base map')
         self.bwrap = shutil.which('bwrap')
         require(self.bwrap is not None, 'bubblewrap missing')
+
+    def binaries(self):
+        return {str(p.relative_to(self.binpath)): C.T.digest(p)
+                for p in sorted(self.binpath.rglob('*.so*')) if p.is_file() and 'data' not in p.parts[-3:-1]}
 
     def run(self, jobs):
         """jobs: {id, script, args, env}. Finished jobs (lifecycle.json) are not repeated."""
@@ -78,6 +85,8 @@ class Engine:
         started = time.monotonic()
         usage = resource.getrusage(resource.RUSAGE_CHILDREN)
         failed = []
+        finished = [len(jobs) - len(todo)]  # counted, not rescanned: runs have thousands of jobs
+        counting = threading.Lock()
 
         def play(job):
             slot = free.get()
@@ -88,6 +97,8 @@ class Engine:
                 case.mkdir()
                 env = F.env_for(case, self.binpath, self.gym)
                 env['PYTHONPATH'] = str(self.P.AUDIT) + ':' + env.get('PYTHONPATH', '')
+                for name in ('CASTLE_RESEED', 'CASTLE_RESEED_TURN'):
+                    env.pop(name, None)  # only the job decides, never the caller's shell
                 env.update(job.get('env', {}))
                 cmd = F.command(self.bwrap, self.data, slot, case,
                                 [str(self.python), '-u', job['script'], '--out', str(case / 'battle'), *job['args']])
@@ -104,8 +115,10 @@ class Engine:
                     return
                 C.dump(case / 'lifecycle.json', {'job': C.digest_json(job), 'round_limit': limited,
                                                  'seconds': time.monotonic() - t})
-                print('ENGINE_BATTLE', job['id'], sum(map(done, jobs)), '/', len(jobs),
-                      'min', round((time.monotonic() - started) / 60, 1), flush=True)
+                with counting:
+                    finished[0] += 1
+                    print('ENGINE_BATTLE', job['id'], finished[0], '/', len(jobs),
+                          'min', round((time.monotonic() - started) / 60, 1), flush=True)
             finally:
                 free.put(slot)
 
