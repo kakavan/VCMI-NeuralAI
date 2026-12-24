@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "version": "R30.2",
+  "status": "CONFIRMED_INTERACTIVE_B13",
+  "source_commit": "be2e5c1d083bd64960b14426db1858fd54e6951e",
+  "upstream_engine": "5f7a0bcededbbf955621cc11ca6fbaba3aeb191c",
+  "archive": {
+    "name": "checkpoint049-r30.2-20261224-223732-89009.tar.gz",
+    "bytes": 229506,
+    "sha256": "c8c4c5f6f68faa700c548d9c05b91bfae3a2921e2bb42e258cbe02a88bb09ab2",
+    "manifest_sha256": "d3a9dfb38f5b578268805eba5f6ab01369cbdb0bb9f29cce34fb8612b6b8594e",
+    "verified_payloads": 673,
+    "exit_code": 0
+  },
+  "session": "r30.2-vyr1qrj2",
+  "report_sha256": "9c8cdac5dd6b603ad2681f77ed6c789474670e9c32ab91615b7c606ed79cbe42",
+  "binary_sha256": {
+    "vcmiclient": "b85c6d1c0e9370bbe7386bfe00bd63a1afce08064e078921e8134c38f68a8783",
+    "vcmiserver": "8bded5388f03910e396161cb4bdca8f9c92d548a2e26ff4838b3cb1b21ef4bd6",
+    "libvcmi.so": "d9c129e75c0a0a055a247135b4cb9f964693de3695861f1fac6b8ed52d6f8d31"
+  },
+  "model_sha256": "0c471bc85ff9c0cbac2c7ac62a34c478faf4d49885fe05aef1feb03d8f2db1bd",
+  "tests": 9,
+  "compiled": 79,
+  "raw_actions": 104,
+  "accepted_actions": 104,
+  "human_roots": 62,
+  "client_server_selection_receipts": 62,
+  "preview_transitions": 13,
+  "committed_rewinds": 7,
+  "cross_round_rewinds": 2,
+  "rewinds": [
+    [
+      2,
+      1,
+      6,
+      3,
+      1
+    ],
+    [
+      3,
+      1,
+      6,
+      3,
+      1
+    ],
+    [
+      11,
+      8,
+      3,
+      16,
+      11
+    ],
+    [
+      14,
+      8,
+      3,
+      16,
+      11
+    ],
+    [
+      20,
+      19,
+      6,
+      21,
+      19
+    ],
+    [
+      21,
+      18,
+      6,
+      21,
+      17
+    ],
+    [
+      28,
+      26,
+      3,
+      31,
+      27
+    ]
+  ],
+  "rewind_columns": [
+    "current_root",
+    "selected_root",
+    "actor",
+    "current_branch_step",
+    "selected_branch_step"
+  ],
+  "mma_restores": 7,
+  "raw_ai_decisions": 42,
+  "branch_ai_decisions": 31,
+  "branch_human_actions": 49,
+  "branch_actions": 80,
+  "abandoned_actions": 24,
+  "branch_sha256": "4daa183aa19660db887062b65001dbd771e7c8d633fba8ebf3f34536269619bb",
+  "raw_sha256": "d06a06bdc99af5df0e14b70a5b4489e8c7d92481516f79999c0c77e02b8c395a",
+  "terminal": {
+    "winner": 0,
+    "initial_value": 153665,
+    "remaining_value": [
+      81526,
+      0
+    ],
+    "loss_pct": [
+      46.945628477532296,
+      100
+    ],
+    "final_counts": [
+      [
+        94,
+        0,
+        8,
+        27,
+        6,
+        7,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "training_labels": 0,
+  "limitations": [
+    "One completed real human battle, B13 fixed Castle mirror, ordinary unit actions only; not general certification.",
+    "Raw binary checkpoints and full AI graphs excluded from compact archive; restoration receipts verified, raw serialized state not independently audited.",
+    "No cross-process resume or simulation speedup measured.",
+    "Nonfatal spell-description and model configuration warnings remain."
+  ]
+}
