@@ -62,19 +62,41 @@ for f in "${sources[@]}"; do cp "$BACKUP/patched/$f" "$SRC/$f"; done
 # object code against a facade without R30.2 symbols. Invalidate those objects
 # through source timestamps, including the headers that alter dependent objects.
 rebuild_sources=(client/CPlayerInterface.cpp client/GameEngine.cpp client/gui/EventDispatcher.cpp client/battle/BattleInterface.cpp client/battle/BattleStacksController.cpp client/battle/BattleStacksController.h lib/battle/BattleInfo.h clientsdl2/render/ScreenHandler.cpp)
-for f in "sources[@]" "rebuild_sources[@]"; do
-    test -f "$SRC/$f" && test ! -L "$SRC/$f"
+for f in "${sources[@]}" "${rebuild_sources[@]}"; do
+    test -f "$SRC/$f"
+    test ! -L "$SRC/$f"
 done
 if grep -E 'VCMI_INTERACTIVE049_DIR|checkpoint049MMAIRoot|checkpoint049CaptureBonusLists|checkpoint049ApplyViewRound' "$SRC/client/CPlayerInterface.cpp"; then
     echo "ERROR: source itself still contains trainer hooks; refusing build."
     exit 1
 fi
 echo "CHECKPOINT_SEARCH_INVALIDATE_PREVIOUS_TRAINER_OBJECTS"
-for f in "rebuild_sources[@]"; do touch "$SRC/$f"; done
+for f in "${rebuild_sources[@]}"; do
+    touch "$SRC/$f"
+    echo "CHECKPOINT_SEARCH_INVALIDATED $f"
+done
 
 JOBS="$(nproc)"
 if [ "$JOBS" -gt 20 ]; then JOBS=20; fi
 export NINJA_STATUS='[%f/%t | %p | ETA %E] '
+# Force the exact object named by the two failed linker diagnostics to be
+# rebuilt, rather than relying solely on source mtimes. Preserve the old object.
+OBJ="client/CMakeFiles/vcmiclientcommon.dir/CPlayerInterface.cpp.o"
+ninja -C "$BUILD" -t query "$OBJ" > "$BACKUP/client-object-query.txt"
+if [ -e "$BUILD/$OBJ" ]; then
+    test -f "$BUILD/$OBJ"
+    test ! -L "$BUILD/$OBJ"
+    mv -T "$BUILD/$OBJ" "$BACKUP/CPlayerInterface.cpp.o.previous"
+fi
+test ! -e "$BUILD/$OBJ"
+echo "CHECKPOINT_SEARCH_REBUILD_CLIENT_OBJECT $OBJ"
+ninja -C "$BUILD" -j "$JOBS" "$OBJ"
+test -s "$BUILD/$OBJ"
+nm -C -u "$BUILD/$OBJ" > "$BACKUP/client-object-undefined.txt"
+if grep -E "checkpoint049CaptureBonusLists|checkpoint049ApplyViewRound|checkpoint049MMAIRoot" "$BACKUP/client-object-undefined.txt"; then
+    echo "ERROR: recompiled client object still depends on trainer-only symbols"; exit 1
+fi
+echo "CHECKPOINT_SEARCH_CLIENT_OBJECT_CLEAN"
 cmake --build "$BUILD" --target vcmiclient vcmiserver --parallel "$JOBS"
 DEST="$BASE/checkpoint-search-r1a"
 test ! -e "$DEST"
