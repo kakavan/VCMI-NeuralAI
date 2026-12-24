@@ -36,7 +36,7 @@ trap collect EXIT
         (cd "$DEST" && sha256sum -c SHA256SUMS)
     else
         STAGE="$(mktemp -d "$REMOTE/programs/.checkpoint-search-r1a-transfer-XXXXXXXX")"
-        rsync -a --info=progress2 "$BIN/vcmiclient" "$BIN/vcmiserver" "$BIN/libvcmi.so" "$BIN/SHA256SUMS" "$STAGE/"
+        rsync -a --no-owner --no-group --info=progress2 "$BIN/vcmiclient" "$BIN/vcmiserver" "$BIN/libvcmi.so" "$BIN/SHA256SUMS" "$STAGE/"
         (cd "$STAGE" && sha256sum -c SHA256SUMS)
         mv -T --no-clobber "$STAGE" "$DEST"
         test ! -e "$STAGE"
