@@ -15,6 +15,7 @@ class Tests(unittest.TestCase):
         self.assertNotIn('first.reset()',out)
         self.assertNotIn('expected marksmen death boundary',out)
         self.assertIn('verify(current);',out)
+        self.assertIn('cursor != 19 || !visitedOlder',out)
         with self.assertRaises(ValueError):patch_client(out)
         self.assertIn('requested > 64',patch_engine('requested > 2'))
         dispatcher='#include "StdInc.h"\n'+DISPATCH+'\n}\n'+'\n'.join(x+'\n{\n}' for x in BLOCKED)

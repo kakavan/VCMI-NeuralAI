@@ -26,6 +26,7 @@ LOOP=r'''
 				const bool manual = std::getenv("VCMI_SCRUB049_MANUAL") != nullptr;
 				const std::vector<unsigned> route{18,5,1,12,8,19};
 				unsigned cursor = 19, serial = 0;
+				bool visitedOlder = false;
 				std::string visits;
 				try
 				{
@@ -66,9 +67,10 @@ LOOP=r'''
 						visits += std::to_string(serial)+" "+std::to_string(cursor)+" "+std::to_string(next)+"\n";
 						write("visits.txt",visits);
 						cursor = next;
+						visitedOlder = visitedOlder || cursor < 19;
 						logGlobal->info("SCRUB049_POSITION %d / 19",static_cast<int>(cursor));
 					}
-					while(manual ? (cursor != 19 || serial < 2) : serial < route.size());
+					while(manual ? (cursor != 19 || !visitedOlder) : serial < route.size());
 					verify(current);
 					battleInt->stackActivated(stack);
 					verify(current);
