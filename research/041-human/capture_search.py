@@ -64,6 +64,7 @@ def main():
     p.add_argument('--workers',type=int,default=4);a=p.parse_args()
     if a.slot:worker(a);return 0
     need(1<=a.workers<=8,'worker range')
+    need(shutil.which('bwrap'),'bwrap missing')
     report=dict(status='FAILED_OR_INTERRUPTED',rows=[],training_labels=0,full_terminal_checkpoint_verified=False,scope='isolated one-action native restore; full prefix replay still used')
     a.run.mkdir(parents=True,exist_ok=False)
     def save():atomic(a.run/'report.json',encoded(report))
@@ -90,6 +91,8 @@ def main():
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             for off in range(0,len(work),a.workers):
                 need(shutil.disk_usage(a.run).free>=100*1024**3,'disk reserve')
+                available=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))
+                need(available>=16*1024**2,'available RAM reserve (16 GiB)')
                 need(not (a.run.parent/'STOP').exists(),'STOP requested')
                 with ThreadPoolExecutor(max_workers=a.workers) as pool:
                     for f in as_completed([pool.submit(launch,x) for x in work[off:off+a.workers]]):

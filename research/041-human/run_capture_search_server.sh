@@ -43,6 +43,13 @@ collect() {
 trap collect EXIT
 (
     set -euo pipefail
+    echo "===== SERVER MEMORY AND STORAGE ====="
+    free -h
+    df -h "$ROOT"
+    df -i "$ROOT"
+    ps -eo pid,comm,rss,%mem,%cpu --sort=-rss | head -n 16 || true
+    available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+    test "$available_kib" -ge $((16*1024*1024)) || { echo "Insufficient available RAM for four workers (16 GiB conservative minimum)"; exit 1; }
     "$PY" -m py_compile "$HERE/capture_search.py"
     "$PY" "$HERE/test_capture_search_patch.py" -v
     (cd "$NEW" && sha256sum -c SHA256SUMS)
