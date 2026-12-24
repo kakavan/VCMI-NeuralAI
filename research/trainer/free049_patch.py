@@ -30,7 +30,20 @@ def patch_server(s):
     new='(checkpoint049.filename() == "4" || (!std::getenv("VCMI_FREE049_DIR") && checkpoint049.filename() == "5"))'
     if s.count(old)!=2:raise ValueError('free action capture anchors')
     # R19 step4 verified; step5 and later may be arbitrary, including lethal actions.
-    return s.replace(old,new)
+    s=s.replace(old,new)
+    anchor="\tresultProcessor->setBattleResult(battle, resultType, victoriusSide);"
+    return once(s,anchor,TERMINAL+anchor)
+TERMINAL=r'''
+	if(std::getenv("VCMI_FREE049_DIR"))
+	{
+		std::ofstream out(labFile019("castle-terminal.txt"));
+		out.exceptions(std::ios::badbit | std::ios::failbit);
+		out << static_cast<int>(victoriusSide) << " " << static_cast<int>(resultType) << std::endl;
+		for(const auto * unit : battle.battleGetStacksIf([](const CStack *){ return true; }))
+			out << unit->unitId() << ":" << static_cast<int>(unit->unitSide()) << ":" << unit->unitType()->getJsonKey() << ":" << unit->getCount() << "@" << unit->getPosition().toInt() << std::endl;
+		out.close();
+	}
+'''
 def main():
     p=argparse.ArgumentParser();p.add_argument('stage',type=Path);a=p.parse_args()
     pairs=[(a.stage/'server/battles/BattleProcessor.cpp',patch_server),(a.stage/'client/CPlayerInterface.cpp',patch_client)]

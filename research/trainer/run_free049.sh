@@ -5,11 +5,11 @@ exec </dev/null
 ROOT="$HOME/Projects/VCMI-NeuralAI"
 cd "$ROOT"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-BIN="/mnt/games/LinuxGames/vcmi/castle-native039/checkpoint049-r20/bin"
+BIN="/mnt/games/LinuxGames/vcmi/castle-native039/checkpoint049-r20.1/bin"
 mkdir -p logs archives
 STAMP="$(date +%Y%m%d-%H%M%S)-$$"
-LOG="$ROOT/logs/checkpoint049-r20-$STAMP.log"
-OUT="$ROOT/archives/checkpoint049-r20-$STAMP.tar.gz"
+LOG="$ROOT/logs/checkpoint049-r20.1-$STAMP.log"
+OUT="$ROOT/archives/checkpoint049-r20.1-$STAMP.tar.gz"
 collect() {
     local rc=$?
     trap - EXIT
@@ -40,12 +40,12 @@ set +e
 (
     set -euo pipefail
     git -C "$HERE" rev-parse HEAD
-    echo "===== TEST FREE049 R20 ====="
+    echo "===== TEST FREE049 R20.1 ====="
     python3 -m py_compile "$HERE/free049.py" "$HERE/preview049_patch.py" "$HERE/commit049_patch.py" "$HERE/continue049_patch.py" "$HERE/free049_patch.py" "$HERE/free049.py" "$HERE/pack_free049.py"
     for test in checkpoint049 recorder049 client049 live049 preview049 pack_preview049 commit049 continue049 free049; do
         python3 "$HERE/test_$test.py" -v
     done
-    echo "===== BUILD FREE049 R20 ====="
+    echo "===== BUILD FREE049 R20.1 ====="
     bash -n "$HERE/build_free049.sh"
     bash "$HERE/build_free049.sh"
     echo "===== NATIVE FREE PLAY AFTER REWIND ====="

@@ -1,6 +1,6 @@
 import unittest
 from free049 import logical_log,check_ai,DEFEND
-from free049_patch import patch_client,patch_server
+from free049_patch import patch_client,patch_server,TERMINAL
 
 class Tests(unittest.TestCase):
     def test_log(self):
@@ -20,7 +20,10 @@ class Tests(unittest.TestCase):
         self.assertLess(out.index('VCMI_FREE049_DIR'),out.index(src))
     def test_server(self):
         src='recordAction049 = sequence049 == 1 || sequence049 == 17 || sequence049 == 32 || sequence049 == 33;\nif(sequence049 == 1 || sequence049 == 17 || sequence049 == 32 || sequence049 == 33 || sequence049 == 72)\n'+('(checkpoint049.filename() == "4" || checkpoint049.filename() == "5")\n'*2)
-        out=patch_server(src)
-        self.assertEqual(out.count('VCMI_FREE049_DIR'),4)
+        anchor='\tresultProcessor->setBattleResult(battle, resultType, victoriusSide);'
+        out=patch_server(src+anchor)
+        self.assertEqual(out.count('VCMI_FREE049_DIR'),5)
+        self.assertLess(out.index('castle-terminal.txt'),out.index(anchor))
+        self.assertIn('out.close();',TERMINAL)
         with self.assertRaises(ValueError):patch_server(out)
 if __name__=='__main__':unittest.main()
