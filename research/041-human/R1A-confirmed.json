@@ -1,0 +1,24 @@
+{
+  "status": "CHECKPOINT_SEARCH_R1A_PASS",
+  "source_commit": "9e84fa6f39000a702e498821cf3495e4feb5184d",
+  "archive_sha256": "ab054f63d69c61c584aeffb443f7f2d1a65aca2e58bface054764880534eddd4",
+  "report_sha256": "da4781261876760f4fa4357be39adf0485a7a4da3d8a7b3e2face5e056e29c03",
+  "terminal": 30,
+  "repeat_pairs": 15,
+  "root_steps": {
+    "0": 3,
+    "7": 9,
+    "24": 25,
+    "39": 41,
+    "48": 53
+  },
+  "isolation_stages": 330,
+  "actions": 3372,
+  "worker_seconds_sum": 496.2694957642816,
+  "worker_seconds_median": 16.38885996514,
+  "full_terminal_checkpoint_verified": false,
+  "training_labels": 0,
+  "available_ram_gib": 119,
+  "free_project_disk_gib": 744,
+  "limitations": "Compact audit; no raw snapshots, no independent SEARCH051 reference in archive, no measured speedup."
+}

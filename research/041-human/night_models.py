@@ -36,6 +36,7 @@ def main():
     p.add_argument('--stage',choices=('all','screen','holdout'),default='all')
     a=p.parse_args()
     need(not sys.flags.optimize,'assertions must be enabled')
+    need(sha(a.gate)=='da4781261876760f4fa4357be39adf0485a7a4da3d8a7b3e2face5e056e29c03','approved R1A report identity')
     gate=json.loads(a.gate.read_text())
     need(gate['status']=='CHECKPOINT_SEARCH_R1A_PASS' and gate['planned']==len(gate['rows'])==30,'R1A gate incomplete')
     need(subprocess.check_output(['git','-C',str(a.review),'rev-parse','HEAD'],text=True).strip()==REVIEW,'reviewer commit')
@@ -129,6 +130,15 @@ def main():
         screen=a.out/'exam-screen/report.json'
         screen_data=json.loads(screen.read_text())
         selected,ranking=select(screen_data)
+        # Compare recipes directly on the same historical corpora, not just against G0031.
+        # The reviewer's paired bootstrap requires nonempty groups. A capped
+        # comparison is not confirmation, so do not compute a complete-case verdict.
+        if all(r['status']=='COMPLETE' for r in screen_data['battles']):
+            recipe=dict(status='EXPLORATORY_SCREEN',rows=pairs.analyze(screen_data,exam.interval))
+        else:
+            recipe=dict(status='INCOMPLETE_ROUND_LIMIT',rows=[],capped=sum(r['status']!='COMPLETE' for r in screen_data['battles']))
+        save(a.out/'warm-cold.json',recipe)
+        report['recipe_comparison']=recipe
         save(a.out/'selection.json',dict(selected=selected,ranking=ranking,screen_sha256=sha(screen)))
         report.update(screen_battles=len(screen_data['battles']),selected=selected)
         write()

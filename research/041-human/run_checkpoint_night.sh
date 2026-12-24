@@ -11,7 +11,8 @@ cd "$ROOT"
 mkdir -p logs archives data/factions/castle/progress036
 STAMP="$(date +%Y%m%d-%H%M%S)-$$"
 LOG="$ROOT/logs/checkpoint-night-$STAMP.log"
-TESTLOG="$ROOT/logs/checkpoint-night-r1a-$STAMP.log"
+GATE="$ROOT/castle-checkpoint-search-r1a/20261224-234626-28303/report.json"
+R1A_ARCHIVE="$ROOT/archives/checkpoint-search-r1a-20261224-234626-28303.tar.gz"
 OUT="$ROOT/archives/checkpoint-night-$STAMP.tar.gz"
 RUN="$ROOT/data/factions/castle/progress036/night-r1-$STAMP"
 PACK="$(mktemp -d "$ROOT/archives/.checkpoint-night-XXXXXXXX")"
@@ -22,12 +23,8 @@ collect() {
     trap - EXIT
     set +e
     cp "$LOG" "$PACK/launch.log"
-    if [ -f "$TESTLOG" ]; then
-        local ar
-        ar="$(awk '/^SEND THIS FILE: /{sub(/^SEND THIS FILE: /,"");p=$0}END{print p}' "$TESTLOG")"
-        if [[ "$ar" == "$ROOT/archives/checkpoint-search-r1a-"*.tar.gz && -f "$ar" ]]; then cp "$ar" "$PACK/r1a.tar.gz"; fi
-    fi
-    for name in night-report.json inputs.json selection.json exam-screen/report.json exam-screen/manifest.json holdout-holdout/report.json holdout-holdout/manifest.json; do
+    if [ -f "$GATE" ]; then cp "$GATE" "$PACK/r1a-report.json"; fi
+    for name in night-report.json inputs.json selection.json warm-cold.json exam-screen/report.json exam-screen/manifest.json holdout-holdout/report.json holdout-holdout/manifest.json; do
         if [ -f "$RUN/$name" ]; then mkdir -p "$PACK/$(dirname "$name")"; cp "$RUN/$name" "$PACK/$name"; fi
     done
     if [ -d "$RUN/pairs" ]; then
@@ -65,10 +62,9 @@ trap 'exit 143' TERM
     # Fail before any battle if selfplay or Gym is still in use.
     flock -n "$ROOT/data/factions/castle/selfplay008/night.lock" -c true
     flock -n "$ROOT/programs/vcmi-gym026/026C.lock" -c true
-    echo "===== STAGE 1: CHECKPOINT PARITY ====="
-    bash "$HERE/run_capture_search_server.sh" 2>&1 | tee "$TESTLOG"
-    GATE="$(awk '/^CHECKPOINT_SEARCH_R1A_SUMMARY / && $3=="CHECKPOINT_SEARCH_R1A_PASS"{print $2}' "$TESTLOG")"
-    test -n "$GATE" && test -f "$GATE"
+    echo "===== REUSE AUDITED R1A PASS (NO REPLAY) ====="
+    printf '%s  %s\n' 'da4781261876760f4fa4357be39adf0485a7a4da3d8a7b3e2face5e056e29c03' "$GATE" | sha256sum -c -
+    printf '%s  %s\n' 'ab054f63d69c61c584aeffb443f7f2d1a65aca2e58bface054764880534eddd4' "$R1A_ARCHIVE" | sha256sum -c -
     echo "===== PREPARE REVIEWER CODE ====="
     if [ ! -d "$REVIEW/.git" ]; then
         git clone --depth 1 --single-branch --branch experiment/qwen050 https://github.com/kakavan/VCMI-NeuralAI.git "$REVIEW"
