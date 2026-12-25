@@ -1,0 +1,9 @@
+{
+  "gym_commit": "9cdfe841ba9aa6f72a9508ec0c2eafff97efd99b",
+  "vcmi_commit": "d5b2e438f2096acf8d9a23002c5e41459c1419ad",
+  "libmlclient_sha256": "5d55f8e47ba26c5aff6e7185d14af452443cacc716670429a0a2e44e1567efda",
+  "patch_sha256": "49dacc21c6ab6f3033ff8b411a440ae6ee787be30ae76c22428e1cfe172c85fe",
+  "r2_patch_sha256": "ab0810f51d1aa0f7f457809dc4a5c79358e8d5c462b89ab2f11aeea9afffae75",
+  "worker_sha256": "07fb95a6db06fc5173c986898fa49ad41189608799c4d667561d2b22a51a1f2a",
+  "status": "R2_BUILT_IMPORT_ONLY"
+}
