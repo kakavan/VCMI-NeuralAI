@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Step 1: choose decision positions before any alternative outcome is known."""
 import argparse
+import fcntl
 import hashlib
 import subprocess
 from pathlib import Path
@@ -48,22 +49,26 @@ def source_battles(root):
     return found
 
 
-def select(sources, count, seed=37, per_battle=2):
+def select(sources, count, seed=37, per_battle=2, history=None):
     """Random battle, random turn: 60% train and 40% test. Only the turn's own state is used."""
     rng = np.random.default_rng(seed)
     quota = {'train': count - count * 2 // 5, 'test': count * 2 // 5}
     chosen, seen = [], set()
+    history = history or C.empty_history()
     order = [sources[i] for i in rng.permutation(len(sources))]
     for _ in range(per_battle):
         for source in order:
             split = split_of(source['seed'])
-            if quota[split] == 0:
+            other = 'test' if split == 'train' else 'train'
+            if source['seed'] in history[other]['seeds'] or quota[split] == 0:
                 continue
             rows = C.rows_of(source['battle'])
             used = {p['turn'] for p in chosen if p['battle'] == source['battle']}
             eligible = [r for r in rows if len(r['legal_ids']) > 1 and r['turn'] not in used and not r.get('explore')
                         and not r.get('inactivity_guard')
-                        and r['canonical_sha256'] not in seen]
+                        and r['canonical_sha256'] not in seen
+                        # One formation: different battles can pass through the same state.
+                        and r['canonical_sha256'] not in history[other]['roots']]
             if not eligible:
                 continue
             row = eligible[int(rng.integers(len(eligible)))]
@@ -101,9 +106,14 @@ def main():
     require(not (out / 'positions.json').exists(), 'positions are frozen for this run; choose another --run')
     sources = source_battles(a.root)
     print('SOURCES', len(sources), 'compatible baseline battles', flush=True)
-    chosen = select(sources, a.count)
-    out.mkdir(parents=True, exist_ok=True)
-    C.dump(out / 'positions.json', chosen)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with (out.parent / 'history.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)  # two selections must not split one state both ways
+        history = C.history(out.parent)
+        chosen = select(sources, a.count, history=history)
+        out.mkdir(parents=True, exist_ok=True)
+        C.dump(out / 'positions.json', chosen)
+        C.remember(out.parent, history, chosen)
     print('POSITIONS', len(chosen), 'train', sum(x['split'] == 'train' for x in chosen),
           'test', sum(x['split'] == 'test' for x in chosen),
           'alternative battles', sum(len(x['alternatives']) for x in chosen), '->', out / 'positions.json')

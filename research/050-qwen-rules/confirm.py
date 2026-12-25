@@ -45,6 +45,7 @@ def jobs_for(rule_file, models, seeds):
 
 def summarize(battles, seeds):
     groups, teams, pairs, capped = {}, {t: {} for t in W.TEAMS}, 0, 0
+    wins = {'plain': 0, 'rule': 0}
     for team in W.TEAMS:
         for seed in seeds:
             for side in (0, 1):
@@ -56,6 +57,9 @@ def summarize(battles, seeds):
                          for k in ('plain', 'rule')]
                 require(first[0] == first[1], f'initial states differ: {team}-{seed}-{side}')
                 pairs += 1
+                for kind, result in zip(('plain', 'rule'), both):  # the engine's winner, never a loss threshold
+                    require(result['winner'] in (0, 1), 'engine winner')
+                    wins[kind] += int(result['winner'] == side)
                 gain = both[1]['loss_pct'][1 - side] - both[0]['loss_pct'][1 - side]
                 groups.setdefault(seed, []).append(gain)
                 teams[team].setdefault(seed, []).append(gain)
@@ -66,7 +70,7 @@ def summarize(battles, seeds):
         verdict = 'CONFIRMED' if ci[0] > 0 else 'REFUTED' if mean <= 0 else 'INCONCLUSIVE'
     by_team = {t: dict(zip(('enemy_gain_pp', 'ci95'), C.interval(g))) for t, g in teams.items() if g}
     return {'pairs': pairs, 'capped_pairs': capped, 'seeds': len(groups), 'enemy_gain_pp': mean, 'ci95': ci,
-            'by_team': by_team, 'verdict': verdict}
+            'by_team': by_team, 'wins': wins, 'verdict': verdict}
 
 
 def main():

@@ -42,6 +42,33 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+def empty_history():
+    return {s: {'seeds': set(), 'roots': set()} for s in ('train', 'test')}
+
+
+def history(base):
+    """Every battle seed and root state ever used as train or test, across all runs."""
+    seen = empty_history()
+    registry = base / 'history.json'
+    if registry.exists():
+        for split, kinds in load(registry).items():
+            for kind, values in kinds.items():
+                seen[split][kind] |= set(values)
+    for path in base.glob('*/positions.json'):
+        for p in load(path):
+            seen[p['split']]['seeds'].add(p['seed'])
+            seen[p['split']]['roots'].add(p['root'])
+    return seen
+
+
+def remember(base, seen, positions):
+    """Kept in its own file as well, so removing a run folder does not free its test battles."""
+    for p in positions:
+        seen[p['split']]['seeds'].add(p['seed'])
+        seen[p['split']]['roots'].add(p['root'])
+    dump(base / 'history.json', {s: {k: sorted(v) for k, v in kinds.items()} for s, kinds in seen.items()})
+
+
 def digest_json(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 

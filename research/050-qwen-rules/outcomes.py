@@ -53,7 +53,7 @@ def paired(entry, block, action, baseline):
     if n >= 3:
         half = (T95[n - 2] if n - 2 < len(T95) else 1.96) * float(primary.std(ddof=1)) / math.sqrt(n)
         verdict = 'positive' if centre - half > EPS else 'negative' if centre + half < -EPS else 'unclear'
-    won = lambda runs: float(np.mean([runs[i]['enemy'] >= 100 - EPS for i in keep]))
+    won = lambda runs: float(np.mean([runs[i]['win'] for i in keep]))  # the engine's winner
     return {'seeds': n, 'gain': float(enemy.mean()), 'own_change': float(own.mean()),
             'sd': float(enemy.std(ddof=1)) if n > 1 else 0.,
             'better_share': float(np.mean(primary > EPS)), 'worse_share': float(np.mean(primary < -EPS)),

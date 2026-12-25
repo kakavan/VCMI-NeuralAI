@@ -50,7 +50,7 @@ def evaluate(positions, table, choose, costs=None, block='eval', search_cost=Fal
         scores = [score(p, entry, a, block) for a in options]
         row = {k: float(np.mean([s[k] for s in scores])) for k in scores[0]}
         rows.append(row)
-        groups.setdefault(p['battle'], []).append(row['gain'])
+        groups.setdefault(p['seed'], []).append(row['gain'])  # one source battle, one cluster
     mean = {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
     _, ci = C.interval(groups)
     stable = sum(r['stable_better'] for r in rows)

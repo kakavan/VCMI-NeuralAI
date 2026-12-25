@@ -1,5 +1,9 @@
-"""Run sandboxed VCMI battles in parallel, with the same guards as the exam."""
-import os
+"""Run sandboxed VCMI battles in parallel, with the same guards as the exam.
+
+An experimental Gym build lives in its own lab folder (src/, src/vcmi/rel/bin, optionally venv313/)
+with qwen050-build.json: {"libmlclient_sha256", "gym_commit", "vcmi_commit"}. Inside the sandbox the
+working build's sources are then hidden, so nothing can be loaded from it by accident.
+"""
 import queue
 import resource
 import shutil
@@ -13,20 +17,56 @@ import common as C
 from common import W, require
 
 GIB = 1024 ** 3
+GYM_COMMIT = '9cdfe841ba9aa6f72a9508ec0c2eafff97efd99b'
+LIBMLCLIENT = '9cfc966e21b7e8dff29b4258f2fc178bb28dd8b278575cbdaa170fc30dceba93'
+
+
+def git(path, *args):
+    return subprocess.check_output(['git', '-C', str(path), *args], text=True).strip()
+
+
+def build_pins(working, lab, vcmi_commit):
+    """(gym commit, vcmi commit, libmlclient sha) this lab must have."""
+    if lab == working:
+        return GYM_COMMIT, vcmi_commit, LIBMLCLIENT
+    require(working not in lab.parents and lab not in working.parents, 'experimental lab overlaps the working one')
+    manifest = lab / 'qwen050-build.json'
+    require(manifest.is_file(), 'experimental lab needs qwen050-build.json')
+    m = C.load(manifest)
+    for path, upstream, commit in ((lab / 'src', GYM_COMMIT, m['gym_commit']),
+                                   (lab / 'src/vcmi', vcmi_commit, m['vcmi_commit'])):
+        require(subprocess.run(['git', '-C', str(path), 'merge-base', '--is-ancestor', upstream, commit]).returncode == 0,
+                'experimental build is not based on the pinned upstream')
+    return m['gym_commit'], m['vcmi_commit'], m['libmlclient_sha256']
+
+
+def libraries(lab):
+    """Native libraries of the build; none may be a link to outside its own lab."""
+    found = {}
+    for pattern in ('src/vcmi/rel/bin/**/*.so*', 'src/vcmi_gym/**/*.so*'):
+        for p in sorted(lab.glob(pattern)):
+            if p.is_file():
+                require(lab in p.resolve().parents, 'library links outside the lab: ' + str(p))
+                found[str(p.relative_to(lab))] = p
+    return found
 
 
 class Engine:
     """Holds both self-play locks for its lifetime, so it never runs beside self-play."""
 
-    def __init__(self, root, out, workers):
+    def __init__(self, root, out, workers, gym_lab=None):
         require(1 <= workers <= 8, 'workers')
         import exam
         self.root = Path(root).resolve()
         self.out = Path(out)
         self.workers = workers
         state = W.state_dir(self.root)
-        lab = self.root / 'programs/vcmi-gym026'
-        self.locks = [exam.exclusive(state / 'night.lock'), exam.exclusive(lab / '026C.lock')]
+        working = (self.root / 'programs/vcmi-gym026').resolve()
+        self.lab = lab = Path(gym_lab).resolve() if gym_lab else working
+        self.experimental = lab != working
+        self.hidden = working / 'src' if self.experimental else None
+        # The working locks are taken in both cases: no experiment beside self-play.
+        self.locks = [exam.exclusive(state / 'night.lock'), exam.exclusive(working / '026C.lock')]
         import castle_pilot011 as P
         from castle_common import scenario, make_map, KNOWLEDGE
         from lesson_maps029 import BASE_SHA, private_map_dir, digest
@@ -36,22 +76,30 @@ class Engine:
         vc = self.gym / 'vcmi'
         self.binpath = vc / 'rel/bin'
         self.data = (self.binpath / 'data').resolve()
-        self.python = lab / 'venv313/bin/python'
+        self.python = (lab if (lab / 'venv313').is_dir() else working) / 'venv313/bin/python'
         require(self.data == vc / 'data', 'data path')
-        for path, ref in ((self.gym, '9cdfe841ba9aa6f72a9508ec0c2eafff97efd99b'), (vc, KNOWLEDGE['source_commit'])):
-            require(subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip() == ref,
-                    'source pin')
-        # A reseed-capable build has another hash: name it explicitly, check_reseed.py then records it.
-        pin = os.environ.get('QWEN050_LIBMLCLIENT_SHA', '9cfc966e21b7e8dff29b4258f2fc178bb28dd8b278575cbdaa170fc30dceba93')
-        require(digest(self.binpath / 'libmlclient.so') == pin, 'engine pin')
+        gym_commit, vcmi_commit, library = build_pins(working, lab, KNOWLEDGE['source_commit'])
+        for path, ref in ((self.gym, gym_commit), (vc, vcmi_commit)):
+            require(git(path, 'rev-parse', 'HEAD') == ref, 'source pin')
+        require(digest(self.binpath / 'libmlclient.so') == library, 'engine pin')
         self.source = self.gym / 'maps/gym/ml-mini.vmap'
         require(digest(self.source) == BASE_SHA, 'base map')
         self.bwrap = shutil.which('bwrap')
         require(self.bwrap is not None, 'bubblewrap missing')
 
-    def binaries(self):
-        return {str(p.relative_to(self.binpath)): C.T.digest(p)
-                for p in sorted(self.binpath.rglob('*.so*')) if p.is_file() and 'data' not in p.parts[-3:-1]}
+    def identity(self):
+        """What the reseed check approves: the lab, its sources including local patches, its libraries."""
+        sources = {name: C.digest_json([git(path, 'rev-parse', 'HEAD'), git(path, 'diff', 'HEAD')])
+                   for name, path in (('gym', self.gym), ('vcmi', self.gym / 'vcmi'))}
+        return {'lab': str(self.lab), 'sources': sources,
+                'libraries': {name: C.T.digest(p) for name, p in libraries(self.lab).items()}}
+
+    def command(self, slot, case, args):
+        cmd = self.F.command(self.bwrap, self.data, slot, case, args)
+        if self.hidden:
+            split = cmd.index('--')
+            cmd[split:split] = ['--tmpfs', str(self.hidden)]
+        return cmd
 
     def run(self, jobs):
         """jobs: {id, script, args, env}. Finished jobs (lifecycle.json) are not repeated."""
@@ -100,8 +148,8 @@ class Engine:
                 for name in ('CASTLE_RESEED', 'CASTLE_RESEED_TURN'):
                     env.pop(name, None)  # only the job decides, never the caller's shell
                 env.update(job.get('env', {}))
-                cmd = F.command(self.bwrap, self.data, slot, case,
-                                [str(self.python), '-u', job['script'], '--out', str(case / 'battle'), *job['args']])
+                cmd = self.command(slot, case, [str(self.python), '-u', job['script'], '--out', str(case / 'battle'),
+                                                *job['args']])
                 t = time.monotonic()
                 st = L.invoke(cmd, env, case / 'process.log', timeout=360)
                 unclean = any(st[k] for k in ('timeout', 'leftover_group', 'forced_cleanup',

@@ -20,6 +20,7 @@ FEATURES = tuple(C.ACTION_FEATURES)
 CONTEXT = tuple(C.CONTEXT_FEATURES)
 MIN_APPLIED = 10
 MIN_CHANGED = 5
+MIN_BATTLES = 10  # distinct source battles in which the rule changes the action
 
 
 def condition_schema(names):
@@ -83,7 +84,7 @@ def apply(rule, context, actions, order):
 
 def judge(rule, positions, table, block):
     """One rule on one seed block. Positions without enough finished seeds are left out."""
-    groups, applied, changed, skipped = {}, 0, 0, 0
+    groups, applied, changed, skipped, battles = {}, 0, 0, 0, set()
     count = {'better': 0, 'worse': 0, 'stable_better': 0, 'stable_worse': 0}
     for p in positions:
         entry = table[p['id']]
@@ -95,19 +96,21 @@ def judge(rule, positions, table, block):
             continue
         applied += 1
         s = score(p, entry, action, block)
-        groups.setdefault(p['battle'], []).append(s['gain'])
+        groups.setdefault(p['seed'], []).append(s['gain'])  # one source battle, one cluster
         if action != p['baseline']:
             changed += 1
+            battles.add(p['seed'])
             count['better'] += int(s['improved'])
             count['worse'] += int(C.better(O.mean(entry, block, p['baseline']), O.mean(entry, block, action)))
             count['stable_better'] += int(s['stable_better'])
             count['stable_worse'] += int(s['stable_worse'])
-    result = {'applied': applied, 'changed': changed, 'skipped': skipped, **count}
+    result = {'applied': applied, 'changed': changed, 'skipped': skipped, 'battles': len(groups),
+              'changed_battles': len(battles), **count}
     if not applied:
         return dict(result, mean_gain_pp=None, ci95=None, verdict='NOT_APPLICABLE')
     mean, ci = C.interval(groups)
     verdict = 'INCONCLUSIVE'
-    if applied >= MIN_APPLIED and changed >= MIN_CHANGED:
+    if applied >= MIN_APPLIED and changed >= MIN_CHANGED and len(battles) >= MIN_BATTLES:
         verdict = 'CONFIRMED' if ci[0] > 0 else 'REFUTED' if mean <= 0 else 'INCONCLUSIVE'
     return dict(result, mean_gain_pp=mean, ci95=ci, verdict=verdict)
 
@@ -148,19 +151,28 @@ def lessons(positions, table, limit=24):
             'examples': picked[:limit]}
 
 
-def read_memory(path, limit=30):
-    """Latest verdict per rule, confirmations and refutations first."""
+def evidence(positions):
+    return {'seeds': sorted({p['seed'] for p in positions}), 'roots': sorted({p['root'] for p in positions})}
+
+
+def read_memory(path, history, limit=30):
+    """Latest verdict per rule. Refuses anything that rests on a battle or state ever used for testing."""
     if not path.exists():
         return []
     latest = {}
     for line in path.read_text().splitlines():
         entry = json.loads(line)
         require(entry['split'] == 'train' and entry['block'] == 'select', 'memory must hold train/select evidence only')
-        old = latest.get(entry['rule_id'], {'confirmed': set(), 'refuted': set()})
-        # One position set (run) counts once, however often the rule is proposed on it.
-        seen = {k: set(old[k]) for k in ('confirmed', 'refuted')}
-        if entry['result']['verdict'] in ('CONFIRMED', 'REFUTED'):
-            seen[entry['result']['verdict'].lower()].add(entry['run'])
+        used = entry.get('evidence')
+        require(used and used['seeds'], 'memory entry without provenance')
+        require(not set(used['seeds']) & history['test']['seeds'] and not set(used['roots']) & history['test']['roots'],
+                'memory rests on held-out battles')
+        old = latest.get(entry['rule_id'], {'confirmed': [], 'refuted': []})
+        seen = {k: list(old[k]) for k in ('confirmed', 'refuted')}
+        verdict = entry['result']['verdict'].lower()
+        # Another run on any of the same battles is not an independent confirmation.
+        if verdict in seen and not any(set(used['seeds']) & s for s in seen[verdict]):
+            seen[verdict].append(set(used['seeds']))
         latest[entry['rule_id']] = dict(entry, **seen)
     ordered = sorted(latest.values(), key=lambda e: e['result']['verdict'] not in ('CONFIRMED', 'REFUTED'))
     return [{'rule': e['rule'], 'confirmations': len(e['confirmed']), 'refutations': len(e['refuted']),
@@ -191,6 +203,9 @@ def main():
     train = [x for x in used if x['split'] == 'train']
     test = [x for x in used if x['split'] == 'test']
     require(train and test, 'need both splits')
+    history = C.history(out.parent)
+    require(not {x['seed'] for x in train} & history['test']['seeds'] and
+            not {x['root'] for x in train} & history['test']['roots'], 'a train position was held out elsewhere')
     memory = out.parent / 'memory.jsonl'  # shared by all runs, append only; Qwen reads this
     ledger = out.parent / 'ledger.jsonl'  # every result, positive or negative; Qwen never reads it
     path = out / f'rules-round{a.round}.json'
@@ -199,7 +214,7 @@ def main():
         proposed, record = C.load(a.rules_file)['rules'], {'source': str(a.rules_file)}
     else:
         user = {'features': list(FEATURES), 'context_features': list(CONTEXT),
-                'memory': read_memory(memory), 'train': lessons(train, table)}
+                'memory': read_memory(memory, history), 'train': lessons(train, table)}
         answer, record = Q.ask(Q.payload(SYSTEM, user, schema(), a.budget, 3000), a.url, a.server_pid)
         record['request'] = user
         if not isinstance(answer, dict):
@@ -218,7 +233,8 @@ def main():
                   'test_eval': judge(rule, test, table, 'eval')}
         results.append({'rule_id': rule_id(rule), 'rule': rule, **judged})
         base = {'run': a.run, 'round': a.round, 'rule_id': rule_id(rule), 'rule': rule}
-        lines.append(dict(base, split='train', block='select', result=judged['train_select']))
+        lines.append(dict(base, split='train', block='select', result=judged['train_select'],
+                          evidence=evidence([x for x in train if O.complete(table[x['id']], 'select')])))
         full.append(dict(base, **judged))
         print('RULE', rule['name'], *[f"{k} {v['verdict']} {v['mean_gain_pp']}" for k, v in judged.items()],
               flush=True)

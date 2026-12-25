@@ -10,7 +10,7 @@ from pathlib import Path
 import common as C
 import outcomes as O
 from common import require
-from castle_replay003 import intervals, replay_action
+from castle_replay003 import intervals, replay_action, signature
 
 RECORDED_WORKER = C.HERE.parent / '035-castle/castle_dual011.py'
 # Must live outside research/026, 033 and 035: a change there makes every recorded battle
@@ -46,12 +46,14 @@ def jobs_for(positions, count, script):
 
 
 def outcome(position, baseline_rows, case, action, reseed=None):
-    """Losses after the decision, or None if the branch hit the round limit."""
+    """Losses and the engine's winner after the decision, or None if the branch hit the round limit."""
     meta = C.load(case / 'lifecycle.json')
     if reseed is not None:
         # Without the worker's own receipt the run would silently repeat the recorded RNG.
-        receipt = case / 'battle/reseed.json'
-        require(receipt.is_file() and C.load(receipt) == {'seed': reseed, 'turn': position['turn']},
+        # Extra proof fields may be added later; seed and turn must match.
+        path = case / 'battle/reseed.json'
+        receipt = C.load(path) if path.is_file() else {}
+        require(receipt.get('seed') == reseed and receipt.get('turn') == position['turn'],
                 'reseed was not applied: ' + case.name)
     if meta['round_limit']:
         return None
@@ -60,27 +62,39 @@ def outcome(position, baseline_rows, case, action, reseed=None):
     require(len(rows) >= turn and rows[turn - 1]['chosen'] == action, 'branch not reached')
     for row in rows[:turn]:
         require(row['chosen'] == replay_action(row, baseline_rows, turn, action), 'branch prefix')
-    final = C.load(case / 'battle/result.json')['final_values']
+    result = C.load(case / 'battle/result.json')
+    final, winner = result['final_values'], result['winner']
+    require(winner in (0, 1) and final[1 - winner] == 0, 'engine winner')
     own, enemy = intervals(rows, final, turn)['terminal_loss_pct']
-    return {'enemy': enemy, 'own': own, 'seconds': meta['seconds']}
+    return {'enemy': enemy, 'own': own, 'win': int(winner == position['side']), 'seconds': meta['seconds']}
 
 
 def recorded(position):
     rows = C.rows_of(position['battle'])
-    final = C.load(Path(position['battle']) / 'result.json')['final_values']
-    own, enemy = intervals(rows, final, position['turn'])['terminal_loss_pct']
-    return rows, (enemy, own)
+    result = C.load(Path(position['battle']) / 'result.json')
+    return rows, result
+
+
+def trajectory(rows, result):
+    """Every decision with its full state and choice, then how the battle ended."""
+    return [(signature(r), r['chosen']) for r in rows], result['final_values'], result['winner']
+
+
+def reproduces(position, case):
+    """An untouched run must equal the whole recorded battle, not only its end."""
+    if C.load(case / 'lifecycle.json')['round_limit']:
+        return False
+    return trajectory(C.rows_of(case / 'battle'), C.load(case / 'battle/result.json')) == \
+        trajectory(*recorded(position))
 
 
 def table_for(positions, battles, count):
     table = {}
     for p in positions:
-        base_rows, truth = recorded(p)
+        base_rows, _ = recorded(p)
         control = battles / f"control-{p['id']}"
         if control.exists():
-            z = outcome(p, base_rows, control, p['baseline'])
-            require(z is not None and (z['enemy'], z['own']) == truth,
-                    'control replay differs from the recording: ' + p['id'])
+            require(reproduces(p, control), 'control replay differs from the recording: ' + p['id'])
         table[p['id']] = {
             'seeds': {block: O.seeds(block, count) for block in O.BLOCKS},
             'actions': {str(a): {block: [outcome(p, base_rows, battles / f"{p['id']}-a{a}-r{s}", a, s)
@@ -94,7 +108,7 @@ def approved(report_path, engine):
     require(report_path.is_file(), 'run check_reseed.py first: reseeding is not verified')
     report = C.load(report_path)
     require(report['status'] == 'PASS', 'reseed check did not pass')
-    require(report['binaries'] == engine.binaries(), 'engine changed since the reseed check')
+    require(report['engine'] == engine.identity(), 'engine or build changed since the reseed check')
     script = Path(report['script'])
     require(C.T.digest(script) == report['script_sha256'], 'battle script changed since the reseed check')
     return script
@@ -108,6 +122,7 @@ def main():
     p.add_argument('--limit', type=int, help='pilot: only the first N positions')
     p.add_argument('--workers', type=int, default=8)
     p.add_argument('--plan', action='store_true')
+    p.add_argument('--gym-lab', type=Path, help='separate experimental Gym build; default: the working one')
     a = p.parse_args()
     out = C.out_dir(a.root, a.run)
     positions = C.load(out / 'positions.json')[:a.limit]
@@ -118,7 +133,7 @@ def main():
         for team, path in x['models'].items():
             require(C.T.digest(path) == x['model_sha256'][team], 'frozen continuation weights changed')
     from engine import Engine
-    engine = Engine(a.root, out, a.workers)
+    engine = Engine(a.root, out, a.workers, a.gym_lab)
     script = approved(out / 'reseed-check.json', engine)
     cost = engine.run(jobs_for(positions, a.seeds, script))
     if cost:

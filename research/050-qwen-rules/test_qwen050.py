@@ -10,7 +10,7 @@ import common as C
 import compare
 import confirm
 import check_reseed
-import engine  # noqa: F401  (import check)
+import engine
 import outcomes as O
 import positions
 import qwen
@@ -59,14 +59,15 @@ def row(**extra):
 
 def position(i, split='train', battle='b'):
     f = lambda t, adv: {'type': t, 'features': dict({k: 0. for k in C.ACTION_FEATURES}, closing_distance=adv)}
-    return {'id': f'p{i}', 'split': split, 'battle': f'{battle}{i}', 'baseline': 0, 'alternatives': [1, 2],
+    return {'id': f'p{i}', 'split': split, 'battle': f'{battle}{i}', 'seed': 1000 + i, 'root': f'root{i}',
+            'baseline': 0, 'alternatives': [1, 2],
             'context': {'round': 2, 'own_value': 500, 'enemy_value': 500, 'actor_value': .2, 'actor_is_shooter': 0},
             'actions': {'0': f(0, 0.), '1': f(2, .2), '2': f(3, .1)}}
 
 
 def table(ps, gain=10., seeds=8, eval_gain=None):
     """Recorded action 60% enemy loss, action 1 is `gain` above it on every seed, action 2 below."""
-    run = lambda e: {'enemy': e, 'own': 50., 'seconds': 2.}
+    run = lambda e: {'enemy': e, 'own': 50., 'win': int(e > 65), 'seconds': 2.}
     block = lambda g: {'0': [run(60. + i) for i in range(seeds)], '1': [run(60. + i + g) for i in range(seeds)],
                        '2': [run(55. + i) for i in range(seeds)]}
     select, evaluation = block(gain), block(gain if eval_gain is None else eval_gain)
@@ -137,17 +138,43 @@ class Rules(unittest.TestCase):
         self.assertEqual({e['evidence'] for e in out['examples']}, {'positive', 'negative'})
         self.assertTrue(out['mean_feature_change_when_reliably_worse'])
 
-    def test_memory_counts_one_position_set_once_and_refuses_held_out_rows(self):
+    def test_confirmation_needs_enough_different_source_battles(self):
+        ps = [position(i) for i in range(12)]
+        t = table(ps)
+        for x in ps:  # twelve positions, but only three recorded battles behind them
+            x['seed'] = 1 + int(x['id'][1:]) % 3
+        judged = rules.judge(RULE, ps, t, 'select')
+        self.assertEqual((judged['changed'], judged['changed_battles'], judged['verdict']), (12, 3, 'INCONCLUSIVE'))
+
+    def test_memory_needs_disjoint_battles_and_never_uses_held_out_ones(self):
+        entry = {'run': 'r1', 'split': 'train', 'block': 'select', 'rule_id': 'x', 'rule': RULE,
+                 'result': {'verdict': 'CONFIRMED', 'applied': 12, 'mean_gain_pp': 3.},
+                 'evidence': {'seeds': [1, 2], 'roots': ['a', 'b']}}
+        history = C.empty_history()
+        history['test'] = {'seeds': {9}, 'roots': {'z'}}
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'm.jsonl'
-            entry = {'run': 'r1', 'split': 'train', 'block': 'select', 'rule_id': 'x', 'rule': RULE,
-                     'result': {'verdict': 'CONFIRMED', 'applied': 12, 'mean_gain_pp': 3.}}
-            path.write_text(''.join(json.dumps(e) + '\n' for e in (entry, entry, dict(entry, run='r2'))))
-            self.assertEqual(rules.read_memory(path)[0]['confirmations'], 2)
-            for held_out in (dict(entry, split='test'), dict(entry, block='eval')):
-                path.write_text(json.dumps(held_out) + '\n')
+            overlapping = dict(entry, run='r2', evidence={'seeds': [2, 3], 'roots': ['c']})
+            separate = dict(entry, run='r3', evidence={'seeds': [4], 'roots': ['d']})
+            path.write_text(''.join(json.dumps(e) + '\n' for e in (entry, overlapping, separate)))
+            self.assertEqual(rules.read_memory(path, history)[0]['confirmations'], 2)
+            for bad in (dict(entry, split='test'), dict(entry, block='eval'), dict(entry, evidence=None),
+                        dict(entry, evidence={'seeds': [9], 'roots': []}),
+                        dict(entry, evidence={'seeds': [5], 'roots': ['z']})):
+                path.write_text(json.dumps(bad) + '\n')
                 with self.assertRaises(ValueError):
-                    rules.read_memory(path)
+                    rules.read_memory(path, history)
+
+    def test_held_out_battles_and_states_stay_held_out_across_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            C.remember(base, C.empty_history(), [dict(position(0, 'test'), seed=7, root='s')])
+            history = C.history(base)
+            self.assertEqual(history['test'], {'seeds': {7}, 'roots': {'s'}})
+            (base / 'run2').mkdir()  # positions of a run are counted even without the registry
+            (base / 'history.json').unlink()
+            C.dump(base / 'run2/positions.json', [position(3, 'train')])
+            self.assertEqual(C.history(base)['train'], {'seeds': {1003}, 'roots': {'root3'}})
 
 
 class Outcomes(unittest.TestCase):
@@ -218,6 +245,102 @@ class Selection(unittest.TestCase):
         self.assertTrue(.36 < share < .44)
 
 
+class Reseed(unittest.TestCase):
+    """The gate, on synthetic case folders laid out like real ones."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.battles = Path(self.tmp.name)
+        self.positions = []
+        for i in range(check_reseed.MIN_POSITIONS):
+            source = self.battles / f'recorded{i}'
+            self.write(source, self.rows(), [0, 300], 1)
+            kind = 3 if i < 3 else 2
+            self.positions.append({'id': f'p{i}', 'battle': str(source), 'turn': 2, 'side': 0, 'baseline': 0,
+                                   'actions': {'0': {'type': kind}}})
+            self.case(i, 'none', [0, 300], reseed=None)
+            for s in check_reseed.SEEDS:
+                self.case(i, s, [0, 300 - s % 7], reseed=s)
+            self.case(i, f'{check_reseed.SEEDS[0]}-again', [0, 300 - check_reseed.SEEDS[0] % 7],
+                      reseed=check_reseed.SEEDS[0])
+
+    def rows(self):
+        return [dict(row(), turn=t, chosen=0, values=[500, 400], canonical_sha256=f's{t}') for t in (1, 2, 3)]
+
+    def write(self, folder, rows, final, winner):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / 'decisions.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        C.dump(folder / 'result.json', {'final_values': final, 'winner': winner})
+
+    def folder(self, i, tag):
+        return self.battles / f'rs-p{i}-{tag}'
+
+    def case(self, i, tag, final, reseed, damage=None):
+        case = self.folder(i, tag)
+        self.write(case / 'battle', self.rows(), final, 1)
+        C.dump(case / 'lifecycle.json', {'round_limit': False, 'seconds': 1})
+        if reseed is not None:
+            C.dump(case / 'battle/reseed.json', {'seed': reseed, 'turn': 2, 'extra_proof': 'allowed'})
+            value = reseed % 7 if damage is None else damage
+            C.dump(case / 'battle/root-roll.json', {'turn': 2, 'draws': [{'stream': 'damage', 'value': value}]})
+
+    def cap(self, i, tag):
+        C.dump(self.folder(i, tag) / 'lifecycle.json', {'round_limit': True, 'seconds': 1})
+
+    def problems(self, positions=None):
+        report = check_reseed.evaluate(positions or self.positions, self.battles)
+        return ' | '.join(report['problems'])
+
+    def test_good_hook_passes(self):
+        report = check_reseed.evaluate(self.positions, self.battles)
+        self.assertEqual((report['status'], report['roll_varies'], report['streams_that_varied']),
+                         ('PASS', 3, ['damage']))
+
+    def test_two_capped_repetitions_do_not_count_as_equal(self):
+        self.cap(0, check_reseed.SEEDS[0])
+        self.cap(0, f'{check_reseed.SEEDS[0]}-again')
+        self.assertIn('repeatability is unknown', self.problems())
+
+    def test_control_must_reproduce_every_decision(self):
+        rows = self.rows()
+        rows[2]['values'] = [499, 400]  # same end, another path
+        self.write(self.folder(0, 'none') / 'battle', rows, [0, 300], 1)
+        self.assertIn('whole recorded battle', self.problems())
+
+    def test_later_flow_alone_does_not_prove_a_new_root_roll(self):
+        for i in range(3):
+            for s in check_reseed.SEEDS:
+                self.case(i, s, [0, 300 - s % 7], reseed=s, damage=5)
+            self.case(i, f'{check_reseed.SEEDS[0]}-again', [0, 300 - check_reseed.SEEDS[0] % 7],
+                      reseed=check_reseed.SEEDS[0], damage=5)
+        self.assertIn('damage draw never changed', self.problems())
+
+    def test_missing_engine_draws_and_too_few_positions_fail(self):
+        (self.folder(4, check_reseed.SEEDS[1]) / 'battle/root-roll.json').unlink()
+        self.assertIn('no engine record', self.problems())
+        self.assertIn('need 6 positions', self.problems(self.positions[:5]))
+
+
+class Engine(unittest.TestCase):
+    def test_experimental_build_is_separate_and_declared(self):
+        working = Path('/p/programs/vcmi-gym026')
+        self.assertEqual(engine.build_pins(working, working, 'v'), (engine.GYM_COMMIT, 'v', engine.LIBMLCLIENT))
+        for lab in (working / 'src/copy', Path('/p/programs')):
+            with self.assertRaises(ValueError):
+                engine.build_pins(working, lab, 'v')
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
+            engine.build_pins(working, Path(d), 'v')
+
+    def test_working_sources_are_hidden_from_an_experimental_build(self):
+        fake = types.SimpleNamespace(command=lambda *a: ['bwrap', '--ro-bind', '/', '/', '--', 'python'])
+        e = types.SimpleNamespace(F=fake, bwrap='bwrap', data=None, hidden=Path('/w/src'))
+        cmd = engine.Engine.command(e, None, None, ['python'])
+        self.assertEqual(cmd[-4:], ['--tmpfs', '/w/src', '--', 'python'])
+        e.hidden = None
+        self.assertNotIn('--tmpfs', engine.Engine.command(e, None, None, ['python']))
+
+
 class Battles(unittest.TestCase):
     BASE = {'battle': '/b', 'policies': ['A', 'B'], 'seed': 1, 'turn': 3, 'baseline': 0,
             'alternatives': [1, 2], 'models': {'A': '/a.json', 'B': '/b.json'}}
@@ -238,6 +361,21 @@ class Battles(unittest.TestCase):
             (case / 'lifecycle.json').write_text(json.dumps({'round_limit': True, 'seconds': 1}))
             with self.assertRaises(ValueError):
                 verify.outcome(dict(self.BASE, id='x'), [], case, 1, 510001)
+
+    def test_winner_comes_from_the_engine_not_from_losses(self):
+        with tempfile.TemporaryDirectory() as d:
+            case = Path(d)
+            rows = [dict(row(), turn=1, chosen=0, values=[500, 400])]
+            (case / 'battle').mkdir()
+            (case / 'battle/decisions.jsonl').write_text(json.dumps(rows[0]) + '\n')
+            C.dump(case / 'lifecycle.json', {'round_limit': False, 'seconds': 1})
+            C.dump(case / 'battle/result.json', {'final_values': [100, 0], 'winner': 0})
+            p = dict(self.BASE, id='x', turn=1, side=0)
+            got = verify.outcome(p, rows, case, 0)
+            self.assertEqual((got['enemy'], got['own'], got['win']), (100., 80., 1))
+            C.dump(case / 'battle/result.json', {'final_values': [100, 0], 'winner': 1})
+            with self.assertRaises(ValueError):  # a winner that contradicts the field is refused
+                verify.outcome(p, rows, case, 0)
 
     def test_verify_requires_a_passed_reseed_check(self):
         with self.assertRaises(ValueError):
