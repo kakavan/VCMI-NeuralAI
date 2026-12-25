@@ -8,7 +8,7 @@ SRC="$BASE/source"
 WORK="$BASE/work/src"
 BUILD="$BASE/work/build"
 BIN="$BUILD/bin"
-DEST="$ROOT/programs/checkpoint-search-r1b-auto-r2-server-bin"
+DEST="$ROOT/programs/checkpoint-search-r1b-auto-r2-systemort-bin"
 PY="$ROOT/programs/vcmi-gym026/venv313/bin/python"
 PIN=5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 command -v cmake;command -v ninja;command -v c++
@@ -85,11 +85,7 @@ nm -D --defined-only -C "$STAGE/libvcmi.so" > "$BASE/server-symbols.txt"
 for symbol in checkpoint049VerifyShadow checkpointR1BLoad checkpointR1BPolicy;do
     grep -F "$symbol(" "$BASE/server-symbols.txt"
 done
-for f in vcmiclient vcmiserver;do
-    LD_LIBRARY_PATH="$STAGE:$ROOT/programs/dual042-runtime/compat/onnxruntime" ldd "$STAGE/$f" > "$BASE/$f.ldd"
-    if grep -F 'not found' "$BASE/$f.ldd";then exit 1;fi
-    grep -F "libvcmi.so => $STAGE/libvcmi.so " "$BASE/$f.ldd"
-done
+bash "$HERE/check_native039_systemort.sh" "$STAGE" "$STAGE" "$BASE/server-ldd"
 strings "$STAGE/vcmiclient" > "$BASE/client.strings"
 if grep -E 'R30.2 HUMAN CONTROL READY|VCMI_INTERACTIVE049_DIR' "$BASE/client.strings";then exit 1;fi
 (cd "$STAGE" && sha256sum vcmiclient vcmiserver libvcmi.so > SHA256SUMS)

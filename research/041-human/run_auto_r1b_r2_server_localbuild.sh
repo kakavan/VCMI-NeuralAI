@@ -6,7 +6,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 PY="$ROOT/programs/vcmi-gym026/venv313/bin/python"
 OLD="$ROOT/programs/dual042-runtime"
-NEW="$ROOT/programs/checkpoint-search-r1b-auto-r2-server-bin"
+NEW="$ROOT/programs/checkpoint-search-r1b-auto-r2-systemort-bin"
 mkdir -p logs archives castle-checkpoint-search-r1b-auto-r2-server
 STAMP="$(date +%Y%m%d-%H%M%S)-$$"
 LOG="$ROOT/logs/checkpoint-search-r1b-auto-r2-server-$STAMP.log"
@@ -53,17 +53,20 @@ trap collect EXIT
     bash -n "$HERE/build_native039_server_r2.sh"
     bash "$HERE/build_native039_server_r2.sh"
     (cd "$NEW" && sha256sum -c SHA256SUMS)
-    RT="$ROOT/programs/checkpoint-search-r1b-auto-r2-server-runtime"
+    RT="$ROOT/programs/checkpoint-search-r1b-auto-r2-systemort-runtime"
     # Private runtime overlay, original runtime read-only. Unique destination.
     if [ ! -d "$RT" ]; then
-        TMP="$(mktemp -d "$ROOT/programs/.checkpoint-search-r1b-auto-r2-server-runtime-XXXXXXXX")"
-        mkdir "$TMP/bin"
+        TMP="$(mktemp -d "$ROOT/programs/.checkpoint-search-r1b-auto-r2-systemort-runtime-XXXXXXXX")"
+        mkdir -p "$TMP/bin" "$TMP/compat/onnxruntime"
+        # Empty private compatibility directory: worker retains its existing path contract.
+        # The server engine must resolve ONNX Runtime through the system loader.
         for f in "$OLD"/*; do
-            [ "$(basename "$f")" = bin ] || ln -s "$f" "$TMP/$(basename "$f")"
+            case "$(basename "$f")" in bin|compat) continue;; esac
+            ln -s "$f" "$TMP/$(basename "$f")"
         done
         for f in "$OLD/bin"/*; do
             n="$(basename "$f")"
-            case "$n" in vcmiclient|vcmiserver|libvcmi.so|SHA256SUMS) continue;; esac
+            case "$n" in vcmiclient|vcmiserver|libvcmi.so|SHA256SUMS|libonnxruntime*) continue;; esac
             ln -s "$f" "$TMP/bin/$n"
         done
         cp --reflink=auto "$NEW/vcmiclient" "$NEW/vcmiserver" "$NEW/libvcmi.so" "$NEW/SHA256SUMS" "$TMP/bin/"
@@ -72,10 +75,11 @@ trap collect EXIT
     fi
     cmp "$RT/bin/SHA256SUMS" "$NEW/SHA256SUMS"
     (cd "$RT/bin" && sha256sum -c SHA256SUMS)
-    for f in vcmiclient vcmiserver; do
-        LD_LIBRARY_PATH="$RT/bin:$RT/compat/onnxruntime" ldd "$RT/bin/$f" > "$PACK/$f.ldd"
-        ! grep -F 'not found' "$PACK/$f.ldd"
-        grep -F "libvcmi.so => $RT/bin/libvcmi.so " "$PACK/$f.ldd"
-    done
+    test ! -L "$RT/compat"
+    test ! -L "$RT/compat/onnxruntime"
+    test -d "$RT/compat/onnxruntime"
+    test -z "$(find "$RT/compat/onnxruntime" -mindepth 1 -print -quit)"
+    test -z "$(find "$RT/bin" -maxdepth 1 -name 'libonnxruntime*' -print -quit)"
+    bash "$HERE/check_native039_systemort.sh" "$RT/bin" "$RT/bin:$RT/compat/onnxruntime" "$PACK"
     "$PY" -u "$HERE/auto_r1b.py" --root "$ROOT" --runtime "$RT" --roots "$ROOT/castle-checkpoint-search-r1b/20261225-160931-231083" --run "$RUN"
 ) 2>&1 | tee "$LOG"
