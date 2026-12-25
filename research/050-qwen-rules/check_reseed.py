@@ -100,9 +100,10 @@ def evaluate(positions, battles):
         if is_attack(p):
             if not all(any(n == DAMAGE for n, _ in r) for r in rolls.values()):
                 problems.append(name + ': attack without a recorded damage draw')
-            roll_varies += len({str([v for n, v in r if n == DAMAGE]) for r in rolls.values()}) > 1
+            # The FIRST value: minstd seeded with neighbouring numbers repeats it and only later ones differ.
+            roll_varies += len({next((v for n, v in r if n == DAMAGE), None) for r in rolls.values()}) > 1
     if not roll_varies:
-        problems.append('no attack position: the root damage draw never changed with the seed')
+        problems.append('no attack position: the first root damage draw never changed with the seed')
     if not end_varies:
         problems.append('the end of the battle never changed with the seed')
     return {'status': 'FAIL' if problems else 'PASS', 'problems': problems, 'positions': [p['id'] for p in positions],

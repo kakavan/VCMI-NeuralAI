@@ -316,6 +316,16 @@ class Reseed(unittest.TestCase):
                       reseed=check_reseed.SEEDS[0], damage=5)
         self.assertIn('damage draw never changed', self.problems())
 
+    def test_identical_first_draw_is_not_hidden_by_later_ones(self):
+        for i in range(3):
+            for s in check_reseed.SEEDS:
+                C.dump(self.folder(i, s) / 'battle/root-roll.json',
+                       {'turn': 2, 'draws': [{'stream': 'damage', 'value': 5}, {'stream': 'damage', 'value': s % 7}]})
+            C.dump(self.folder(i, f'{check_reseed.SEEDS[0]}-again') / 'battle/root-roll.json',
+                   {'turn': 2, 'draws': [{'stream': 'damage', 'value': 5},
+                                         {'stream': 'damage', 'value': check_reseed.SEEDS[0] % 7}]})
+        self.assertIn('first root damage draw never changed', self.problems())
+
     def test_missing_engine_draws_and_too_few_positions_fail(self):
         (self.folder(4, check_reseed.SEEDS[1]) / 'battle/root-roll.json').unlink()
         self.assertIn('no engine record', self.problems())
