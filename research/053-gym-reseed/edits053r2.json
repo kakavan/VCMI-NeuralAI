@@ -1,0 +1,131 @@
+{
+  "lib/callback/GameRandomizer.h": {
+    "git_blob": "3aba4ced275cf663ba1c03439c3ed478c4ba54ca",
+    "edits": [
+      [
+        "DLL_LINKAGE void finish(bool accepted);",
+        "DLL_LINKAGE void finish(bool accepted);\nDLL_LINKAGE void afterAction();\nDLL_LINKAGE void damageUnits(int64_t attacker, int64_t defender);\nDLL_LINKAGE void biasedDraw(const char * stream, int army, int value, int chance, int total, int biasBefore, int biasAfter, int biasValue, bool success);\nDLL_LINKAGE void streamInit(const char * stream, int army, int value);"
+      ],
+      [
+        "bool roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue, const char * stream = nullptr);",
+        "bool roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue, const char * stream = nullptr, int army = -1);"
+      ],
+      [
+        "bool roll(int successChance, int totalWeight, int biasValue, const char * stream = nullptr);",
+        "bool roll(int successChance, int totalWeight, int biasValue, const char * stream = nullptr, int army = -1);"
+      ]
+    ]
+  },
+  "lib/callback/GameRandomizer.cpp": {
+    "git_blob": "34da1f0014390092200ca1c8929e7408806087e3",
+    "edits": [
+      [
+        "bool RandomizationBias::roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue, const char * stream)",
+        "bool RandomizationBias::roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue, const char * stream, int army)"
+      ],
+      [
+        "bool RandomGeneratorWithBias::roll(int successChance, int totalWeight, int biasValue, const char * stream)",
+        "bool RandomGeneratorWithBias::roll(int successChance, int totalWeight, int biasValue, const char * stream, int army)"
+      ],
+      [
+        "\tCastleReseed053::draw(stream, newRoll, 1, totalWeight);",
+        "\tconst int oldBias = accumulatedBias;"
+      ],
+      [
+        "\treturn success;\n}\n\nRandomGeneratorWithBias::RandomGeneratorWithBias",
+        "\tCastleReseed053::biasedDraw(stream, army, newRoll, successChance, totalWeight, oldBias, accumulatedBias, biasValue, success);\n\treturn success;\n}\n\nRandomGeneratorWithBias::RandomGeneratorWithBias"
+      ],
+      [
+        "return bias.roll(generator, successChance, totalWeight, biasValue, stream);",
+        "return bias.roll(generator, successChance, totalWeight, biasValue, stream, army);"
+      ],
+      [
+        "return seeds.at(actor).roll(chanceVector[chanceIndex], diceSize, biasValue, stream);",
+        "return seeds.at(actor).roll(chanceVector[chanceIndex], diceSize, biasValue, stream, actor.getNum());"
+      ],
+      [
+        "return combatAbilitySeed.at(actor).roll(percentageChance, 100, biasValue, \"combatAbility\");",
+        "return combatAbilitySeed.at(actor).roll(percentageChance, 100, biasValue, \"combatAbility\", actor.getNum());"
+      ],
+      [
+        "\tif(!seeds.count(actor))\n\t\tseeds.try_emplace(actor, getDefault().nextInt());",
+        "\tif(!seeds.count(actor))\n\t{\n\t\tconst int initialSeed = getDefault().nextInt();\n\t\tCastleReseed053::streamInit(stream, actor.getNum(), initialSeed);\n\t\tseeds.try_emplace(actor, initialSeed);\n\t}"
+      ],
+      [
+        "\tif(!combatAbilitySeed.count(actor))\n\t\tcombatAbilitySeed.try_emplace(actor, getDefault().nextInt());",
+        "\tif(!combatAbilitySeed.count(actor))\n\t{\n\t\tconst int initialSeed = getDefault().nextInt();\n\t\tCastleReseed053::streamInit(\"combatAbility\", actor.getNum(), initialSeed);\n\t\tcombatAbilitySeed.try_emplace(actor, initialSeed);\n\t}"
+      ],
+      [
+        "    int seed, turn, side;\n    std::string states;",
+        "    int seed, turn, side;\n    const char * phase = \"action\";\n    int64_t attacker = -1, defender = -1;\n    std::string states;"
+      ],
+      [
+        "    globalRandomNumberGenerator.setSeed(seed);\n    std::ostringstream out;",
+        "    const int globalSeed = derived053(seed, 0, 0);\n    globalRandomNumberGenerator.setSeed(globalSeed);\n    std::ostringstream out;"
+      ],
+      [
+        "    out<<\"{\\\"global_before\\\":\\\"\"<<old",
+        "    out<<\"{\\\"global_seed\\\":\"<<globalSeed<<\",\\\"global_before\\\":\\\"\"<<old"
+      ],
+      [
+        "void CastleReseed053::draw(const char * stream,int64_t value,int64_t lower,int64_t upper)\n{\n    if(!active053 || !stream)return;\n    std::ostringstream s;\n    s<<\"{\\\"stream\\\":\\\"\"<<stream<<\"\\\",\\\"value\\\":\"<<value<<\",\\\"lower\\\":\"<<lower<<\",\\\"upper\\\":\"<<upper<<'}';\n    active053->draws.push_back(s.str());\n}\n",
+        "void CastleReseed053::afterAction()\n{\n    if(active053)active053->phase=\"after\";\n}\nvoid CastleReseed053::damageUnits(int64_t attacker,int64_t defender)\n{\n    if(active053){active053->attacker=attacker;active053->defender=defender;}\n}\nvoid CastleReseed053::draw(const char * stream,int64_t value,int64_t lower,int64_t upper)\n{\n    if(!active053 || !stream)return;\n    std::ostringstream s;\n    s<<\"{\\\"stream\\\":\\\"\"<<stream<<\"\\\",\\\"phase\\\":\\\"\"<<active053->phase\n     <<\"\\\",\\\"value\\\":\"<<value<<\",\\\"lower\\\":\"<<lower<<\",\\\"upper\\\":\"<<upper;\n    if(std::string_view(stream)==\"damage\")\n        s<<\",\\\"attacker\\\":\"<<active053->attacker<<\",\\\"defender\\\":\"<<active053->defender;\n    s<<'}';active053->draws.push_back(s.str());\n}\nvoid CastleReseed053::biasedDraw(const char * stream,int army,int value,int chance,int total,int biasBefore,int biasAfter,int biasValue,bool success)\n{\n    if(!active053 || !stream)return;\n    std::ostringstream s;\n    s<<\"{\\\"stream\\\":\\\"\"<<stream<<\"\\\",\\\"phase\\\":\\\"\"<<active053->phase\n     <<\"\\\",\\\"army\\\":\"<<army<<\",\\\"value\\\":\"<<value<<\",\\\"lower\\\":1,\\\"upper\\\":\"<<total\n     <<\",\\\"chance\\\":\"<<chance<<\",\\\"bias_before\\\":\"<<biasBefore<<\",\\\"bias_after\\\":\"<<biasAfter\n     <<\",\\\"bias_value\\\":\"<<biasValue<<\",\\\"success\\\":\"<<(success?\"true\":\"false\")<<'}';\n    active053->draws.push_back(s.str());\n}\nvoid CastleReseed053::streamInit(const char * stream,int army,int value)\n{\n    if(!active053 || !stream)return;\n    std::ostringstream s;\n    s<<\"{\\\"stream\\\":\\\"streamInit\\\",\\\"phase\\\":\\\"\"<<active053->phase\n     <<\"\\\",\\\"created_stream\\\":\\\"\"<<stream<<\"\\\",\\\"army\\\":\"<<army<<\",\\\"value\\\":\"<<value<<'}';\n    active053->draws.push_back(s.str());\n}\n"
+      ],
+      [
+        "    if(!root || !accepted)throw std::runtime_error(\"053 rejected action\");",
+        "    if(!root)return;\n    if(!accepted)throw std::runtime_error(\"053 rejected action\");"
+      ],
+      [
+        "player_action_resolution",
+        "player_action_and_acting_unit_morale"
+      ],
+      [
+        "#include <sstream>",
+        "#include <sstream>\n#include <string_view>"
+      ]
+    ]
+  },
+  "server/battles/BattleActionProcessor.cpp": {
+    "git_blob": "abe3e0e456e94b46cdccfd73e245a42adecef32e",
+    "edits": [
+      [
+        "\t\tbsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());",
+        "\t\tCastleReseed053::damageUnits(attackerState->unitId(), def->unitId());\n\t\tbsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());\n\t\tCastleReseed053::damageUnits(-1, -1);"
+      ],
+      [
+        "\tif(root053) CastleReseed053::finish(result);",
+        "\tif(root053)\n\t{\n\t\tif(!result) CastleReseed053::finish(false);\n\t\telse CastleReseed053::afterAction();\n\t}"
+      ]
+    ]
+  },
+  "server/battles/BattleFlowProcessor.cpp": {
+    "git_blob": "b369cb28012492aff7754a849da8b9de40d113a5",
+    "edits": [
+      [
+        "\t\tif (rollGoodMorale(battle, actedStack))",
+        "\t\tconst bool extraTurn053 = rollGoodMorale(battle, actedStack);\n\t\tCastleReseed053::finish(true);\n\t\tif (extraTurn053)"
+      ],
+      [
+        "\t\t\tsetActiveStack(battle, actedStack, BattleUnitTurnReason::UNIT_SPELLCAST);",
+        "\t\t\tCastleReseed053::finish(true);\n\t\t\tsetActiveStack(battle, actedStack, BattleUnitTurnReason::UNIT_SPELLCAST);"
+      ],
+      [
+        "\tactivateNextStack(battle);\n}\n\nvoid BattleFlowProcessor::makeStackDoNothing",
+        "\tCastleReseed053::finish(true);\n\tactivateNextStack(battle);\n}\n\nvoid BattleFlowProcessor::makeStackDoNothing"
+      ]
+    ]
+  },
+  "server/battles/BattleProcessor.cpp": {
+    "git_blob": "bbe100bdad5bac71b7eac7011ff781d165e04a01",
+    "edits": [
+      [
+        "#include \"../../lib/CStack.h\"",
+        "#include \"../../lib/CStack.h\"\n#include \"../../lib/callback/GameRandomizer.h\""
+      ],
+      [
+        "\t\tflowProcessor->onActionMade(*battle, ba);\n\treturn result;",
+        "\t\tflowProcessor->onActionMade(*battle, ba);\n\t// Close root on terminal/early-return paths too; ordinary actions have no active trace.\n\tCastleReseed053::finish(result);\n\treturn result;"
+      ]
+    ]
+  }
+}
