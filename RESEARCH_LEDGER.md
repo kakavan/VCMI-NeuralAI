@@ -321,3 +321,5 @@ R1C.1 second launch: archive 71c01ac166d9ed2d0ca41f8d3b85960cf69d4276c550083b6c0
 R1C.1 native pilot PASS: report 5c0c7dc4e496ff61a7058363a15805429d34db2b63134297b7ac468d3168831b; 21/21, 2069 decisions, 238 omitted, 84.12s, six exact repeat pairs, six unseeded R1A parity checks, 390 preserved biases, 100 actual root damage draws. Winner varies in 2/3 roots. Actual morale/luck/ability draws not covered; seeded prefix-vs-checkpoint parity pending; zero labels. See detailed archive audit in CHECKPOINT-SEARCH-R1C.md.
 
 User decision: no separate morale/luck investigation; RNG stays hidden from policy, tactics evaluated across hidden seeds. Dedicated RNG-mechanic coverage deferred; R1C.1 accepted in demonstrated scope. Next proposed matched seeded backend parity then bounded paired multi-policy tactical evaluation. No code, model or label changes.
+
+TACTIC001 prepared: reuse successful R1C engine, 240 development rollouts + 160–240 seed holdout, two policies, 12 workers requested, automatic experimental ranker fit/exam. Old roots only, no promotion, server validation pending.
