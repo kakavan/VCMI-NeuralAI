@@ -325,3 +325,5 @@ User decision: no separate morale/luck investigation; RNG stays hidden from poli
 TACTIC001 prepared: reuse successful R1C engine, 240 development rollouts + 160–240 seed holdout, two policies, 12 workers requested, automatic experimental ranker fit/exam. Old roots only, no promotion, server validation pending.
 
 TACTIC002 prepared: 40 fresh source battles, 64 unique roots, 2048 paired Gym R2 branches, warm-start G20A/G31B with measured aggregate 10-column targets plus old corpus, 384 fresh full-battle exam trials, 8 parallel Gym workers. No rebuild or promotion; source-derived implementation pending server validation. See TACTIC002.md.
+
+TACTIC002 COMPLETE: 2472/2472 terminal, 64 unique roots, 256 paired aggregated samples, 213604 decisions, 5474.25s. Both full-battle candidates BETTER against G20A/G31B on fresh paired seeds: A +1.51875pp enemy, B +5.9125pp enemy, 9 more wins each /96. Independent compact audit matches. One fixed formation, own-loss CIs cross zero, no promotion. Preserve candidates; see TACTIC002-RESULT.md.
