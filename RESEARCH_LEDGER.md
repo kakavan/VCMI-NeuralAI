@@ -313,3 +313,5 @@ Published192 battles/12960 decisions/1752 examples, generation9; Qwen0/3 accepte
 ## 2026-12-25 — R1B.7 and R1C.1 preparation
 
 R1B.7 uploaded report a4d04bfe9e0db3984affe90239935d95019d6f1a6fa6e7ecb3f244e138af2905: 30/30, 15 repeat pairs, 2616 actions, 756 omitted. R1C.1 private native RNG pilot prepared in separate branch, source anchors checked, compile and execution pending. No new training labels. See research/041-human/CHECKPOINT-SEARCH-R1C.md.
+
+R1C.1 first server run (archive e14401f3b1e5d77658c4c20625fa119575f6a4b93bca0840570746544b24c896): 8/8 pretests, 763/763 compile/link, publication symbol gate failed, 0/21 battles. ABI-aware symbol check prepared; no native reseed result yet.

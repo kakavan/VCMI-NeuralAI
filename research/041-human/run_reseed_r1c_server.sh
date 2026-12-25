@@ -31,6 +31,11 @@ collect() {
     done
     [ ! -d "$RUN/plans" ] || cp -a "$RUN/plans" "$PACK/"
     [ ! -f "$NEW/SHA256SUMS" ] || cp "$NEW/SHA256SUMS" "$PACK/engine.sha256"
+    # Keep symbol evidence even when a build publication gate fails.
+    BASE="$ROOT/programs/castle-native039-server"
+    if [ -f "$BASE/r1c-server-symbols.txt" ];then
+        grep -E 'checkpoint049VerifyShadow|checkpointR1BLoad|checkpointR1BPolicy|reseedCombat053|CastleReseed053::' "$BASE/r1c-server-symbols.txt" > "$PACK/r1c-symbols.txt" || true
+    fi
     if [ "$rc" -ne 0 ] && [ -d "$RUN" ];then
         find "$RUN" -name console.log -type f -exec tail -100 {} \; > "$PACK/engine-tail.log"
     fi

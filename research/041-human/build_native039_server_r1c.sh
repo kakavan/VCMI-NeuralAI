@@ -86,9 +86,24 @@ cmake --build "$BUILD" --target vcmiclient vcmiserver --parallel "$JOBS"
 STAGE="$(mktemp -d "$ROOT/programs/.r1c-server-bin-XXXXXXXX")"
 for f in vcmiclient vcmiserver libvcmi.so;do cp -p --reflink=auto "$BIN/$f" "$STAGE/$f";done
 nm -D --defined-only -C "$STAGE/libvcmi.so" > "$BASE/r1c-server-symbols.txt"
-for symbol in checkpoint049VerifyShadow checkpointR1BLoad checkpointR1BPolicy reseedCombat053;do
+for symbol in checkpoint049VerifyShadow checkpointR1BLoad checkpointR1BPolicy;do
     grep -F "$symbol(" "$BASE/r1c-server-symbols.txt"
 done
+# std::string return type adds the GCC dual-ABI tag before '(' in nm -C output.
+grep -E 'GameRandomizer::reseedCombat053(\[abi:cxx11\])?\(int\)
+bash "$HERE/check_native039_systemort.sh" "$STAGE" "$STAGE" "$BASE/r1c-server-ldd"
+strings "$STAGE/vcmiclient" > "$BASE/r1c-client.strings"
+if grep -E 'R30.2 HUMAN CONTROL READY|VCMI_INTERACTIVE049_DIR' "$BASE/r1c-client.strings";then exit 1;fi
+(cd "$STAGE" && sha256sum vcmiclient vcmiserver libvcmi.so > SHA256SUMS)
+printf '%s\n' "$DOC_COMMIT" > "$STAGE/task-commit.txt"
+mv -T --no-clobber "$STAGE" "$DEST"
+test ! -e "$STAGE"
+echo "NATIVE039_SERVER_BUILD_READY $DEST"
+ "$BASE/r1c-server-symbols.txt"
+for symbol in begin finish draw;do
+    grep -F "CastleReseed053::$symbol(" "$BASE/r1c-server-symbols.txt"
+done
+echo "R1C_RESEED_SYMBOLS_OK"
 bash "$HERE/check_native039_systemort.sh" "$STAGE" "$STAGE" "$BASE/r1c-server-ldd"
 strings "$STAGE/vcmiclient" > "$BASE/r1c-client.strings"
 if grep -E 'R30.2 HUMAN CONTROL READY|VCMI_INTERACTIVE049_DIR' "$BASE/r1c-client.strings";then exit 1;fi
