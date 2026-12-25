@@ -38,5 +38,6 @@ trap 'exit 143' TERM
     export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
     unset CASTLE_RESEED CASTLE_RESEED_TURN CASTLE_RESEED_REQUEST PYTHONPATH PYTHONHOME LD_LIBRARY_PATH
     "$PY" -m py_compile "$HERE/tactic003.py" "$HERE/tactic003_worker.py" "$HERE/pack_tactic003.py"
+    "$PY" "$HERE/test_tactic003.py" -v
     "$PY" -u "$HERE/tactic003.py" --root "$ROOT" --review "$REVIEW" --lab "$LAB" --gate "$GATE" --out "$RUN" --hours "$HOURS" --series "$SERIES" --qwen-model "$MODEL" --llama-server "$LLAMA"
 ) 2>&1 | tee "$LOG"

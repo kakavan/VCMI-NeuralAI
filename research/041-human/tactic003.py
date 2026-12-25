@@ -114,7 +114,7 @@ def select_positions(a,C,models,old,prior):
         case=a.out/'battles'/f'source-{seed}'
         policy=TEAMS if (seed-T.SOURCE_SEEDS[0])%2==0 else TEAMS[::-1]
         rows,z=T.terminal(C,case,seed,BASE,policy)
-        split='test' if (seed-T.SOURCE_SEEDS[0])%4==3 else 'train'
+        split='test' if (seed-T.SOURCE_SEEDS[0])%8 in (3,6) else 'train'
         sources.append(dict(seed=seed,split=split,status='CAP' if z is None else 'COMPLETE',decisions=len(rows)))
         if z is None:continue
         for side,team in enumerate(policy):
@@ -123,7 +123,18 @@ def select_positions(a,C,models,old,prior):
             pool=[r for r in rows if r['side']==side and len(r['legal_ids'])>=4 and r['canonical_sha256'] not in seen and not r['inactivity_guard']]
             if not pool:continue
             # Only pre-action information ranks positions. Terminal result used solely to reject caps.
-            r=max(pool,key=lambda r:(root_score(r,INDEX,st),-r['turn']))
+            def priority(r):
+                base=root_score(r,INDEX,st)
+                speed=0.
+                if st in ('tempo','exposure','support'):
+                    try:
+                        _,alias=decode_board(load(case/'battle'/f'board-{r["turn"]:04d}.json'))
+                        need(alias[0]==side,'actor side')
+                        speed=float(r['slots']['Speed'][side][alias[1]] or 0)
+                    except (OSError,ValueError,TypeError,KeyError,IndexError):
+                        pass
+                return base+speed/18,-r['turn']
+            r=max(pool,key=priority)
             bp=case/'battle';g=C.read_graph(bp,r)
             m=menu(r,INDEX,st,seed);x=C.T.matrix(g,r)
             need(x.shape==(len(r['legal_ids']),901),'root features')
@@ -228,6 +239,8 @@ class Qwen:
         model=self.a.qwen_model
         need(model.is_file() and Path(str(model).replace('00001-of-00002','00002-of-00002')).is_file(),'local two-part Qwen4 model missing; do not download')
         need(self.a.llama_server.is_file() and shutil.which('taskset'),'llama-server/taskset missing')
+        available=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))
+        need(available>=48*1024**2,'Qwen startup needs 48 GiB available RAM')
         self.log=(self.a.out/'qwen-server.log').open('wb')
         args=['taskset','-c',','.join(map(str,self.cpus)),str(self.a.llama_server),'-m',str(model),'-ngl','0','-t','4','-tb','4',
               '-c','32768','-np','1','--no-context-shift','--jinja','--host','127.0.0.1','--port',str(PORT),'--alias','castle-qwen']
@@ -449,7 +462,7 @@ def main():
             if split=='train':
                 initial=future.result()
                 memory=[dict(rule=r,result=judge(C,R,r,pp,table,'train')) for r in initial]
-                save(a.out/'qwen-memory-train.json',memory)
+                save(a.out/'qwen-memory-initial.json',memory)
                 # Refine from train outcomes ONLY. This request overlaps test rollouts.
                 refine=pool.submit(q.ask,R,'measured',dict(prompt,memory=memory,examples=lessons(pp,table)))
                 dev_complete=len([b for b in table if b['split']=='train'])==len(batch_roots)
@@ -459,6 +472,7 @@ def main():
         rules={R.rule_id(r):r for r in initial+more}
         evaluated=[dict(rule_id=k,rule=r,train=judge(C,R,r,pp,table,'train')) for k,r in rules.items()]
         save(a.out/'qwen-rules-train.json',evaluated)
+        save(a.out/'qwen-memory-train.json',evaluated)
         passed=[r for r in evaluated if r['train']['verdict']=='BETTER']
         chosen=max(passed,key=lambda r:(r['train']['enemy_gain'],-r['train']['own_change'],r['rule_id'])) if passed else None
         save(a.out/'qwen-frozen-selection.json',chosen)
@@ -478,7 +492,11 @@ def main():
         T.resource(a);exam_all(a,C,exam,report)
         checkpoint('rule_confirm')
         if chosen is not None and chosen['test']['verdict']=='BETTER' and time.monotonic()-started<(a.hours-.25)*3600:
-            T.resource(a);report['rule_confirmation']=full_rule(a,C,E,chosen['rule'],rule_seeds,models)
+            try:
+                T.resource(a);report['rule_confirmation']=full_rule(a,C,E,chosen['rule'],rule_seeds,models)
+            except Exception as e:
+                report['rule_confirmation']={'status':'FAILED','error':repr(e)}
+                print('TACTIC003_RULE_CONFIRM_FAILED',repr(e),flush=True)
         else:report['rule_confirmation']={'status':'NOT_RUN','reason':'no held-out BETTER rule or time reserve'}
         report.update(status='TACTIC003_COMPLETE' if len(table)==len(pp) else 'TACTIC003_BUDGET_LIMIT_COMPLETE',
                       stage='complete',all_development_roots=dev_complete)
@@ -486,6 +504,7 @@ def main():
     finally:
         if q:q.close()
         if pool:pool.shutdown(wait=True,cancel_futures=True)
+        if q:q.close()
         if eng:
             for lock in eng.locks:lock.close()
         report['wall_seconds']=time.monotonic()-started
