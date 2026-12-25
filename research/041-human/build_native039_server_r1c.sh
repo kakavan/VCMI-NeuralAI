@@ -89,17 +89,8 @@ nm -D --defined-only -C "$STAGE/libvcmi.so" > "$BASE/r1c-server-symbols.txt"
 for symbol in checkpoint049VerifyShadow checkpointR1BLoad checkpointR1BPolicy;do
     grep -F "$symbol(" "$BASE/r1c-server-symbols.txt"
 done
-# std::string return type adds the GCC dual-ABI tag before '(' in nm -C output.
-grep -E 'GameRandomizer::reseedCombat053(\[abi:cxx11\])?\(int\)
-bash "$HERE/check_native039_systemort.sh" "$STAGE" "$STAGE" "$BASE/r1c-server-ldd"
-strings "$STAGE/vcmiclient" > "$BASE/r1c-client.strings"
-if grep -E 'R30.2 HUMAN CONTROL READY|VCMI_INTERACTIVE049_DIR' "$BASE/r1c-client.strings";then exit 1;fi
-(cd "$STAGE" && sha256sum vcmiclient vcmiserver libvcmi.so > SHA256SUMS)
-printf '%s\n' "$DOC_COMMIT" > "$STAGE/task-commit.txt"
-mv -T --no-clobber "$STAGE" "$DEST"
-test ! -e "$STAGE"
-echo "NATIVE039_SERVER_BUILD_READY $DEST"
- "$BASE/r1c-server-symbols.txt"
+# Accept the GCC dual-ABI tag, and require the complete signature.
+grep -E 'GameRandomizer::reseedCombat053(\[abi:cxx11\])?\(int\)$' "$BASE/r1c-server-symbols.txt"
 for symbol in begin finish draw;do
     grep -F "CastleReseed053::$symbol(" "$BASE/r1c-server-symbols.txt"
 done
