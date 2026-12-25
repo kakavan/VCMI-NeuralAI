@@ -1,0 +1,115 @@
+{
+  "lib/CRandomGenerator.h": {
+    "git_blob": "220a1b1593ed5a25290850a2f466450ca1f271a2",
+    "edits": [
+      [
+        "\tvoid setSeed(int seed);",
+        "\tvoid setSeed(int seed);\n\tstd::string reseedState053() const { std::ostringstream s; s << rand; return s.str(); }"
+      ]
+    ]
+  },
+  "lib/callback/GameRandomizer.h": {
+    "git_blob": "3aba4ced275cf663ba1c03439c3ed478c4ba54ca",
+    "edits": [
+      [
+        "#include \"CRandomGenerator.h\"",
+        "#include \"CRandomGenerator.h\"\n\nclass GameRandomizer;\nnamespace CastleReseed053 {\nDLL_LINKAGE bool begin(GameRandomizer &, int side, bool unitAction);\nDLL_LINKAGE void finish(bool accepted);\nDLL_LINKAGE void draw(const char *, int64_t value, int64_t lower, int64_t upper);\n}"
+      ],
+      [
+        "bool roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue);",
+        "bool roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue, const char * stream = nullptr);\n\tint32_t bias053() const { return accumulatedBias; }"
+      ],
+      [
+        "bool roll(int successChance, int totalWeight, int biasValue);",
+        "bool roll(int successChance, int totalWeight, int biasValue, const char * stream = nullptr);\n\tvoid reseed053(int seed) { generator.setSeed(seed); }\n\tstd::string state053() const { return generator.reseedState053(); }\n\tint32_t bias053() const { return bias.bias053(); }"
+      ],
+      [
+        "\tbool rollMoraleLuck(std::map<ObjectInstanceID, RandomGeneratorWithBias> & seeds, ObjectInstanceID actor, int moraleLuckValue, EGameSettings biasValue, EGameSettings diceSize, EGameSettings diceWeights);",
+        "\tbool rollMoraleLuck(std::map<ObjectInstanceID, RandomGeneratorWithBias> & seeds, ObjectInstanceID actor, int moraleLuckValue, EGameSettings biasValue, EGameSettings diceSize, EGameSettings diceWeights, const char * stream);"
+      ],
+      [
+        "\tvoid setSeed(int newSeed);",
+        "\tvoid setSeed(int newSeed);\n\tstd::string reseedCombat053(int seed);"
+      ]
+    ]
+  },
+  "lib/callback/GameRandomizer.cpp": {
+    "git_blob": "34da1f0014390092200ca1c8929e7408806087e3",
+    "edits": [
+      [
+        "#include \"GameRandomizer.h\"",
+        "#include \"GameRandomizer.h\"\n#include <cstdlib>\n#include <filesystem>\n#include <fstream>\n#include <memory>\n#include <sstream>\n#include <stdexcept>\n#include <vector>"
+      ],
+      [
+        "bool RandomizationBias::roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue)",
+        "bool RandomizationBias::roll(vstd::RNG & generator, int successChance, int totalWeight, int biasValue, const char * stream)"
+      ],
+      [
+        "\tint newRoll = generator.nextInt(1, totalWeight);",
+        "\tint newRoll = generator.nextInt(1, totalWeight);\n\tCastleReseed053::draw(stream, newRoll, 1, totalWeight);"
+      ],
+      [
+        "bool RandomGeneratorWithBias::roll(int successChance, int totalWeight, int biasValue)",
+        "bool RandomGeneratorWithBias::roll(int successChance, int totalWeight, int biasValue, const char * stream)"
+      ],
+      [
+        "return bias.roll(generator, successChance, totalWeight, biasValue);",
+        "return bias.roll(generator, successChance, totalWeight, biasValue, stream);"
+      ],
+      [
+        "bool GameRandomizer::rollMoraleLuck(std::map<ObjectInstanceID, RandomGeneratorWithBias> & seeds, ObjectInstanceID actor, int moraleLuckValue, EGameSettings biasValueSetting, EGameSettings diceSizeSetting, EGameSettings chanceVectorSetting)",
+        "bool GameRandomizer::rollMoraleLuck(std::map<ObjectInstanceID, RandomGeneratorWithBias> & seeds, ObjectInstanceID actor, int moraleLuckValue, EGameSettings biasValueSetting, EGameSettings diceSizeSetting, EGameSettings chanceVectorSetting, const char * stream)"
+      ],
+      [
+        "return seeds.at(actor).roll(chanceVector[chanceIndex], diceSize, biasValue);",
+        "return seeds.at(actor).roll(chanceVector[chanceIndex], diceSize, biasValue, stream);"
+      ],
+      [
+        "\treturn rollMoraleLuck(goodMoraleSeed, actor, moraleValue, EGameSettings::COMBAT_MORALE_BIAS, EGameSettings::COMBAT_MORALE_DICE_SIZE, EGameSettings::COMBAT_GOOD_MORALE_CHANCE);",
+        "\treturn rollMoraleLuck(goodMoraleSeed, actor, moraleValue, EGameSettings::COMBAT_MORALE_BIAS, EGameSettings::COMBAT_MORALE_DICE_SIZE, EGameSettings::COMBAT_GOOD_MORALE_CHANCE, \"goodMorale\");"
+      ],
+      [
+        "\treturn rollMoraleLuck(badMoraleSeed, actor, moraleValue, EGameSettings::COMBAT_MORALE_BIAS, EGameSettings::COMBAT_MORALE_DICE_SIZE, EGameSettings::COMBAT_BAD_MORALE_CHANCE);",
+        "\treturn rollMoraleLuck(badMoraleSeed, actor, moraleValue, EGameSettings::COMBAT_MORALE_BIAS, EGameSettings::COMBAT_MORALE_DICE_SIZE, EGameSettings::COMBAT_BAD_MORALE_CHANCE, \"badMorale\");"
+      ],
+      [
+        "\treturn rollMoraleLuck(goodLuckSeed, actor, luckValue, EGameSettings::COMBAT_LUCK_BIAS, EGameSettings::COMBAT_LUCK_DICE_SIZE, EGameSettings::COMBAT_GOOD_LUCK_CHANCE);",
+        "\treturn rollMoraleLuck(goodLuckSeed, actor, luckValue, EGameSettings::COMBAT_LUCK_BIAS, EGameSettings::COMBAT_LUCK_DICE_SIZE, EGameSettings::COMBAT_GOOD_LUCK_CHANCE, \"goodLuck\");"
+      ],
+      [
+        "\treturn rollMoraleLuck(badLuckSeed, actor, luckValue, EGameSettings::COMBAT_LUCK_BIAS, EGameSettings::COMBAT_LUCK_DICE_SIZE, EGameSettings::COMBAT_BAD_LUCK_CHANCE);",
+        "\treturn rollMoraleLuck(badLuckSeed, actor, luckValue, EGameSettings::COMBAT_LUCK_BIAS, EGameSettings::COMBAT_LUCK_DICE_SIZE, EGameSettings::COMBAT_BAD_LUCK_CHANCE, \"badLuck\");"
+      ],
+      [
+        "return combatAbilitySeed.at(actor).roll(percentageChance, 100, biasValue);",
+        "return combatAbilitySeed.at(actor).roll(percentageChance, 100, biasValue, \"combatAbility\");"
+      ],
+      [
+        "void GameRandomizer::setSeed(int newSeed)\n{\n\tglobalRandomNumberGenerator.setSeed(newSeed);\n}",
+        "void GameRandomizer::setSeed(int newSeed)\n{\n\tglobalRandomNumberGenerator.setSeed(newSeed);\n}\n\nnamespace {\nstruct Root053 {\n    std::filesystem::path dir;\n    int seed, turn, side;\n    std::string states;\n    std::vector<std::string> draws;\n};\nthread_local std::unique_ptr<Root053> active053;\nint derived053(int seed, uint64_t domain, uint32_t actor)\n{\n    uint64_t z=(static_cast<uint64_t>(seed)<<32) ^ (domain<<24) ^ actor;\n    z+=0x9e3779b97f4a7c15ULL;\n    z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;\n    z=(z^(z>>27))*0x94d049bb133111ebULL;\n    z^=z>>31;\n    return static_cast<int>(1+z%2147483646ULL);\n}\nvoid write053(const std::filesystem::path & p,const std::string & s)\n{\n    if(std::filesystem::exists(p)) throw std::runtime_error(\"053 receipt exists\");\n    auto tmp=p;tmp+=\".tmp\";\n    std::ofstream out(tmp);out.exceptions(std::ios::badbit|std::ios::failbit);\n    out<<s<<'\\n';out.close();std::filesystem::rename(tmp,p);\n}\n}\nstd::string GameRandomizer::reseedCombat053(int seed)\n{\n    if(seed<=0 || seed>=2147483647) throw std::runtime_error(\"053 seed range\");\n    auto old=globalRandomNumberGenerator.reseedState053();\n    globalRandomNumberGenerator.setSeed(seed);\n    std::ostringstream out;\n    out<<\"{\\\"global_before\\\":\\\"\"<<old<<\"\\\",\\\"global_after\\\":\\\"\"\n       <<globalRandomNumberGenerator.reseedState053()<<\"\\\",\\\"existing_streams\\\":[\";\n    bool first=true;\n    auto change=[&](auto & streams,const char * name,uint64_t domain)\n    {\n        for(auto & entry:streams)\n        {\n            auto actor=entry.first.getNum();\n            auto & rng=entry.second;\n            auto before=rng.state053();auto bias=rng.bias053();\n            int s=derived053(seed,domain,static_cast<uint32_t>(actor));\n            rng.reseed053(s);\n            if(rng.bias053()!=bias)throw std::runtime_error(\"053 bias changed\");\n            if(!first)out<<',';\n            first=false;\n            out<<\"{\\\"stream\\\":\\\"\"<<name<<\"\\\",\\\"actor\\\":\"<<actor\n               <<\",\\\"seed\\\":\"<<s<<\",\\\"before\\\":\\\"\"<<before<<\"\\\",\\\"after\\\":\\\"\"<<rng.state053()\n               <<\"\\\",\\\"bias_before\\\":\"<<bias<<\",\\\"bias_after\\\":\"<<rng.bias053()<<'}';\n        }\n    };\n    change(goodMoraleSeed,\"goodMorale\",1);change(badMoraleSeed,\"badMorale\",2);\n    change(goodLuckSeed,\"goodLuck\",3);change(badLuckSeed,\"badLuck\",4);\n    change(combatAbilitySeed,\"combatAbility\",5);\n    out<<\"]}\";return out.str();\n}\nbool CastleReseed053::begin(GameRandomizer & rng,int side,bool unitAction)\n{\n    const char * name=std::getenv(\"CASTLE_RESEED_REQUEST\");\n    if(!name)return false;\n    std::filesystem::path p(name);\n    if(!std::filesystem::exists(p))return false;\n    if(active053 || !unitAction || !p.is_absolute())throw std::runtime_error(\"053 root boundary\");\n    std::ifstream in(p);\n    int seed=0,turn=0,wanted=-1;std::string extra;\n    if(!(in>>seed>>turn>>wanted) || (in>>extra) || turn<1 || wanted!=side)\n        throw std::runtime_error(\"053 request\");\n    in.close();\n    const char * es=std::getenv(\"CASTLE_RESEED\");\n    const char * et=std::getenv(\"CASTLE_RESEED_TURN\");\n    if(!es || !et || std::to_string(seed)!=es || std::to_string(turn)!=et)\n        throw std::runtime_error(\"053 request identity\");\n    auto used=p;used+=\".consumed\";\n    if(std::filesystem::exists(used))throw std::runtime_error(\"053 duplicate root\");\n    std::filesystem::rename(p,used);\n    auto root=std::make_unique<Root053>();\n    root->dir=p.parent_path();root->seed=seed;root->turn=turn;root->side=side;\n    root->states=rng.reseedCombat053(seed);active053=std::move(root);return true;\n}\nvoid CastleReseed053::draw(const char * stream,int64_t value,int64_t lower,int64_t upper)\n{\n    if(!active053 || !stream)return;\n    std::ostringstream s;\n    s<<\"{\\\"stream\\\":\\\"\"<<stream<<\"\\\",\\\"value\\\":\"<<value<<\",\\\"lower\\\":\"<<lower<<\",\\\"upper\\\":\"<<upper<<'}';\n    active053->draws.push_back(s.str());\n}\nvoid CastleReseed053::finish(bool accepted)\n{\n    auto root=std::move(active053);\n    if(!root || !accepted)throw std::runtime_error(\"053 rejected action\");\n    std::ostringstream d;d<<\"{\\\"turn\\\":\"<<root->turn<<\",\\\"draws\\\":[\";\n    bool first=true;\n    for(const auto & s:root->draws){if(!first)d<<',';first=false;d<<s;}\n    d<<\"]}\";write053(root->dir/\"root-roll.json\",d.str());\n    std::ostringstream r;r<<\"{\\\"seed\\\":\"<<root->seed<<\",\\\"turn\\\":\"<<root->turn\n       <<\",\\\"side\\\":\"<<root->side<<\",\\\"scope\\\":\\\"player_action_resolution\\\",\\\"rng\\\":\"<<root->states<<'}';\n    write053(root->dir/\"reseed.json\",r.str());\n}\n"
+      ]
+    ]
+  },
+  "lib/battle/BattleInfo.cpp": {
+    "git_blob": "13999bb8c44b9e773b4859abd561d71fd8f137ab",
+    "edits": [
+      [
+        "#include \"../callback/IGameInfoCallback.h\"",
+        "#include \"../callback/IGameInfoCallback.h\"\n#include \"../callback/GameRandomizer.h\""
+      ],
+      [
+        "\t\tfor(int32_t g = 0; g < howManyToAv; ++g)\n\t\t\tsum += rng.nextInt64(damage.min, damage.max);",
+        "\t\tfor(int32_t g = 0; g < howManyToAv; ++g)\n\t\t{\n\t\t\tconst auto roll = rng.nextInt64(damage.min, damage.max);\n\t\t\tCastleReseed053::draw(\"damage\", roll, damage.min, damage.max);\n\t\t\tsum += roll;\n\t\t}"
+      ]
+    ]
+  },
+  "server/battles/BattleActionProcessor.cpp": {
+    "git_blob": "abe3e0e456e94b46cdccfd73e245a42adecef32e",
+    "edits": [
+      [
+        "\treturn makeBattleActionImpl(battle, ba);\n}\n\nvoid BattleActionProcessor::runPredefinedReaction",
+        "\tconst bool root053 = CastleReseed053::begin(*gameHandler->randomizer, static_cast<int>(ba.side), ba.isUnitAction());\n\tconst bool result = makeBattleActionImpl(battle, ba);\n\tif(root053) CastleReseed053::finish(result);\n\treturn result;\n}\n\nvoid BattleActionProcessor::runPredefinedReaction"
+      ]
+    ]
+  }
+}
