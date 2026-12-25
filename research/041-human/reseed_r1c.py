@@ -12,7 +12,8 @@ from native_replay042 import events
 from import_human041 import atomic,encoded,digest,need,read_archive
 from prepare_roots_r1b import ROOTS,sha,load
 
-PILOT={7:1006,24:1113,0:1018} # two actual attacks and non-attack control, fixed before reseed
+from r1c_seed_receipt import verify as verify_seed_receipt
+PILOT={7:1006,24:1113,0:527} # actual attacks and lowest-id non-attack control, no outcome ranking
 SEEDS=(910001,910002,910003,910004)
 ALT_REPORT='a4d04bfe9e0db3984affe90239935d95019d6f1a6fa6e7ecb3f244e138af2905'
 
@@ -238,7 +239,7 @@ def cold(a,src,m,spec,reference,saved,row):
         receipt=load(a.run/'reseed.json');roll=load(a.run/'root-roll.json')
         need((receipt['seed'],receipt['turn'],receipt['side'],receipt['scope'])==(a.seed,m['step'],m['root_side'],'private_root_action_and_flow'),'engine reseed receipt')
         need(roll['turn']==m['step'],'draw turn')
-        rng=receipt['rng'];need(rng['global_before']!=rng['global_after'],'global RNG unchanged')
+        rng=receipt['rng'];verify_seed_receipt(a.seed,rng)
         keys=set()
         for x in rng['existing_streams']:
             key=(x['stream'],x['actor'])
@@ -282,6 +283,10 @@ def compare(rows):
         def before(z):
             return sorted((x['stream'],x['actor'],x['before'],x['bias_before']) for x in z['existing_streams'])
         need(all(before(z)==before(rngs[0]) for z in rngs),'existing stream before mismatch')
+        for stream in before(rngs[0]):
+            name,actor=stream[:2]
+            after=[next(x['after'] for x in z['existing_streams'] if (x['stream'],x['actor'])==(name,actor)) for z in rngs]
+            need(len(set(after))==len(SEEDS),'existing stream seed collision')
         if root in (7,24):
             draws=[tuple(x['value'] for x in z['roll']['draws'] if x['stream']=='damage' and x['phase']=='action') for z in seeded]
             need(all(draws) and len(set(draws))>=2,'actual attack damage variation not demonstrated')

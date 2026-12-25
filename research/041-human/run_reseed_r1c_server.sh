@@ -55,6 +55,7 @@ trap collect EXIT
     test "$available_kib" -ge $((16*1024*1024)) || { echo "Insufficient available RAM for four workers (16 GiB conservative minimum)"; exit 1; }
     test "$(df -Pk "$ROOT" | awk 'END{print $4}')" -ge $((100*1024*1024))
     "$PY" -m py_compile "$HERE/reseed_r1c.py" "$HERE/reseed_r1c_patch.py"
+    "$PY" "$HERE/r1c_seed_receipt.py" -v
     exec 9>"$ROOT/castle-dual042/campaign.lock";flock -n 9
     bash -n "$HERE/build_native039_server_r1c.sh"
     bash "$HERE/build_native039_server_r1c.sh"
