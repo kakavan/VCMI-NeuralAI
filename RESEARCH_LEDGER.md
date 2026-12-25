@@ -309,3 +309,7 @@ Published192 battles/12960 decisions/1752 examples, generation9; Qwen0/3 accepte
 ## 2026-12-23 — PROGRESS037 and universal trainer decision
 - PROGRESS037 holdout: all 576 complete, no caps/mismatches; G0031 B 87/96 wins, enemy98.46%/own73.11%; G0020 A 75/96, enemy96.32%/own84.76%. G31 A worse than G20 A under primary; G31 B primary vs G20 B inconclusive despite more wins and lower own losses. One initial formation only. [Full analysis](research/037-progress/HOLDOUT-RESULT.md). Preserve candidates, no automatic promotion. Research next; independent future test split needed.
 - User approved [Universal Trainer Core 0.4.0](research/trainer/UNIVERSAL-TRAINER-ARCHITECTURE.md): native GUI, replaceable scenario and model packages, versioned protocol, no recompilation for compatible packages. Defer implementation until next models to test. No browser trainer; Native039 experimental only. No engine/model code changes in this documentation update.
+
+## 2026-12-25 — R1B.7 and R1C.1 preparation
+
+R1B.7 uploaded report a4d04bfe9e0db3984affe90239935d95019d6f1a6fa6e7ecb3f244e138af2905: 30/30, 15 repeat pairs, 2616 actions, 756 omitted. R1C.1 private native RNG pilot prepared in separate branch, source anchors checked, compile and execution pending. No new training labels. See research/041-human/CHECKPOINT-SEARCH-R1C.md.
