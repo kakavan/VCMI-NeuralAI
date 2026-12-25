@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+trap 'rc=$?; printf "FAILED rc=%s file=%s line=%s command=%s\n" "$rc" "$0" "$LINENO" "$BASH_COMMAND" >&2; exit "$rc"' ERR
 BASE="/mnt/games/LinuxGames/vcmi/castle-native039"
 SRC="$BASE/src"
 REMOTE="$HOME/media_remote/mnt/pci1_hp/Projects/VCMI-NeuralAI"
 DEST="$REMOTE/programs/castle-native039-server"
 PIN=5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
+echo "===== PC SOURCE TRANSFER PREFLIGHT ====="
+printf 'Source: %s\nDestination: %s\n' "$SRC" "$DEST"
 mountpoint -q /mnt/games
 test -d "$REMOTE/programs/dual042-runtime/bin"
 test "$(git -C "$SRC" rev-parse HEAD)" = "$PIN"

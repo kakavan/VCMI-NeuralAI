@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+trap 'rc=$?; printf "FAILED rc=%s file=%s line=%s command=%s\n" "$rc" "$0" "$LINENO" "$BASH_COMMAND" >&2; exit "$rc"' ERR
 ROOT=/mnt/pci1_hp/Projects/VCMI-NeuralAI
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BASE="$ROOT/programs/castle-native039-server"
@@ -11,7 +12,12 @@ DEST="$ROOT/programs/checkpoint-search-r1b-auto-r2-server-bin"
 PY="$ROOT/programs/vcmi-gym026/venv313/bin/python"
 PIN=5f7a0bcededbbf955621cc11ca6fbaba3aeb191c
 command -v cmake;command -v ninja;command -v c++
-test -d "$SRC";test -f "$BASE/source.sha256"
+echo "===== SERVER SOURCE PREFLIGHT ====="
+printf 'Source: %s\nManifest: %s\n' "$SRC" "$BASE/source.sha256"
+if [ ! -d "$SRC" ] || [ ! -f "$BASE/source.sha256" ]; then
+    echo "SOURCE_TRANSFER_REQUIRED: run transfer_native039_source.sh once on the PC; source directory or manifest absent" >&2
+    exit 1
+fi
 exec 8>"$BASE/native-build.lock";flock -n 8
 test "$(git -C "$SRC" rev-parse HEAD)" = "$PIN"
 test "$(git -C "$SRC" rev-parse --absolute-git-dir)" = "$SRC/.git"
