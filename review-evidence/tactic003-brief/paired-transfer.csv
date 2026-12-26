@@ -1,0 +1,5 @@
+split,team,roots,alternative_pairs,saturated_baseline_roots,positive_enemy,strict_both,both_policy_positive,selected_changed,selected_eval_enemy_positive,selected_eval_strict_both,mean_select_enemy_gain_pp,mean_eval_enemy_gain_pp,mean_eval_own_change_pp
+train,A,72,216,8,84,36,52,46,37,19,3.8667,3.3000,-1.6819
+train,B,72,216,43,28,20,2,42,11,9,0.7667,0.9882,-2.8681
+test,A,24,72,0,29,9,13,17,15,6,4.0312,3.5604,-0.8625
+test,B,24,72,15,15,9,5,15,5,3,0.5521,0.5500,-2.0542
