@@ -41,12 +41,28 @@ def summarize(captures,branches):
     rows=[]
     for z in branches:
         b=idx[z['source_lane']];j=load(Path(z['lane'])/'job.json')
-        r=load(Path(j['capture'])/'capture.json')['root'];s=str(r['side'])
+        folder=Path(j['capture']);r=load(folder/'capture.json')['root'];s=str(r['side'])
         x,y=z['metrics'][s],b['metrics'][s]
+        c=next(c for c in b['captures'] if c['path']==j['capture'])
+        need(sha(folder/'opportunities.json')==c['opportunities_sha256'] and
+             sha(Path(z['lane'])/'opportunities.json')==z['opportunities_sha256'],'opportunity evidence hash')
+        def window(p):
+            notes=load(p)['window'];own=[n for n in notes if n['side']==r['side']]
+            opp=[n for n in notes if n['side']!=r['side']]
+            other=[n for n in own if n['actor']!=r['actor']]
+            first=opp[0] if opp else None
+            return dict(observed=len(notes),ally_activations=len(own),enemy_activations=len(opp),
+                other_ally_followup_legal=sum(n['root_target_attack_count']>0 for n in other),
+                other_ally_followup_actual=sum(n['action']['type'] in (3,4) and n['action']['target']==r['target'] for n in other),
+                first_enemy_actor=first['actor'] if first else None,
+                first_enemy_shooter_targets=len(first['shooter_targets']) if first else None,
+                first_enemy_attack_targets=len(first['attack_targets']) if first else None)
+        w0,w1=window(folder/'opportunities.json'),window(Path(z['lane'])/'opportunities.json')
         rows.append(dict(source=z['source_lane'],seed=z['seed'],root=r,action=z['intervention'],role=j['role'],
             enemy_gain=100*(x['enemy_loss']-y['enemy_loss']),own_change=100*(x['own_loss']-y['own_loss']),
             win_change=x['win']-y['win'],shooter_remaining_gain=100*(x['own_shooter_remaining']-y['own_shooter_remaining']),
-            baseline_metrics=y,alternative_metrics=x))
+            baseline_metrics=y,alternative_metrics=x,baseline_window=w0,alternative_window=w1,
+            first_enemy_same_actor=(w0['first_enemy_actor']==w1['first_enemy_actor']) if w0['first_enemy_actor'] and w1['first_enemy_actor'] else None))
     return rows
 def main():
     p=argparse.ArgumentParser()

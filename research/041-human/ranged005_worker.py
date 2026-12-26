@@ -24,7 +24,7 @@ class Replay:
              digest(encoded(self.records))==self.oldz['decision_sha256'],'source traces')
         need(len(self.notes)==len(self.records)==self.oldz['executed'],'source coverage')
         self.roots={r['step']:r for r in select(self.notes)}
-        self.capture=[];self.window=[];self.forced=False
+        self.capture=[];self.window=[];self.natural_windows={};self.forced=False
         self.root=load(Path(j['capture'])/'capture.json') if j['mode']=='branch' else None
         if self.root:
             need(sha(Path(j['capture'])/'capture.json')==j['capture_sha256'],'capture hash')
@@ -68,11 +68,17 @@ class Replay:
                 self.p,n=force(self.p,pre,n,row,hist,z,t,facts,d,aid);n=annotate(n)
                 self.forced=True
                 atomic(self.a.out/'intervention.json',encoded(dict(root=evidence,actual=n)))
-        if rootstep is not None and rootstep<step<=rootstep+8:
+        if rootstep is None:
+            active=[(k,r) for k,r in self.roots.items() if k<step<=k+8]
+        else:
+            active=[(rootstep,self.root['root'])] if rootstep<step<=rootstep+8 else []
+        if active:
             rows=legal_rows(row,facts,z)
-            o=opportunity(rows,n,self.root['natural']['action']['target'])
-            o.update(step=step,chosen=n['chosen'],action=n['action'])
-            self.window.append(o)
+            for k,r in active:
+                o=opportunity(rows,n,r['target'])
+                o.update(step=step,chosen=n['chosen'],action=n['action'])
+                if rootstep is None:self.natural_windows.setdefault(k,[]).append(o)
+                else:self.window.append(o)
         return n
 
 def adapt(replay):
@@ -113,10 +119,16 @@ def main():
             need(notes==replay.notes and records==replay.records,'full original replay parity')
             need(all(z[k]==replay.oldz[k] for k in ('executed','decision_sha256','native_sha256','terminal','root_post','pre_action_rng')),'full original native parity')
             need(len(replay.capture)==len(replay.roots),'capture coverage')
+            for c in replay.capture:
+                window=replay.natural_windows.get(c['step'],[])
+                path0=Path(c['path'])/'opportunities.json'
+                atomic(path0,encoded(dict(window=window)))
+                c['opportunities_sha256']=sha(path0)
         else:
             need(replay.forced and notes[replay.root['step']-1]['chosen']==j['intervention'],'forced action coverage')
             need(records[:replay.root['step']-1]==replay.records[:replay.root['step']-1],'exact replayed prefix')
             atomic(a.out/'opportunities.json',encoded(dict(window=replay.window)))
+            z['opportunities_sha256']=sha(a.out/'opportunities.json')
         q=load(Path(j['package'])/'roots/root-0/root-request.json')
         per={str(s):RW.metrics(z,notes,q,s) for s in (0,1)}
         z.update(mode=j['mode'],source_lane=j['source_lane'],attacker=j['attacker'],defender=j['defender'],

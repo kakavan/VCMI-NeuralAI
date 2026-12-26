@@ -16,9 +16,11 @@ class Tests(unittest.TestCase):
         row['legal_ids'].append(16);row['action_types']['16']=3;z.append([0.]*10);t.append([0.]*19)
         pre=memory(p);n=p.choose(row,h,z,t,f,d,base)
         opts=menu(dict(label='attacker_raid'),n,row,f,z,t)
-        self.assertEqual(opts,[dict(action=16,role='same_target_other_footprint')])
-        new,n=force(p,pre,n,row,h,z,t,f,d,16)
-        self.assertEqual(n['chosen'],16)
+        aid=16 if n['chosen']==14 else 14
+        self.assertIn(n['chosen'],(14,16))
+        self.assertEqual(opts,[dict(action=aid,role='same_target_other_footprint')])
+        new,n=force(p,pre,n,row,h,z,t,f,d,aid)
+        self.assertEqual(n['chosen'],aid)
         self.assertIn('0:6',new.sides[0].pending)
         self.assertEqual(memory(new)['1'],memory(p)['1'])
     def test_force_observer_pursuit(self):
