@@ -32,7 +32,7 @@ trap 'exit 143' TERM
     export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
     unset CASTLE_RESEED CASTLE_RESEED_TURN CASTLE_RESEED_REQUEST PYTHONPATH PYTHONHOME LD_LIBRARY_PATH
     (cd "$RT/bin" && sha256sum -c SHA256SUMS)
-    "$PY" -m py_compile "$HERE/ranged001.py" "$HERE/ranged001_worker.py" "$HERE/ranged001_policy.py" "$HERE/pack_snapshot001.py"
+    "$PY" -m py_compile "$HERE/ranged001.py" "$HERE/ranged001_worker.py" "$HERE/ranged001_policy.py" "$HERE/ranged001_tempo.py" "$HERE/pack_snapshot001.py"
     "$PY" "$HERE/test_snapshot001.py" -v
     "$PY" "$HERE/test_snapshot002.py" -v
     "$PY" "$HERE/test_snapshot003.py" -v

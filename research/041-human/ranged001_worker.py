@@ -8,13 +8,19 @@ import reseed_r1c as R
 from import_human041 import atomic,encoded,digest,need,STACK
 from prepare_roots_r1b import load,sha
 from ranged001_policy import Strategy,SHOOTERS,slot,side
+from ranged001_tempo import make_strategy
 from collections import Counter
 
 def observe(P,strategy,row,hist,z,t,facts,graph):
     from castle_tactics007 import geometry,edges
     _,dist=geometry(tuple(sorted((a,b) for a,b,_ in edges(graph,('Hex','Adjacent','Hex')))))
     base=int(P.greedy(row,hist,z,t))
-    return strategy.choose(row,hist,z,t,facts,dist,base)
+    note=strategy.choose(row,hist,z,t,facts,dist,base)
+    # The audit is observational only; speed and current queue are never seed-derived.
+    meta={v['id']:dict(zip(facts['stack_columns'],v['stats'])) for v in facts['stacks']}
+    for v in note['stacks']:
+        v.update(speed=meta[v['id']]['Speed'],queue=meta[v['id']]['Queue'],state=meta[v['id']]['State'])
+    return note
 
 def adapt(strategy):
     original=W.adapted_cold
@@ -56,7 +62,29 @@ def first_action(runtime,weights,package,variant,s):
     need(not hist,'initial root only')
     facts=P.scene(graph,row,P.board_rows(text),P.NAMES,set(row['legal_ids']))
     x=P.matrix(graph,row);z=P.forecasts(x,P.load(weights))
-    return observe(P,Strategy(variant,s),row,hist,z,P.tactics(graph,row),facts,graph)
+    return observe(P,make_strategy(variant,s),row,hist,z,P.tactics(graph,row),facts,graph)
+
+def sorties(notes,s):
+    result=[]
+    for i,n in enumerate(notes):
+        if n['side']!=s or n['reason'] not in ('raid_shooter','tempo_shooter_raid'):continue
+        actor=n['actor'];v=next(x for x in n['stacks'] if x['id']==actor)
+        later=next((j for j in range(i+1,len(notes)) if notes[j]['actor']==actor),None)
+        between=notes[i+1:later] if later is not None else notes[i+1:]
+        nextn=notes[later] if later is not None else None
+        observed=next((x for x in nextn['stacks'] if x['id']==actor),None) if nextn else None
+        returns=nextn is not None and nextn['reason'] in ('raid_return_home','raid_return_partial','tempo_return_home','tempo_return_partial')
+        # If no further activation was observed, do not impute a retreat.
+        post=next((x for x in notes[later+1]['stacks'] if x['id']==actor),None) if returns and later+1<len(notes) else None
+        result.append(dict(actor=actor,round=n['round'],step=n['step'],target=n['action']['target'],
+            speed=v['speed'],hp_before=v['hp'],hp_next=observed['hp'] if observed else None,
+            hp_after_return=post['hp'] if post else None,next_activation=nextn['step'] if nextn else None,
+            next_round=nextn['round'] if nextn else None,enemy_activations=sum(x['side']!=s for x in between),
+            faster_or_equal_enemy_activations=sum(x['side']!=s and next(y['speed'] for y in x['stacks'] if y['id']==x['actor'])>=v['speed'] for x in between),
+            enemy_melee_on_raider=sum(x['side']!=s and x['action']['type']==3 and x['action']['target']==actor for x in between),
+            return_action=nextn['reason'] if returns else None,observed_return_hexes=post['hexes'] if post else None,
+            raid_risk=n.get('tempo',{}).get('risk'),return_risk=nextn.get('tempo',{}).get('risk') if returns else None))
+    return result
 
 def metrics(z,notes,q,s):
     final={}
@@ -85,13 +113,13 @@ def metrics(z,notes,q,s):
         opponent_guard_moves=sum(n['action']['type']==2 and n['base_guard'] for n in opp),
         non_archangel_melee_moves_forward=sum(n['action']['type'] in (2,3) and slot(n['actor']) not in (1,4,6)
             and n['action']['end_hexes'] and max((h%15 if s==0 else 14-h%15) for h in n['action']['end_hexes'])>5 for n in own_notes),
-        final_counts=final)
+        sorties=sorties(notes,s),final_counts=final)
 
 def main():
     p=argparse.ArgumentParser()
     for k in ('runtime','weights','out','job'):p.add_argument('--'+k,type=Path,required=True)
     a=p.parse_args();W.clean();W.inputs(a);j=load(a.job)
-    strategy=Strategy(j['variant'],j['tactic_side'])
+    strategy=make_strategy(j['variant'],j['tactic_side'])
     W.adapted_cold=adapt(strategy)
     N.execute(a,j)
     path=a.out/'result.json';z=load(path)

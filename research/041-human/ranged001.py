@@ -12,7 +12,9 @@ from import_human041 import atomic,encoded,digest,need
 from prepare_roots_r1b import load,sha
 HERE=Path(__file__).resolve().parent
 SEEDS=tuple(range(990101,990117))
-VARIANTS=('raid','hold','ranged')
+VARIANTS=('raid','hold','ranged','tempo','team')
+ARMS=1+2*len(VARIANTS)
+TOTAL=ARMS*len(SEEDS)
 def save(p,z):atomic(p,encoded(z))
 def make_job(r,variant,s,seed,action):
     return dict(root_id=r['id'],action=action,seed=seed,policy='greedy005',step=r['step'],package=r['package'],
@@ -32,7 +34,7 @@ def launch(a,out,j):
     return dict(z,process_wall_seconds=time.monotonic()-start,result_sha256=sha(out/'result.json'),lane=str(out.relative_to(a.out)))
 def summary(rows,seeds=SEEDS):
     idx={(z['variant'],z['tactic_side'],z['seed']):z for z in rows}
-    need(len(idx)==7*len(seeds)==len(rows),'paired full-battle coverage')
+    need(len(idx)==ARMS*len(seeds)==len(rows),'paired full-battle coverage')
     def avg(v):return float(np.mean(v))
     result=[]
     rng=np.random.default_rng(20261226)
@@ -62,7 +64,11 @@ def summary(rows,seeds=SEEDS):
                 mean_own_shooters_remaining=100*avg([a['own_shooter_remaining'] for a in aa]),
                 opponent_guard_moves=sum(a['opponent_guard_moves'] for a in aa),
                 opponent_moves=sum(a['opponent_moves'] for a in aa),
-                frontline_advances=sum(a['non_archangel_melee_moves_forward'] for a in aa)))
+                frontline_advances=sum(a['non_archangel_melee_moves_forward'] for a in aa),
+                sorties=sum(len(a['sorties']) for a in aa),
+                secondary_sorties=sum(v['actor'].split(':')[1]!='6' for a in aa for v in a['sorties']),
+                observed_returns=sum(v['observed_return_hexes'] is not None for a in aa for v in a['sorties']),
+                immediate_next_activation=sum(v['enemy_activations']==0 and v['next_activation'] is not None for a in aa for v in a['sorties'])))
     return result
 def main():
     p=argparse.ArgumentParser()
@@ -86,6 +92,7 @@ def main():
             initial[v,s]=RW.first_action(a.runtime,a.weights,Path(r['package']),v,s)
         need(initial['control',-1]['chosen']==r['baseline'],'original root policy')
         need(initial['ranged',0]['reason']=='raid_wait' and initial['raid',0]['reason']=='raid_wait','opening wait not applied')
+        need(initial['tempo',0]['reason']=='tempo_wait' and initial['team',0]['reason']=='tempo_wait','tempo opening wait')
         save(a.out/'initial-policy.json',[dict(variant=v,tactic_side=s,**n) for (v,s),n in initial.items()])
         # One exact known control before all new seeds.
         old=next(c for c in cases if c['root_id']=='early-1' and c['variant']=='base')
@@ -93,7 +100,7 @@ def main():
         checkpoint('regression')
         z=launch(a,a.out/'regression',reg);B.compare(old,'cold',z,z['seed']);report['regression']=z
         jobs=[make_job(r,v,s,seed,initial[v,s]['chosen']) for seed in SEEDS for v,s in arms]
-        save(a.out/'plan.json',jobs);report['planned']=len(jobs);need(len(jobs)==112,'schedule')
+        save(a.out/'plan.json',jobs);report['planned']=len(jobs);need(len(jobs)==TOTAL,'schedule')
         def phase(items,workers,name):
             checkpoint(name)
             with cf.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -111,15 +118,15 @@ def main():
                         try:report['battles'].append(f.result())
                         except Exception as e:report['errors'].append(dict(job=j,error=repr(e)))
                     checkpoint(name)
-                    n=len(report['battles']);print('RANGED001_PROGRESS',n,'/112','errors',len(report['errors']),flush=True)
+                    n=len(report['battles']);print('RANGED001_PROGRESS',n,'/'+str(TOTAL),'errors',len(report['errors']),flush=True)
                     if not report['errors']:
                         for _ in ready:submit()
             need(not report['errors'],'battle failures')
-        phase(jobs[:7],min(7,a.workers),'smoke')
+        phase(jobs[:ARMS],min(ARMS,a.workers),'smoke')
         smoke=summary(report['battles'],SEEDS[:1]);save(a.out/'smoke-summary.json',smoke)
         full=[x for x in report['battles'] if x['variant']=='ranged']
         need(any(z['metrics'][str(z['tactic_side'])]['reasons'].get('raid_wait',0)>0 for z in full),'no executed wait in full policy smoke')
-        S.resources(a);phase(jobs[7:],a.workers,'battles')
+        S.resources(a);phase(jobs[ARMS:],a.workers,'battles')
         save(a.out/'paired-summary.json',summary(report['battles']))
         for path,h in packages.items():need(digest(encoded(S.package_inventory(Path(path))))==h,'source package changed')
         report.update(status='RANGED001_PASS',executed=sum(z['executed'] for z in report['battles']))
