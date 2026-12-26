@@ -32,6 +32,7 @@ class TempoStrategy:
         need(variant in ('tempo','team') and s in (0,1),'tempo strategy')
         self.variant=variant;self.side=s;self.hold=Strategy('hold',s)
         self.homes={};self.waited={};self.pending={};self.roles={}
+        self.last_raid={};self.withdraw_intent={};self.withdrawn={};self.pursuers={}
     def choose(self,row,hist,z,t,facts,d,base):
         stacks=stack_map(facts);actor=facts['actor'];s=row['side'];rnd=row['round']
         ids=row['legal_ids'];actions=facts['actions'];i={a:n for n,a in enumerate(ids)}
@@ -42,6 +43,13 @@ class TempoStrategy:
         need(all(type(w['Speed']) is int and w['Speed']>0 and isinstance(w['State'],str) for w in stacks.values()),'speed/state contract')
         # Remove lost raiders, but never invent a completed withdrawal.
         self.pending={k:n for k,n in self.pending.items() if k in stacks}
+        # Confirm actual positions on the next observed decision, not just a planned move.
+        for k,end in self.withdraw_intent.items():
+            if k in stacks and set(stacks[k]['hexes'])==set(end):
+                self.withdrawn[k]=rnd
+        self.withdraw_intent.clear()
+        self.withdrawn={k:r for k,r in self.withdrawn.items() if k in stacks and rnd-r<=1}
+        self.pursuers={k:v for k,v in self.pursuers.items() if k in stacks and rnd-v['round']<=1}
         own=alive_shooters(stacks,s,True);foes=alive_shooters(stacks,1-s,True)
         enemy=[w for k,w in stacks.items() if side(k)!=s]
         eligible=sorted([w for k,w in stacks.items() if side(k)==self.side and slot(k) not in SHOOTERS
@@ -76,7 +84,13 @@ class TempoStrategy:
                 tempo=dict(roles=roles,home=list(self.homes.get(actor,())),speed=speed,queue=v['Queue'],
                     state=v['State'],waited_round=self.waited.get(actor),pending_since=self.pending.get(actor),risk=None))
             return note
-        if s!=self.side or rnd>=18:return fallback()
+        if s!=self.side:
+            note=fallback()
+            target=note['action']['target']
+            if note['action']['type']==3 and target in self.withdrawn:
+                self.pursuers[actor]=dict(target=target,round=rnd)
+            return note
+        if rnd>=18:return fallback()
         if actor in self.pending:
             old=gap(v['hexes'],self.homes[actor],d)
             if old<=1:del self.pending[actor]
@@ -89,8 +103,18 @@ class TempoStrategy:
                 a=min(moves,key=lambda a:(risks[a]['slower_hp'],risks[a]['uncovered_fast_hp'],
                     int(dist_home(a)>1),dist_home(a),risks[a]['fast_hp'],th(a),-float(t[i[a]][4]),a))
                 # Keep pending until an actual later observation proves home arrival.
+                self.withdraw_intent[actor]=list(dest(a))
                 return result(a,'tempo_return_home' if dist_home(a)<=1 else 'tempo_return_partial',risks[a])
+        # A slower supporting melee stack may punish an actual pursuer,
+        # but only using a currently legal attack without abandoning the home zone.
+        if own and slot(actor) not in SHOOTERS:
+            intercept=[a for a in ids if kind(a)==3 and actions[str(a)]['target'] in self.pursuers
+                       and speed<stacks[actions[str(a)]['target']]['Speed'] and depth(dest(a),s)<=5]
+            if intercept:
+                a=max(intercept,key=lambda a:(float(z[i[a]][8]),-float(z[i[a]][9]),-th(a),-a))
+                return result(a,'tempo_pursuer_intercept')
         if actor not in roles or not own or not foes:return fallback()
+        if self.last_raid.get(actor)==rnd:return fallback('tempo_already_raided')
         # If already home after a return at this activation, the actual observed
         # state and legal WAIT determine whether a new sortie is possible.
         wait=[a for a in ids if kind(a)==0]
@@ -120,7 +144,8 @@ class TempoStrategy:
             if not attacks:return fallback('tempo_secondary_late_threat')
         a=min(attacks,key=lambda a:(before_return(a),risks[a]['uncovered_fast_hp'],
             hp(stacks[actions[str(a)]['target']]),risks[a]['fast_hp'],th(a),dist_home(a),-float(z[i[a]][8]),a))
-        self.pending[actor]=rnd
+        self.pending[actor]=rnd;self.last_raid[actor]=rnd
+        self.withdrawn.pop(actor,None)
         detail=dict(risks[a],remaining_current_round=[e['id'] for e in remaining],
                     reachable_before_round_end_hp=before_return(a),return_distance=dist_home(a))
         return result(a,'tempo_shooter_raid',detail)

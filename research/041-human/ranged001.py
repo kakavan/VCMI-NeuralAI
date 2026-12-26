@@ -69,7 +69,18 @@ def summary(rows,seeds=SEEDS):
                 secondary_sorties=sum(v['actor'].split(':')[1]!='6' for a in aa for v in a['sorties']),
                 observed_returns=sum(v['observed_return_hexes'] is not None for a in aa for v in a['sorties']),
                 immediate_next_activation=sum(v['enemy_activations']==0 and v['next_activation'] is not None for a in aa for v in a['sorties'])))
-    return result
+    # Direct paired differences for the two additions, without using independent controls twice.
+    direct=[]
+    for s in (0,1):
+        for v,ref in (('tempo','ranged'),('team','tempo')):
+            aa=[idx[v,s,k]['metrics'][str(s)] for k in seeds]
+            bb=[idx[ref,s,k]['metrics'][str(s)] for k in seeds]
+            delta={}
+            for name,metric,scale in (('enemy_gain','enemy_loss',100),('own_change','own_loss',100),('win_change','win',1)):
+                x=np.array([scale*(a[metric]-b[metric]) for a,b in zip(aa,bb)])
+                delta[name]=dict(mean=avg(x),ci95=np.quantile(x[draws].mean(1),[.025,.975]).tolist())
+            direct.append(dict(side=s,variant=v,reference=ref,delta=delta))
+    return dict(vs_base=result,direct=direct)
 def main():
     p=argparse.ArgumentParser()
     for k in ('runtime','weights','source','out'):p.add_argument('--'+k,type=Path,required=True)

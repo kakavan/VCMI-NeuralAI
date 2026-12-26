@@ -6,7 +6,7 @@ COLS=['Qty','HP','HP left','Shots','Speed','Queue','State']
 def setup(actor='0:6',round=1,angel_hex=15,enemy=True,own=True):
     stacks=[dict(id='0:6',hexes=[angel_hex],stats=[5,250,250,0,18,0,'WAR']),
         dict(id='0:5',hexes=[16],stats=[10,100,100,0,9,2,'WAR']),
-        dict(id='1:6',hexes=[29],stats=[5,250,250,0])]
+        dict(id='1:6',hexes=[29],stats=[5,250,250,0,18,1,'WAR'])]
     if own:stacks.append(dict(id='0:1',hexes=[0],stats=[70,10,10,24,6,8,'WAR']))
     if enemy:stacks.append(dict(id='1:1',hexes=[14],stats=[70,10,10,24,6,8,'WAR']))
     actions={'10':dict(type=0,actor=actor,target=None,end_hexes=[]),
@@ -56,9 +56,16 @@ class Test(unittest.TestCase):
         q=p.choose(*setup(actor='0:5'))
         self.assertEqual(q['tempo']['roles'],['0:6','0:5'])
         self.assertEqual(q['reason'],'tempo_wait')
-        q=p.choose(*setup(actor='0:5'))
-        # Equal or faster enemy may still act; do not assume the sortie is safe.
-        self.assertIn(q['reason'],('tempo_shooter_raid','tempo_secondary_late_threat__guard_hold'))
+        args=list(setup(actor='0:5'))
+        args[4]['actions']['14']['end_hexes']=[7]
+        next(v for v in args[4]['stacks'] if v['id']=='1:1')['hexes']=[8]
+        q=p.choose(*args)
+        self.assertEqual(q['reason'],'tempo_secondary_late_threat__guard_hold')
+        for v in args[4]['stacks']:
+            if v['id'].startswith('1:'):v['stats'][-1]='WR'
+        q=p.choose(*args)
+        self.assertEqual(q['reason'],'tempo_shooter_raid')
+        self.assertIn('0:5',p.pending)
     def test_risk_envelope(self):
         from ranged001_policy import stack_map
         args=setup()
@@ -68,7 +75,8 @@ class Test(unittest.TestCase):
         self.assertIn('1:6',q['fast'])
     def test_tempo_dynamic_roles(self):
         p=TempoStrategy('team',0)
-        args=list(setup(actor='0:5'))
+        p.choose(*setup())
+        args=list(setup(actor='0:5',round=2))
         args[4]['stacks']=[v for v in args[4]['stacks'] if v['id']!='0:6']
         q=p.choose(*args)
         self.assertEqual(q['tempo']['roles'],['0:5'])
