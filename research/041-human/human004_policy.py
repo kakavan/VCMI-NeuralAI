@@ -127,9 +127,16 @@ class Unified:
             a=actions[str(chosen)];i=idx[chosen]
             small=dict(row,legal_ids=[chosen],action_types={str(chosen):a['type']})
             fs=dict(facts,actions={str(chosen):a})
-            note=self.p.choose(small,hist,z[i:i+1],t[i:i+1],fs,d,chosen)
+            note=self.p.sides[s].choose(small,hist,z[i:i+1],t[i:i+1],fs,d,chosen)
             need(note['chosen']==chosen and note['action']==a,'actual plan action')
-            need(memory(self.p)==natural['memory'],'unexpected old tactic memory change')
+            seen=self.p.sides[1-s].choose(row,hist,z,t,facts,d,chosen)
+            need(seen['chosen']==chosen,'observer must see actual action')
+            # TEAM observer may record a different pursuit because the target
+            # changed. Do NOT require rejected-action observer-memory equality.
+            state=memory(self.p)
+            need(state[key]==natural['memory'][key],'unexpected acting RANGED memory change')
+            note.update(policies=list(self.p.names),policy=self.p.names[s],
+                observer_reason=seen['reason'],memory=state)
         if reason:note.update(reason=reason,baseline=base,override=chosen!=base)
         note.update(policy=self.names[s],policies=list(self.names),natural_action=natural['chosen'],
             natural_reason=natural['reason'],plan_event=reason,plan_override=chosen!=natural['chosen'],

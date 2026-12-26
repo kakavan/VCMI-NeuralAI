@@ -12,8 +12,8 @@ from import_human041 import atomic,encoded,digest,need
 from prepare_roots_r1b import load,sha
 
 class Study:
-    def __init__(self,j):
-        self.j=j
+    def __init__(self,j,capture=True):
+        self.j=j;self.capture=capture
         self.core=Unified((j['attacker'],j['defender']),j['enabled'],j.get('defender_memory'))
         self.events=[]
     def choose(self,P,row,hist,z,t,facts,graph,index,payload,text,serial,slot):
@@ -24,12 +24,16 @@ class Study:
             f=meta[v['id']];m=dict(zip(facts['stack_columns'],f['stats']))
             v.update(speed=m['Speed'],queue=m['Queue'],state=m['State'],can_retaliate=f['can_retaliate'],unlimited_retaliation=f['unlimited_retaliation'])
         n.update(step=index+1,serial=serial,request_sha256=digest(payload))
-        if n['plan_event']:
+        if n['plan_event'] and self.capture:
             rows=legal_rows(row,facts,z);plan=n['plan_after'][str(row['side'])]
-            self.events.append(dict(step=index+1,actor=n['actor'],side=n['side'],event=n['plan_event'],
+            folder=slot/'captures'/f'step-{index+1:03d}';folder.mkdir(parents=True)
+            atomic(folder/'root-request.json',payload);atomic(folder/'root-render.txt',text.encode())
+            atomic(folder/'legal-menu.json',encoded(rows))
+            event=dict(step=index+1,actor=n['actor'],side=n['side'],event=n['plan_event'],
                 plan=plan,chosen=n['chosen'],natural=n['natural_action'],action=n['action'],
                 legal_focus=[r for r in rows if r['type']==3 and r['target']==plan['target']],
-                request_sha256=digest(payload),legal_sha256=digest(encoded(rows)),stacks=n['stacks']))
+                request_sha256=digest(payload),legal_sha256=sha(folder/'legal-menu.json'),stacks=n['stacks'])
+            atomic(folder/'capture.json',encoded(event));self.events.append(event)
         return n
 
 def first_action(runtime,weights,j):
@@ -43,7 +47,7 @@ def first_action(runtime,weights,j):
     hist=P.previous((src/'prefix-actions.txt').read_text(),q['creature_values'],q['start_total'])
     need(len(hist)==j['step']-1,'root history')
     z=P.forecasts(P.matrix(graph,row),P.load(weights));t=P.tactics(graph,row)
-    n=Study(j).choose(P,row,hist,z,t,facts,graph,j['step']-1,raw,text,q['serial'],src)
+    n=Study(j,capture=False).choose(P,row,hist,z,t,facts,graph,j['step']-1,raw,text,q['serial'],src)
     return n
 
 def main():
@@ -69,6 +73,11 @@ def main():
         q=load(Path(j['package'])/'roots/root-0/root-request.json')
         per={str(s):R2.RW.metrics(z,notes,q,s) for s in (0,1)}
         need(abs(per['0']['own_loss']-z['own_loss'])<1e-12 and abs(per['0']['enemy_loss']-z['enemy_loss'])<1e-12,'outcome orientation')
+        need(len(study.events)==sum(n['plan_event'] is not None for n in notes),'plan event coverage')
+        for e in study.events:
+            folder=a.out/'captures'/f"step-{e['step']:03d}"
+            need(sha(folder/'root-request.json')==e['request_sha256'] and sha(folder/'legal-menu.json')==e['legal_sha256'],'plan capture digest')
+            need(load(folder/'capture.json')==e,'plan capture identity')
         atomic(a.out/'opportunities.json',encoded(study.events))
         z.update(attacker=j['attacker'],defender=j['defender'],enabled=j['enabled'],phase=j['phase'],
             metrics=per,plans={str(s):dict(starts=sum(n['plan_event']=='h2_start' and n['side']==s for n in notes),
