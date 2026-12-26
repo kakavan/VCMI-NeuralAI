@@ -4,7 +4,8 @@ from pathlib import Path
 run,log,out=map(Path,sys.argv[1:4]);rc=int(sys.argv[4])
 files={}
 if log.is_file():files['launch.log']=log
-if (run/'report.json').is_file():files['report.json']=run/'report.json'
+for name in ('report.json','cases.json'):
+    if (run/name).is_file():files[name]=run/name
 for p in run.rglob('*'):
     if not p.is_file():continue
     rel=p.relative_to(run);parts=rel.parts

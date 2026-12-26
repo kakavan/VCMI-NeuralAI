@@ -34,5 +34,6 @@ trap 'exit 143' TERM
     (cd "$RT/bin" && sha256sum -c SHA256SUMS)
     "$PY" -m py_compile "$HERE/snapshot002.py" "$HERE/snapshot001_worker.py" "$HERE/pack_snapshot001.py"
     "$PY" "$HERE/test_snapshot001.py" -v
+    "$PY" "$HERE/test_snapshot002.py" -v
     "$PY" -u "$HERE/snapshot002.py" --runtime "$RT" --weights "$WEIGHTS" --source "$SOURCE" --out "$RUN"
 ) 2>&1 | tee "$LOG"
