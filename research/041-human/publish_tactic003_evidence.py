@@ -78,7 +78,9 @@ def main():
     if a.export_only:export(a.archive,a.export_only);return
     need(git('branch','--show-current')==BRANCH,'wrong review branch')
     need(not git('status','--porcelain'),'checkout must be clean')
-    need(git('remote','get-url','origin').removesuffix('.git')=='https://github.com/kakavan/VCMI-NeuralAI','unexpected origin')
+    allowed={'git@github.com:kakavan/VCMI-NeuralAI','ssh://git@github.com/kakavan/VCMI-NeuralAI'}
+    for args in (('remote','get-url','origin'),('remote','get-url','--push','origin')):
+        need(git(*args).removesuffix('.git') in allowed,'origin must use the authorized GitHub SSH URL (fetch and push)')
     head=git('rev-parse','HEAD');remote=git('ls-remote','--heads','origin',f'refs/heads/{BRANCH}').split()
     need(remote==[head,f'refs/heads/{BRANCH}'],'review branch advanced; do not overwrite')
     dest=Path('review-evidence/tactic003-night')
