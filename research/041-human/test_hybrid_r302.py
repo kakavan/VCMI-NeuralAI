@@ -31,7 +31,7 @@ class Test(unittest.TestCase):
         # No natural local melee in fixture, stationary support.
         row,h,z,t,f,d,b=args
         # Prevent local attack; type 3 no longer targets a nearby shooter.
-        f['actions']['14']['end_hexes']=[14]
+        f['actions']['14']['end_hexes']=[0]
         t=[list(v) for v in t];t[2][8]=1.;args[3]=t
         n,a=decide('RANGED-H1-C',[],*args)
         self.assertIn('cover',a['events_after'])
