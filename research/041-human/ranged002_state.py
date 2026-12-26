@@ -21,7 +21,9 @@ def restore(data):
 def category(note):
     r=note['reason']
     if r in ('raid_wait','tempo_wait'):return 'wait'
-    if r in ('raid_shooter','tempo_shooter_raid'):return 'secondary' if slot(note['actor'])!=6 else 'raid'
+    if r in ('raid_shooter','tempo_shooter_raid'):
+        roles=note.get('tempo',{}).get('roles',[])
+        return 'secondary' if len(roles)>1 and note['actor']==roles[1] else 'raid'
     if r in ('raid_return_home','raid_return_partial','tempo_return_home','tempo_return_partial'):return 'return'
     if r=='tempo_pursuer_intercept':return 'pursuit'
     if r.endswith('guard_cover') or r.endswith('guard_intercept'):return 'cover'
@@ -73,7 +75,7 @@ def menu(note,row,facts,z,t,d,pre):
         add(wait,'wait_for_intercept',forecast)
     return selected if len(selected)>=2 else []
 
-def override(pre,natural,row,facts,z,t,d,aid):
+def override(pre,natural,row,facts,z,t,d,aid,hist=()):
     """Execute the chosen legal action through a one-action policy menu.
     Explicitly reconcile raid/return memory for forced cross-intent choices.
     This is a declared intervention protocol, not an ordinary policy decision."""
@@ -81,7 +83,7 @@ def override(pre,natural,row,facts,z,t,d,aid):
     i=ids.index(aid);action=facts['actions'][str(aid)]
     small=dict(row,legal_ids=[aid],action_types={str(aid):action['type']})
     fs=dict(facts,actions={str(aid):action})
-    note=obj.choose(small,[],z[i:i+1],t[i:i+1],fs,d,aid)
+    note=obj.choose(small,hist,z[i:i+1],t[i:i+1],fs,d,aid)
     need(note['chosen']==aid,'singleton policy mismatch')
     actor=facts['actor'];rnd=row['round'];cat=category(natural);k=action['type']
     stacks=stack_map(facts);v=stacks[actor];dest=action['end_hexes'] or v['hexes']
@@ -111,6 +113,7 @@ def override(pre,natural,row,facts,z,t,d,aid):
             obj.pending=gap(dest,obj.home,d)>1 if k==2 else pre['pending']
     note.update(reason='forced_'+cat,baseline=natural['baseline'],override=aid!=natural['baseline'],
         natural_action=natural['chosen'],natural_reason=natural['reason'],action=action,
+        base_guard=natural['base_guard'],pending_before=natural['pending_before'],
         pending_after=(actor in obj.pending if isinstance(obj,TempoStrategy) else obj.pending))
     if sortie:note['reason']='forced_shooter_raid'
     return obj,note

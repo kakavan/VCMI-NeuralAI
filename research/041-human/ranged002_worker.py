@@ -72,11 +72,11 @@ class Continuation:
         if index==self.j['step']-1:
             natural,pre=note_of(P,self.obj,row,hist,z,t,facts,graph)
             need(natural['chosen']==self.expected['chosen'] and natural['reason']==self.expected['reason'] and
-                 natural['state_before']==self.expected['state_before'] and natural['state_after']==self.expected['state_after'],'restored tactic memory or natural choice')
+                 natural['state_before']==self.expected['state_before'] and natural['state_after']==self.expected['state_after'] and natural['canonical_sha256']==self.expected['canonical_sha256'],'restored tactic memory or natural choice')
             aid=self.j['action']
             if aid==natural['chosen']:note=natural
             else:
-                self.obj,note=override(pre,natural,row,facts,z,t,geometry(graph),aid)
+                self.obj,note=override(pre,natural,row,facts,z,t,geometry(graph),aid,hist)
                 # Retain exactly observed stack data from the full-menu evaluation.
                 note['stacks']=natural['stacks'];note['state_before']=natural['state_before']
                 note['state_after']=digest(encoded(dump(self.obj)));note['canonical_sha256']=natural['canonical_sha256']

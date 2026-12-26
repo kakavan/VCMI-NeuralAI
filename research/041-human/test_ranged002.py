@@ -4,6 +4,11 @@ from test_ranged001 import setup
 from ranged001_tempo import make_strategy
 from ranged002_state import dump,restore,menu,override,category
 class Tests(unittest.TestCase):
+    def test_role_category(self):
+        n=dict(reason='tempo_shooter_raid',actor='0:2',tempo=dict(roles=['0:2']))
+        self.assertEqual(category(n),'raid')
+        n['tempo']['roles']=['0:6','0:2']
+        self.assertEqual(category(n),'secondary')
     def test_roundtrip(self):
         for v in ('raid','team','tempo'):
             p=make_strategy(v,0);p.choose(*setup());d=dump(p)
