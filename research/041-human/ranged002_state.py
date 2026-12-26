@@ -80,12 +80,21 @@ def override(pre,natural,row,facts,z,t,d,aid,hist=()):
     Explicitly reconcile raid/return memory for forced cross-intent choices.
     This is a declared intervention protocol, not an ordinary policy decision."""
     obj=restore(pre);ids=row['legal_ids'];need(aid in ids,'forced legal action')
+    cat=category(natural)
+    if cat is None:
+        # Ordinary opponent actions are deliberately outside the own-side
+        # tactic categories. RANGED003 can intervene here, too. Re-evaluate
+        # from pre-decision memory with the actual forced action so that
+        # opponent pursuit bookkeeping never follows the rejected move.
+        need(row['side']!=pre['side'] and natural['reason'] in ('base_opponent','base_control'),
+             'uncategorized own-side intervention')
+        cat='enemy_response'
     i=ids.index(aid);action=facts['actions'][str(aid)]
     small=dict(row,legal_ids=[aid],action_types={str(aid):action['type']})
     fs=dict(facts,actions={str(aid):action})
     note=obj.choose(small,hist,z[i:i+1],t[i:i+1],fs,d,aid)
-    need(note['chosen']==aid,'singleton policy mismatch')
-    actor=facts['actor'];rnd=row['round'];cat=category(natural);k=action['type']
+    need(note['chosen']==aid and note['action']==action,'singleton policy mismatch')
+    actor=facts['actor'];rnd=row['round'];k=action['type']
     stacks=stack_map(facts);v=stacks[actor];dest=action['end_hexes'] or v['hexes']
     shooter_ids={x['id'] for x in alive_shooters(stacks,1-row['side'],True)}
     sortie=cat in ('wait','raid','secondary') and k==3 and action['target'] in shooter_ids

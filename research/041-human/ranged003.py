@@ -165,7 +165,18 @@ def main():
         # First complete one natural+alternate reply smoke group.
         pool(jobs[:1],1,'natural_smoke')
         first=report['branches'][:]
+        # Pin the successful natural branch from the failed 2026-12-26 run.
+        # The correction must not alter ordinary continuation or reseed state.
+        b=first[0]
+        need((b['root_id'],b['action'],b['seed'],b['executed'],b['prefix_omitted'])==('R02',1068,992101,65,14),
+             'RANGED003 natural regression identity')
+        need(b['decision_sha256']=='3cdaaba4726b967859f0ca559bc96785da90493f4f38db62355e0912059eb637' and
+             b['native_sha256']=='6f711e3fa2308c6cba11972f7ee5fad375d64a7e003a2753ec55e8b4b6e16ed3' and
+             b['pre_action_rng']=='fd69876d2c0ba06e134665ced1ddf2be71f161a5bbbe17a1e95e3d30618a7f02','natural regression digest')
         probe,missing=reply_jobs(a,roots,first)
+        need(len(probe)==2 and [j['response_plan']['action'] for j in probe]==[1097,1113] and
+             all(j['response_plan']['step']==16 and j['response_plan']['legal_sha256']=='7c040a533ba0a6143d72cfbb70ee0df01087632cdf5870328db469eb26cd2415' for j in probe),
+             'failed enemy reply regression schedule')
         if probe:pool(probe,min(a.workers,len(probe)),'reply_smoke')
         pool(jobs[1:],a.workers,'natural')
         natural=[z for z in report['branches'] if z['reply_kind']=='natural']
