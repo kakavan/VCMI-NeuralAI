@@ -92,20 +92,30 @@ def summarize(a,roots,rows):
                     window=ev['window'];ally=[v for v in window if v['side']==r['tactic_side']]
                     enemy=[v for v in window if v['side']!=r['tactic_side']]
                     reply=ev['reply']
-                    first_enemy=next((v for v in enemy if reply and v['step']==reply['step']),None)
+                    # First enemy can occur outside the eight-decision window.
+                    attacks=[v for v in reply['legal'] if v['type'] in (3,4)] if reply else []
+                    target_ids={v['target'] for v in attacks}
+                    other=[v for v in ally if v['actor']!=r['actor']]
                     return dict(enemy=n['enemy_loss'],own=n['own_loss'],win=n['win'],
                         min_enemy=min(x['enemy_loss'] for x in g),max_own=max(x['own_loss'] for x in g),
                         min_win=min(x['win'] for x in g),reply_count=len(g)-1,
                         actor_hp_after=n['local']['actor_hp_after_action'],target_hp_after=n['local']['target_hp_after_action'],
                         first_enemy_actor=reply['actor'] if reply else None,
-                        first_enemy_attack_targets=len(first_enemy['attack_targets']) if first_enemy else None,
-                        first_enemy_shooter_targets=len(first_enemy['shooter_targets']) if first_enemy else None,
-                        first_enemy_best_attack_forecast=first_enemy['best_attack_forecast'] if first_enemy else None,
+                        first_enemy_attack_targets=len(target_ids) if reply else None,
+                        first_enemy_shooter_targets=sum(k.split(':')[1] in ('1','4') for k in target_ids) if reply else None,
+                        first_enemy_best_attack_forecast=max((v['forecast_enemy'] for v in attacks),default=None),
+                        first_enemy_step=reply['step'] if reply else None,
+                        first_enemy_same_actor_as_baseline=None,
                         ally_activations=len(ally),enemy_activations=len(enemy),
                         ally_activations_with_followup=sum(v['root_target_attack_count']>0 for v in ally),
                         ally_actual_followup=sum(v['action']['type'] in (3,4) and v['action']['target']==r['target'] for v in ally),
+                        other_ally_activations=len(other),
+                        other_ally_activations_with_followup=sum(v['root_target_attack_count']>0 for v in other),
+                        other_ally_actual_followup=sum(v['action']['type'] in (3,4) and v['action']['target']==r['target'] for v in other),
                         shooter_remaining=n['tactic_metrics']['own_shooter_remaining'])
                 x,b=cell(aid),cell(r['baseline'])
+                x['first_enemy_same_actor_as_baseline']=(x['first_enemy_actor']==b['first_enemy_actor']) if x['first_enemy_actor'] and b['first_enemy_actor'] else None
+                b['first_enemy_same_actor_as_baseline']=True if b['first_enemy_actor'] else None
                 pairs.append(dict(seed=seed,choice=x,baseline=b,enemy_gain=100*(x['enemy']-b['enemy']),
                     own_change=100*(x['own']-b['own']),sampled_min_enemy_gain=100*(x['min_enemy']-b['min_enemy']),
                     sampled_max_own_change=100*(x['max_own']-b['max_own'])))
