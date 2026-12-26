@@ -115,6 +115,10 @@ def warm(a,j):
             if i==1 and j['first_wait']:
                 wait=[v for v in row['legal_ids'] if row['action_types'][str(v)]==0]
                 need(len(wait)==1,'initial WAIT unavailable');aid=wait[0]
+            if i==1 and j.get('first_action') is not None:
+                need(not j['first_wait'] and step>1,'first action override conflicts with root')
+                need(digest(payload)==j['first_request_sha256'],'source first observation mismatch')
+                aid=int(j['first_action'])
             if i==step and j.get('action') is not None:aid=int(j['action'])
             need(aid in row['legal_ids'],'illegal warm action')
             rec=dict(step=i,side=s,serial=n,chosen=aid,request_sha256=digest(payload),actor=facts['actor'],
