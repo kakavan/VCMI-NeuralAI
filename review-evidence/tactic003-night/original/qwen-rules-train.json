@@ -1,0 +1,522 @@
+[
+ {
+  "rule_id": "1375af2d05daca8a",
+  "rule": {
+   "name": "cheap_stack_consumes_retaliation",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": "<=",
+     "value": 0.05
+    },
+    {
+     "feature": "round",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "target_value",
+     "op": ">=",
+     "value": 0.15
+    },
+    {
+     "feature": "potential_followup_allies",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "followup_acts_after_actor",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "prefer": "target_value",
+   "direction": "max",
+   "hypothesis": "H2: sacrifice cheap stack to consume retaliation so high-value allies attack same target without counter. Step43 halberdiers(1610) attack champions(18900) absorbing retaliation; steps45-47 griffins/champions/archangels finish with no counter. Condition on followup_acts_after_actor>=2 to ensure at-le"
+  },
+  "train": {
+   "split": "train",
+   "applied": 0,
+   "changed": 0,
+   "changed_battles": 0,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
+  "rule_id": "d3f1c4eab2581203",
+  "rule": {
+   "name": "cheap_stack_consumes_retaliation",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": "<=",
+     "value": 0.05
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "target_value",
+     "op": ">=",
+     "value": 0.15
+    },
+    {
+     "feature": "potential_followup_allies",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "followup_acts_after_actor",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "prefer": "target_value",
+   "direction": "max",
+   "hypothesis": "Refined from prior INCONCLUSIVE: removed round>=2 gate and shooter exclusion. Sacrifice a cheap melee stack (actor_value<=5%) to absorb retaliation on a high-value target (>=15%) when at least 2 allies can follow up afterward. Evidence: human battle step43 halberdiers(1610) attack champions(18900), "
+  },
+  "train": {
+   "split": "train",
+   "applied": 0,
+   "changed": 0,
+   "changed_battles": 0,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
+  "rule_id": "8a45c7d69910e8c9",
+  "rule": {
+   "name": "fast_stack_delays_for_coordination",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "round",
+     "op": "<=",
+     "value": 1
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "actor_acts_twice_before_enemy",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.1
+    },
+    {
+     "feature": "shooter_enemy_contact",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "H1: fast valuable stacks wait round1 to exploit late activation and coordinate with multiple allies. Step1 archangel waits; AI wastes attack on zealots; by round2 all AI archangels dead. Condition on shooter_enemy_contact==0 to avoid exposing to ranged fire while waiting."
+  },
+  "train": {
+   "split": "train",
+   "applied": 0,
+   "changed": 0,
+   "changed_battles": 0,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
+  "rule_id": "ebc24040f54d714a",
+  "rule": {
+   "name": "cheap_stack_delays_exposure",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": "<=",
+     "value": 0.05
+    },
+    {
+     "feature": "round",
+     "op": "<=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.1
+    },
+    {
+     "feature": "cheap_attacker_ratio",
+     "op": ">=",
+     "value": 0.5
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "H1+H2 combined: cheap stacks should also delay to avoid early exposure, preserving them as retaliation consumers for later coordinated strikes. Step5 griffins wait; step37 halberdiers wait before round3 attacks."
+  },
+  "train": {
+   "split": "train",
+   "applied": 0,
+   "changed": 0,
+   "changed_battles": 0,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
+  "rule_id": "6164c00a451840e6",
+  "rule": {
+   "name": "high_value_stack_avoids_unsupported_melee",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": ">=",
+     "value": 0.15
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.2
+    },
+    {
+     "feature": "potential_followup_allies",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "exchange_available",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "High-value stacks should not melee into heavy threat without followup support or safe exchange. Delay to let allies close or reduce threat first. Prevents isolated exposure of expensive units."
+  },
+  "train": {
+   "split": "train",
+   "applied": 0,
+   "changed": 0,
+   "changed_battles": 0,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
+  "rule_id": "f60e95dd001381ed",
+  "rule": {
+   "name": "coordinate_followup_attacks",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "potential_followup_allies",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "followup_acts_after_actor",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "exchange_available",
+     "op": "==",
+     "value": 1
+    }
+   ],
+   "prefer": "target_value",
+   "direction": "max",
+   "hypothesis": "When multiple allies can follow up and exchange is available, prioritize highest-value target to maximize coordinated damage. Steps11-17: after zealot retaliation removal, 5 consecutive attacks on same target with no counter."
+  },
+  "train": {
+   "split": "train",
+   "applied": 0,
+   "changed": 0,
+   "changed_battles": 0,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
+  "rule_id": "7ab22a03cd3c6a12",
+  "rule": {
+   "name": "attack_when_favorable_trade",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "round",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "pred_enemy_loss",
+     "op": ">=",
+     "value": 0.85
+    },
+    {
+     "feature": "pred_own_loss",
+     "op": "<=",
+     "value": 0.87
+    },
+    {
+     "feature": "exchange_available",
+     "op": "==",
+     "value": 1
+    }
+   ],
+   "prefer": "pred_enemy_loss",
+   "direction": "max",
+   "hypothesis": "When the predicted trade strongly favors us (enemy loses >=85% value, we lose <=87%) and exchange is available, attack the highest-value target. Evidence: examples 2300558-t16 (pred_enemy_loss=0.9478, pred_own_loss=0.8187, melee=0.173\u2192enemy_gain=-27.875), 2300518-t16 (pred_enemy_loss=0.8271\u2192pred_own"
+  },
+  "train": {
+   "split": "train",
+   "applied": 55,
+   "changed": 6,
+   "changed_battles": 6,
+   "verdict": "INCONCLUSIVE",
+   "enemy_gain": 0.031818181818181815,
+   "enemy_ci95": [
+    0.0,
+    0.10294117647058823
+   ],
+   "own_change": -0.14181818181818176,
+   "own_ci95": [
+    -0.4479340277777772,
+    0.057894736842104964
+   ]
+  }
+ },
+ {
+  "rule_id": "6b44724bebe3756d",
+  "rule": {
+   "name": "avoid_melee_high_threat_low_value",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "round",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.35
+    },
+    {
+     "feature": "pred_own_loss",
+     "op": ">=",
+     "value": 0.85
+    },
+    {
+     "feature": "pred_enemy_loss",
+     "op": "<=",
+     "value": 0.88
+    }
+   ],
+   "prefer": "pred_own_loss",
+   "direction": "min",
+   "hypothesis": "When melee threat is high (>=0.35) and the predicted own loss is severe (>=0.85) with modest enemy gain (<=0.88), avoid melee. Evidence: 2300585-t17 (melee=0.454, pred_own=0.8532, pred_enemy=0.8958\u2192own_change=-15.725), 2300537-t15 (melee=0.387, pred_own=0.8885\u2192own_change=-5.0), 2300535-t7 (melee=0.1"
+  },
+  "train": {
+   "split": "train",
+   "applied": 31,
+   "changed": 9,
+   "changed_battles": 9,
+   "verdict": "INCONCLUSIVE",
+   "enemy_gain": 0.23951612903225844,
+   "enemy_ci95": [
+    -0.5958749999999982,
+    1.2532701612903225
+   ],
+   "own_change": 0.9395161290322576,
+   "own_ci95": [
+    0.0029545454545448924,
+    2.1162049731182786
+   ]
+  }
+ },
+ {
+  "rule_id": "202c3a24c0c5fd3f",
+  "rule": {
+   "name": "move_toward_allies_when_isolated",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "round",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    2
+   ],
+   "require": [
+    {
+     "feature": "near_allies",
+     "op": "==",
+     "value": 0.0
+    },
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.25
+    },
+    {
+     "feature": "pred_own_loss",
+     "op": ">=",
+     "value": 0.85
+    }
+   ],
+   "prefer": "near_ally_value",
+   "direction": "max",
+   "hypothesis": "When a melee actor is isolated (near_allies=0) facing high threat (>=0.25) with severe predicted own loss (>=0.85), move toward the highest-value ally cluster for mutual support. Evidence: 2300565-t15 (near_allies=0, melee=0.333, pred_own=0.8675\u2192move to near_ally_value=0.295, own_change=-10.925 vs -"
+  },
+  "train": {
+   "split": "train",
+   "applied": 53,
+   "changed": 48,
+   "changed_battles": 40,
+   "verdict": "WORSE",
+   "enemy_gain": -3.45566037735849,
+   "enemy_ci95": [
+    -5.698773093220337,
+    -1.3190733793517408
+   ],
+   "own_change": 1.8382075471698118,
+   "own_ci95": [
+    0.2762973484848497,
+    3.4324121732026156
+   ]
+  }
+ },
+ {
+  "rule_id": "3dc76e12a2d786f9",
+  "rule": {
+   "name": "wait_when_high_threat_no_exchange",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "round",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    0
+   ],
+   "require": [
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.35
+    },
+    {
+     "feature": "exchange_available",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "pred_own_loss",
+     "op": ">=",
+     "value": 0.85
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "When facing high melee threat (>=0.35) with no exchange available and severe predicted own loss (>=0.85), wait rather than attack or move into danger. Preserves the stack for later rounds when allies can reduce threat or coordinate. Evidence: 2300538-t30 (melee=0.358, exchange=1 but wait alterna"
+  },
+  "train": {
+   "split": "train",
+   "applied": 33,
+   "changed": 31,
+   "changed_battles": 30,
+   "verdict": "WORSE",
+   "enemy_gain": -4.977272727272729,
+   "enemy_ci95": [
+    -7.326553030303031,
+    -2.593691406250004
+   ],
+   "own_change": 2.8696969696969714,
+   "own_ci95": [
+    1.3153392379679152,
+    4.605488281250002
+   ]
+  }
+ }
+]

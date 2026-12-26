@@ -1,0 +1,901 @@
+{
+ "tag": "human",
+ "request": {
+  "features": [
+   "destination_known",
+   "nearest_enemy",
+   "closing_distance",
+   "near_allies",
+   "near_ally_value",
+   "melee_threat_value",
+   "shoot_threat_value",
+   "shooter_free_approaches",
+   "shooter_cover_gain",
+   "shooter_enemy_contact",
+   "enemy_shooter_blocks",
+   "target_value",
+   "cheap_attacker_ratio",
+   "potential_followup_allies",
+   "followup_acts_after_actor",
+   "actor_acts_twice_before_enemy",
+   "friendly_singleton_present",
+   "wait_tempo",
+   "move_distance",
+   "exchange_available",
+   "attacker_self_hp",
+   "attacker_bf_hp",
+   "defender_self_hp",
+   "defender_bf_hp",
+   "net_value",
+   "pred_enemy_loss",
+   "pred_own_loss"
+  ],
+  "context_features": [
+   "round",
+   "own_value",
+   "enemy_value",
+   "actor_value",
+   "actor_is_shooter"
+  ],
+  "human_battle": {
+   "archive_sha256": "2aa2d17a42f116802d10d04b605c7e3234ef4fe18e01f4d1870bb6cc5a254b7a",
+   "branch_sha256": "f231e124b3ef88105175abfe6d70b76de1059a80d5f5d78c093a1b90dd26443c",
+   "scope": "Observed actual final branch, not counterfactual or independent exam. Side0 human, side1 TACTIC002 B. Native action types 5 move,6 wait,8 melee,9 shoot. Stack id mod7: halberdier, marksman, royal griffin, crusader, zealot, champion, archangel. Rows: [step,side,actor,native_type,HIT records attacker,target,counter,ranged, quantity changes before->next preaction]. No HP inference from quantity.",
+   "rows": [
+    [
+     1,
+     0,
+     6,
+     6,
+     [],
+     {}
+    ],
+    [
+     2,
+     1,
+     13,
+     8,
+     [
+      [
+       13,
+       4,
+       0,
+       0
+      ],
+      [
+       4,
+       13,
+       1,
+       0
+      ]
+     ],
+     {
+      "4": [
+       20,
+       4
+      ]
+     }
+    ],
+    [
+     3,
+     0,
+     2,
+     6,
+     [],
+     {}
+    ],
+    [
+     4,
+     1,
+     9,
+     5,
+     [],
+     {}
+    ],
+    [
+     5,
+     0,
+     5,
+     6,
+     [],
+     {}
+    ],
+    [
+     6,
+     1,
+     12,
+     5,
+     [],
+     {}
+    ],
+    [
+     7,
+     0,
+     4,
+     8,
+     [
+      [
+       4,
+       13,
+       0,
+       0
+      ],
+      [
+       13,
+       4,
+       1,
+       0
+      ]
+     ],
+     {
+      "4": [
+       4,
+       0
+      ]
+     }
+    ],
+    [
+     8,
+     1,
+     11,
+     9,
+     [
+      [
+       11,
+       6,
+       0,
+       1
+      ]
+     ],
+     {}
+    ],
+    [
+     9,
+     0,
+     1,
+     9,
+     [
+      [
+       1,
+       13,
+       0,
+       1
+      ],
+      [
+       1,
+       13,
+       0,
+       1
+      ]
+     ],
+     {}
+    ],
+    [
+     10,
+     1,
+     8,
+     9,
+     [
+      [
+       8,
+       6,
+       0,
+       1
+      ],
+      [
+       8,
+       6,
+       0,
+       1
+      ]
+     ],
+     {}
+    ],
+    [
+     11,
+     0,
+     3,
+     8,
+     [
+      [
+       3,
+       13,
+       0,
+       0
+      ],
+      [
+       3,
+       13,
+       0,
+       0
+      ]
+     ],
+     {
+      "13": [
+       5,
+       4
+      ]
+     }
+    ],
+    [
+     12,
+     1,
+     10,
+     5,
+     [],
+     {}
+    ],
+    [
+     13,
+     0,
+     0,
+     8,
+     [
+      [
+       0,
+       13,
+       0,
+       0
+      ]
+     ],
+     {
+      "13": [
+       4,
+       3
+      ]
+     }
+    ],
+    [
+     14,
+     1,
+     7,
+     5,
+     [],
+     {}
+    ],
+    [
+     15,
+     0,
+     2,
+     8,
+     [
+      [
+       2,
+       13,
+       0,
+       0
+      ]
+     ],
+     {}
+    ],
+    [
+     16,
+     0,
+     5,
+     8,
+     [
+      [
+       5,
+       13,
+       0,
+       0
+      ]
+     ],
+     {
+      "13": [
+       3,
+       2
+      ]
+     }
+    ],
+    [
+     17,
+     0,
+     6,
+     8,
+     [
+      [
+       6,
+       13,
+       0,
+       0
+      ]
+     ],
+     {
+      "13": [
+       2,
+       1
+      ]
+     }
+    ],
+    [
+     18,
+     1,
+     13,
+     8,
+     [
+      [
+       13,
+       6,
+       0,
+       0
+      ],
+      [
+       6,
+       13,
+       1,
+       0
+      ]
+     ],
+     {
+      "13": [
+       1,
+       0
+      ]
+     }
+    ],
+    [
+     36,
+     1,
+     12,
+     8,
+     [
+      [
+       12,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       12,
+       1,
+       0
+      ]
+     ],
+     {
+      "0": [
+       100,
+       65
+      ],
+      "12": [
+       10,
+       9
+      ]
+     }
+    ],
+    [
+     37,
+     0,
+     5,
+     6,
+     [],
+     {}
+    ],
+    [
+     38,
+     1,
+     11,
+     9,
+     [
+      [
+       11,
+       1,
+       0,
+       1
+      ]
+     ],
+     {
+      "1": [
+       51,
+       35
+      ]
+     }
+    ],
+    [
+     39,
+     0,
+     1,
+     9,
+     [
+      [
+       1,
+       9,
+       0,
+       1
+      ],
+      [
+       1,
+       9,
+       0,
+       1
+      ]
+     ],
+     {
+      "9": [
+       44,
+       37
+      ]
+     }
+    ],
+    [
+     40,
+     1,
+     8,
+     9,
+     [
+      [
+       8,
+       1,
+       0,
+       1
+      ],
+      [
+       8,
+       1,
+       0,
+       1
+      ]
+     ],
+     {
+      "1": [
+       35,
+       15
+      ]
+     }
+    ],
+    [
+     41,
+     0,
+     3,
+     8,
+     [
+      [
+       3,
+       9,
+       0,
+       0
+      ],
+      [
+       9,
+       3,
+       1,
+       0
+      ],
+      [
+       3,
+       9,
+       0,
+       0
+      ]
+     ],
+     {
+      "3": [
+       30,
+       28
+      ],
+      "9": [
+       37,
+       14
+      ]
+     }
+    ],
+    [
+     42,
+     1,
+     10,
+     8,
+     [
+      [
+       10,
+       0,
+       0,
+       0
+      ],
+      [
+       10,
+       0,
+       0,
+       0
+      ]
+     ],
+     {
+      "0": [
+       65,
+       14
+      ]
+     }
+    ],
+    [
+     43,
+     0,
+     0,
+     8,
+     [
+      [
+       0,
+       12,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       1,
+       0
+      ]
+     ],
+     {
+      "0": [
+       14,
+       0
+      ]
+     }
+    ],
+    [
+     44,
+     1,
+     7,
+     5,
+     [],
+     {}
+    ],
+    [
+     45,
+     0,
+     2,
+     8,
+     [
+      [
+       2,
+       12,
+       0,
+       0
+      ]
+     ],
+     {
+      "12": [
+       9,
+       8
+      ]
+     }
+    ],
+    [
+     46,
+     0,
+     5,
+     8,
+     [
+      [
+       5,
+       12,
+       0,
+       0
+      ]
+     ],
+     {
+      "12": [
+       8,
+       4
+      ]
+     }
+    ],
+    [
+     47,
+     0,
+     6,
+     8,
+     [
+      [
+       6,
+       12,
+       0,
+       0
+      ]
+     ],
+     {
+      "12": [
+       4,
+       0
+      ]
+     }
+    ],
+    [
+     48,
+     0,
+     6,
+     8,
+     [
+      [
+       6,
+       10,
+       0,
+       0
+      ],
+      [
+       10,
+       6,
+       1,
+       0
+      ]
+     ],
+     {
+      "10": [
+       22,
+       9
+      ]
+     }
+    ]
+   ]
+  },
+  "observations": "# TACTIC002 B \u2014 human trial 1, tactical lessons (2026-12-25/26)\n\nUser played the confirmed R30.2 graphical rewind trainer, TACTIC002-B (d566d42c45f0e55c05ce89814dfb33941abb4bbc1ca1f091c639200728ad6d1e), native greedy005. Archive checkpoint049-r30.2-TACTIC002-B-20261225-235224-101997.tar.gz SHA256 2aa2d17a42f116802d10d04b605c7e3234ef4fe18e01f4d1870bb6cc5a254b7a. All 480 payloads and exact manifest coverage independently verified; exit 0. Report SHA256 7c24f9fe627dd51fc7fae773755d8e24fdc8aaa368b50534cf2dc8c691ef0876; final branch f231e124b3ef88105175abfe6d70b76de1059a80d5f5d78c093a1b90dd26443c; raw edcaadfb9d7d6b8b150ca0b3f6a0160a2db61c6233a3014afbcb4fb5a155104a. Binary SHA values match confirmed R30.2. INTERACTIVE049_COMPLETE; 78 raw actions, 70 final (42 human,28 AI), 4 committed rewinds, 31 raw AI replies; 8 abandoned actions. Human won, remaining value 97845/153665, loss36.3257735984%, enemy loss100%. Player trial with rewind, not independent exam or native/Gym parity.\n\n## Concrete evidence (final branch indices, not raw request serials)\n\n- Step1 human archangels wait. AI step2 (round1 serial3, legal action ID982 in recorded observation, actor1:6) attacks human zealots, 20->4, moves to native hex87; one counter HIT from zealots, AI quantity remains5 (HP damage not quantified here). Immediate gain 16*750=12000 value, 7.81% of starting army. Human griffins and champions wait steps3/5. AI griffins/champions move steps4/6, not close enough to prevent subsequent observed attacks. Step7 surviving 4 zealots attack same archangels, take counter HIT, die. Steps9 marksmen shoot twice, 11 crusaders attack twice (5->4 archangels), 13 halberdiers (4->3), 15 griffins, 16 champions (3->2), 17 archangels (2->1); melee HIT records at 11/13/15/16/17 have no counter. Step18 round2 serial10 action940: last AI archangel attacks human archangels and dies on counter. Entire AI archangel stack worth 43880/153665=28.55%, 4/5 lost before its next action. Both sides' other losses and HP matter; do not infer exact alternative outcome or that original opening alone caused defeat. Human had already removed AI archangel retaliation for round1 via step7.\n- Step36 round3 AI champions attack halberdiers: human 100->65, AI champions10->9 after retaliation. Step42 AI crusaders reduce halberdiers65->14. Step43 human 14 halberdiers attack 9 AI champions, die on counter, no enemy quantity kill. Their remaining value1610 vs target18900, about 8.52%. Steps45 griffins (9->8),46 champions (8->4),47 archangels (4->0), no counter HIT in these three attacks. Concrete example of weak-stack retaliation consumption followed by concentrated attacks. Damage from step43 not inferred from quantity. At step41 royal griffins do retaliate against crusaders: cannot generalize one-counter tactic to targets with multiple/unlimited or special retaliation.\n\n## User tactical hypotheses\n1. Fast valuable stacks should often wait early in round and exploit late/next-round activation, while slow stacks advance; fast stacks may cover and support slow stacks without exposing themselves to several enemies still able to act. Not a fixed prohibition on early attack. Assess timing, attack range and target value, immediate vs delayed own damage, opportunity to coordinate, ranged threat, and safe withdrawal/position. Player chooses tactics rather than knowing future random draws.\n2. Use weakened cheap stacks (not necessarily singletons) to consume valuable enemy retaliation when legal, then attack same enemy with other stacks before retaliation resets; compare value saved versus sacrificed, available followups, timing, actual target retaliation rules, and alternative choices. No unconditional sacrifice.\n3. Learn actual outcomes, not hand-coded inviolable rules. Current castle_tactics007.py already has 19 tactical proxies including melee/shoot threat value, near ally value, cheap attacker ratio, potential followup allies, actor_acts_twice_before_enemy, wait_tempo and shooter cover. Existing proxy formulas are geometric/aggregate, not explicit expected ordered damage to the moving actor before its next activation or actual multi-action counter consumption outcome. Audit full observation and learned policy before adding features; no claim that the graph lacks all relevant information.\n\n"
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"rules\":[{\"name\":\"cheap_stack_consumes_retaliation\",\"when\":[{\"feature\":\"actor_is_shooter\",\"op\":\"==\",\"value\":0},{\"feature\":\"actor_value\",\"op\":\"<=\",\"value\":0.05},{\"feature\":\"round\",\"op\":\">=\",\"value\":2}],\"action_types\":[3],\"require\":[{\"feature\":\"target_value\",\"op\":\">=\",\"value\":0.15},{\"feature\":\"potential_followup_allies\",\"op\":\">=\",\"value\":2},{\"feature\":\"followup_acts_after_actor\",\"op\":\">=\",\"value\":2}],\"prefer\":\"target_value\",\"direction\":\"max\",\"hypothesis\":\"H2: sacrifice cheap stack to consume retaliation so high-value allies attack same target without counter. Step43 halberdiers(1610) attack champions(18900) absorbing retaliation; steps45-47 griffins/champions/archangels finish with no counter. Condition on followup_acts_after_actor>=2 to ensure at-le\"},{\"name\":\"cheap_stack_consumes_retaliation_melee\",\"when\":[{\"feature\":\"actor_is_shooter\",\"op\":\"==\",\"value\":0},{\"feature\":\"actor_value\",\"op\":\"<=\",\"value\":0.05}],\"action_types\":[3],\"require\":[{\"feature\":\"target_value\",\"op\":\">=\",\"value\":0.15},{\"feature\":\"potential_followup_allies\",\"op\":\">=\",\"value\":2},{\"feature\":\"followup_acts_after_actor\",\"op\":\">=\",\"value\":2}],\"prefer\":\"target_value\",\"direction\":\"max\",\"hypothesis\":\"Generalize cheap retaliation consumption to melee actors. Same logic: sacrifice low-value stack to absorb counter so high-value allies strike freely afterward.\"},{\"name\":\"fast_stack_delays_for_coordination\",\"when\":[{\"feature\":\"actor_is_shooter\",\"op\":\"==\",\"value\":0},{\"feature\":\"round\",\"op\":\"<=\",\"value\":1}],\"action_types\":[3],\"require\":[{\"feature\":\"actor_acts_twice_before_enemy\",\"op\":\">=\",\"value\":2},{\"feature\":\"melee_threat_value\",\"op\":\">=\",\"value\":0.1},{\"feature\":\"shooter_enemy_contact\",\"op\":\"==\",\"value\":0}],\"prefer\":\"wait_tempo\",\"direction\":\"max\",\"hypothesis\":\"H1: fast valuable stacks wait round1 to exploit late activation and coordinate with multiple allies. Step1 archangel waits; AI wastes attack on zealots; by round2 all AI archangels dead. Condition on shooter_enemy_contact==0 to avoid exposing to ranged fire while waiting.\"},{\"name\":\"cheap_stack_delays_exposure\",\"when\":[{\"feature\":\"actor_is_shooter\",\"op\":\"==\",\"value\":0},{\"feature\":\"actor_value\",\"op\":\"<=\",\"value\":0.05},{\"feature\":\"round\",\"op\":\"<=\",\"value\":2}],\"action_types\":[3],\"require\":[{\"feature\":\"melee_threat_value\",\"op\":\">=\",\"value\":0.1},{\"feature\":\"cheap_attacker_ratio\",\"op\":\">=\",\"value\":0.5}],\"prefer\":\"wait_tempo\",\"direction\":\"max\",\"hypothesis\":\"H1+H2 combined: cheap stacks should also delay to avoid early exposure, preserving them as retaliation consumers for later coordinated strikes. Step5 griffins wait; step37 halberdiers wait before round3 attacks.\"},{\"name\":\"high_value_stack_avoids_unsupported_melee\",\"when\":[{\"feature\":\"actor_is_shooter\",\"op\":\"==\",\"value\":0},{\"feature\":\"actor_value\",\"op\":\">=\",\"value\":0.15}],\"action_types\":[3],\"require\":[{\"feature\":\"melee_threat_value\",\"op\":\">=\",\"value\":0.2},{\"feature\":\"potential_followup_allies\",\"op\":\"==\",\"value\":0},{\"feature\":\"exchange_available\",\"op\":\"==\",\"value\":0}],\"prefer\":\"wait_tempo\",\"direction\":\"max\",\"hypothesis\":\"High-value stacks should not melee into heavy threat without followup support or safe exchange. Delay to let allies close or reduce threat first. Prevents isolated exposure of expensive units.\"},{\"name\":\"coordinate_followup_attacks\",\"when\":[{\"feature\":\"actor_is_shooter\",\"op\":\"==\",\"value\":0}],\"action_types\":[3],\"require\":[{\"feature\":\"potential_followup_allies\",\"op\":\">=\",\"value\":2},{\"feature\":\"followup_acts_after_actor\",\"op\":\">=\",\"value\":2},{\"feature\":\"exchange_available\",\"op\":\"==\",\"value\":1}],\"prefer\":\"target_value\",\"direction\":\"max\",\"hypothesis\":\"When multiple allies can follow up and exchange is available, prioritize highest-value target to maximize coordinated damage. Steps11-17: after zealot retaliation removal, 5 consecutive attacks on same target with no counter.\"}]}"
+    }
+   }
+  ],
+  "created": 1798234483,
+  "model": "castle-qwen",
+  "system_fingerprint": "b1-055a5ff",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 1000,
+   "prompt_tokens": 2731,
+   "total_tokens": 3731,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "id": "chatcmpl-1jl1VmiugPTdsYCKFGtl3N8VGIaIshaO",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 2731,
+   "prompt_ms": 67578.884,
+   "prompt_per_token_ms": 24.74510582204321,
+   "prompt_per_second": 40.41203166361847,
+   "predicted_n": 1000,
+   "predicted_ms": 127258.549,
+   "predicted_per_token_ms": 127.38593493493494,
+   "predicted_per_second": 7.850160227742341
+  }
+ },
+ "status": "OK",
+ "seconds": 242.92667986406013,
+ "rules": [
+  {
+   "name": "cheap_stack_consumes_retaliation",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": "<=",
+     "value": 0.05
+    },
+    {
+     "feature": "round",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "target_value",
+     "op": ">=",
+     "value": 0.15
+    },
+    {
+     "feature": "potential_followup_allies",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "followup_acts_after_actor",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "prefer": "target_value",
+   "direction": "max",
+   "hypothesis": "H2: sacrifice cheap stack to consume retaliation so high-value allies attack same target without counter. Step43 halberdiers(1610) attack champions(18900) absorbing retaliation; steps45-47 griffins/champions/archangels finish with no counter. Condition on followup_acts_after_actor>=2 to ensure at-le"
+  },
+  {
+   "name": "cheap_stack_consumes_retaliation_melee",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": "<=",
+     "value": 0.05
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "target_value",
+     "op": ">=",
+     "value": 0.15
+    },
+    {
+     "feature": "potential_followup_allies",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "followup_acts_after_actor",
+     "op": ">=",
+     "value": 2
+    }
+   ],
+   "prefer": "target_value",
+   "direction": "max",
+   "hypothesis": "Generalize cheap retaliation consumption to melee actors. Same logic: sacrifice low-value stack to absorb counter so high-value allies strike freely afterward."
+  },
+  {
+   "name": "fast_stack_delays_for_coordination",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "round",
+     "op": "<=",
+     "value": 1
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "actor_acts_twice_before_enemy",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.1
+    },
+    {
+     "feature": "shooter_enemy_contact",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "H1: fast valuable stacks wait round1 to exploit late activation and coordinate with multiple allies. Step1 archangel waits; AI wastes attack on zealots; by round2 all AI archangels dead. Condition on shooter_enemy_contact==0 to avoid exposing to ranged fire while waiting."
+  },
+  {
+   "name": "cheap_stack_delays_exposure",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": "<=",
+     "value": 0.05
+    },
+    {
+     "feature": "round",
+     "op": "<=",
+     "value": 2
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.1
+    },
+    {
+     "feature": "cheap_attacker_ratio",
+     "op": ">=",
+     "value": 0.5
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "H1+H2 combined: cheap stacks should also delay to avoid early exposure, preserving them as retaliation consumers for later coordinated strikes. Step5 griffins wait; step37 halberdiers wait before round3 attacks."
+  },
+  {
+   "name": "high_value_stack_avoids_unsupported_melee",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "actor_value",
+     "op": ">=",
+     "value": 0.15
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "melee_threat_value",
+     "op": ">=",
+     "value": 0.2
+    },
+    {
+     "feature": "potential_followup_allies",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "feature": "exchange_available",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "prefer": "wait_tempo",
+   "direction": "max",
+   "hypothesis": "High-value stacks should not melee into heavy threat without followup support or safe exchange. Delay to let allies close or reduce threat first. Prevents isolated exposure of expensive units."
+  },
+  {
+   "name": "coordinate_followup_attacks",
+   "when": [
+    {
+     "feature": "actor_is_shooter",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "action_types": [
+    3
+   ],
+   "require": [
+    {
+     "feature": "potential_followup_allies",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "followup_acts_after_actor",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "feature": "exchange_available",
+     "op": "==",
+     "value": 1
+    }
+   ],
+   "prefer": "target_value",
+   "direction": "max",
+   "hypothesis": "When multiple allies can follow up and exchange is available, prioritize highest-value target to maximize coordinated damage. Steps11-17: after zealot retaliation removal, 5 consecutive attacks on same target with no counter."
+  }
+ ]
+}

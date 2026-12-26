@@ -1,0 +1,372 @@
+{
+ "candidates": {
+  "reference": "dir:/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference",
+  "ablation": "dir:/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/ablation",
+  "candidate": "dir:/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/candidate"
+ },
+ "weights_sha256": {
+  "reference/A": "ee051c3daebcdabcc7b540d682144d9f466334999ea1f660eacadd1550c846f1",
+  "reference/B": "d566d42c45f0e55c05ce89814dfb33941abb4bbc1ca1f091c639200728ad6d1e",
+  "ablation/A": "fc6e529f315b4621e131cc8c9d1b802c5340733f54fbb4987835a1068f9c536e",
+  "ablation/B": "86196b7c337879ad2d0d4031b2346c07d5dc426e9a896dc6c6909fe9f211a514",
+  "candidate/A": "45a7a9df593dbc16b6a26f96b27568daa4b75256a738a26c871f2c123c0d2f18",
+  "candidate/B": "b3330a9fb2e1692ecaafece49d4ad1d4a297a7a93850b2ad41a1f6b0a011d853"
+ },
+ "frozen_sha256": {
+  "A": "ee051c3daebcdabcc7b540d682144d9f466334999ea1f660eacadd1550c846f1",
+  "B": "d566d42c45f0e55c05ce89814dfb33941abb4bbc1ca1f091c639200728ad6d1e"
+ },
+ "seed_set": "holdout",
+ "seeds": [
+  2400501,
+  2400502,
+  2400503,
+  2400504,
+  2400505,
+  2400506,
+  2400507,
+  2400508,
+  2400509,
+  2400510,
+  2400511,
+  2400512,
+  2400513,
+  2400514,
+  2400515,
+  2400516
+ ],
+ "task_commit": "00660aee7fbad862bbdfd49b1129eb51ed8b7d7a",
+ "reference": "reference",
+ "cells": [
+  {
+   "candidate": "ablation",
+   "team": "A",
+   "opponent": "attack_first",
+   "battles": 32,
+   "wins": 23,
+   "round_limits": 0,
+   "own_loss": 83.83749999999999,
+   "enemy_loss": 96.7875
+  },
+  {
+   "candidate": "ablation",
+   "team": "A",
+   "opponent": "frozen",
+   "battles": 32,
+   "wins": 6,
+   "round_limits": 0,
+   "own_loss": 98.70625000000001,
+   "enemy_loss": 89.65
+  },
+  {
+   "candidate": "ablation",
+   "team": "A",
+   "opponent": "retaliation_aware",
+   "battles": 32,
+   "wins": 2,
+   "round_limits": 0,
+   "own_loss": 99.58125,
+   "enemy_loss": 80.85
+  },
+  {
+   "candidate": "ablation",
+   "team": "B",
+   "opponent": "attack_first",
+   "battles": 32,
+   "wins": 30,
+   "round_limits": 0,
+   "own_loss": 69.025,
+   "enemy_loss": 99.375
+  },
+  {
+   "candidate": "ablation",
+   "team": "B",
+   "opponent": "frozen",
+   "battles": 32,
+   "wins": 15,
+   "round_limits": 0,
+   "own_loss": 93.18125,
+   "enemy_loss": 90.225
+  },
+  {
+   "candidate": "ablation",
+   "team": "B",
+   "opponent": "retaliation_aware",
+   "battles": 32,
+   "wins": 19,
+   "round_limits": 0,
+   "own_loss": 87.95625000000001,
+   "enemy_loss": 95.125
+  },
+  {
+   "candidate": "candidate",
+   "team": "A",
+   "opponent": "attack_first",
+   "battles": 32,
+   "wins": 27,
+   "round_limits": 0,
+   "own_loss": 78.1875,
+   "enemy_loss": 97.2125
+  },
+  {
+   "candidate": "candidate",
+   "team": "A",
+   "opponent": "frozen",
+   "battles": 32,
+   "wins": 9,
+   "round_limits": 0,
+   "own_loss": 97.98749999999998,
+   "enemy_loss": 91.73750000000001
+  },
+  {
+   "candidate": "candidate",
+   "team": "A",
+   "opponent": "retaliation_aware",
+   "battles": 32,
+   "wins": 10,
+   "round_limits": 0,
+   "own_loss": 96.8875,
+   "enemy_loss": 86.80625
+  },
+  {
+   "candidate": "candidate",
+   "team": "B",
+   "opponent": "attack_first",
+   "battles": 32,
+   "wins": 26,
+   "round_limits": 0,
+   "own_loss": 78.9625,
+   "enemy_loss": 97.05000000000001
+  },
+  {
+   "candidate": "candidate",
+   "team": "B",
+   "opponent": "frozen",
+   "battles": 32,
+   "wins": 3,
+   "round_limits": 0,
+   "own_loss": 98.68125,
+   "enemy_loss": 68.8125
+  },
+  {
+   "candidate": "candidate",
+   "team": "B",
+   "opponent": "retaliation_aware",
+   "battles": 32,
+   "wins": 7,
+   "round_limits": 0,
+   "own_loss": 97.15,
+   "enemy_loss": 86.01875000000001
+  },
+  {
+   "candidate": "reference",
+   "team": "A",
+   "opponent": "attack_first",
+   "battles": 32,
+   "wins": 29,
+   "round_limits": 0,
+   "own_loss": 77.91250000000001,
+   "enemy_loss": 98.93125
+  },
+  {
+   "candidate": "reference",
+   "team": "A",
+   "opponent": "frozen",
+   "battles": 32,
+   "wins": 16,
+   "round_limits": 0,
+   "own_loss": 95.79374999999999,
+   "enemy_loss": 95.79374999999999
+  },
+  {
+   "candidate": "reference",
+   "team": "A",
+   "opponent": "retaliation_aware",
+   "battles": 32,
+   "wins": 5,
+   "round_limits": 0,
+   "own_loss": 98.1125,
+   "enemy_loss": 81.625
+  },
+  {
+   "candidate": "reference",
+   "team": "B",
+   "opponent": "attack_first",
+   "battles": 32,
+   "wins": 30,
+   "round_limits": 0,
+   "own_loss": 69.51875000000001,
+   "enemy_loss": 99.64375
+  },
+  {
+   "candidate": "reference",
+   "team": "B",
+   "opponent": "frozen",
+   "battles": 32,
+   "wins": 16,
+   "round_limits": 0,
+   "own_loss": 89.46875,
+   "enemy_loss": 89.46875
+  },
+  {
+   "candidate": "reference",
+   "team": "B",
+   "opponent": "retaliation_aware",
+   "battles": 32,
+   "wins": 23,
+   "round_limits": 0,
+   "own_loss": 84.03125,
+   "enemy_loss": 95.43125
+  }
+ ],
+ "versus_reference": [
+  {
+   "candidate": "ablation",
+   "reference": "reference",
+   "team": "A",
+   "margin_diff_pp": -6.456250000000001,
+   "margin_ci95": [
+    -9.181354166666669,
+    -3.524895833333334
+   ],
+   "win_rate_diff_pp": -19.791666666666668,
+   "win_rate_ci95": [
+    -26.041666666666668,
+    -12.5
+   ],
+   "margin_verdict_not_primary": "WORSE"
+  },
+  {
+   "candidate": "ablation",
+   "reference": "reference",
+   "team": "B",
+   "margin_diff_pp": -2.3208333333333324,
+   "margin_ci95": [
+    -5.820885416666666,
+    1.125052083333335
+   ],
+   "win_rate_diff_pp": -5.208333333333334,
+   "win_rate_ci95": [
+    -15.625,
+    5.208333333333334
+   ],
+   "margin_verdict_not_primary": "INCONCLUSIVE"
+  },
+  {
+   "candidate": "candidate",
+   "reference": "reference",
+   "team": "A",
+   "margin_diff_pp": -0.6124999999999996,
+   "margin_ci95": [
+    -4.93125,
+    3.4271354166666677
+   ],
+   "win_rate_diff_pp": -4.166666666666667,
+   "win_rate_ci95": [
+    -14.583333333333336,
+    5.208333333333334
+   ],
+   "margin_verdict_not_primary": "INCONCLUSIVE"
+  },
+  {
+   "candidate": "candidate",
+   "reference": "reference",
+   "team": "B",
+   "margin_diff_pp": -21.479166666666664,
+   "margin_ci95": [
+    -24.210729166666667,
+    -18.706197916666664
+   ],
+   "win_rate_diff_pp": -34.375,
+   "win_rate_ci95": [
+    -42.708333333333336,
+    -27.083333333333336
+   ],
+   "margin_verdict_not_primary": "WORSE"
+  }
+ ],
+ "initial_mismatch_seeds": [],
+ "primary_comparisons": [
+  {
+   "candidate": "ablation",
+   "team": "A",
+   "reference": "reference",
+   "pairs": 96,
+   "capped_pairs": 0,
+   "verdict": "WORSE",
+   "enemy_gain_pp": -3.020833333333333,
+   "enemy_ci95": [
+    -4.841927083333333,
+    -1.0478645833333333
+   ],
+   "own_loss_change_pp": 3.4354166666666677,
+   "own_ci95": [
+    1.679114583333334,
+    5.177447916666669
+   ],
+   "complete_pairs": 96,
+   "complete_seeds": 16
+  },
+  {
+   "candidate": "ablation",
+   "team": "B",
+   "reference": "reference",
+   "pairs": 96,
+   "capped_pairs": 0,
+   "verdict": "INCONCLUSIVE",
+   "enemy_gain_pp": 0.060416666666666674,
+   "enemy_ci95": [
+    -2.250208333333333,
+    2.358541666666667
+   ],
+   "own_loss_change_pp": 2.3812499999999996,
+   "own_ci95": [
+    -0.28333333333333444,
+    4.733645833333334
+   ],
+   "complete_pairs": 96,
+   "complete_seeds": 16
+  },
+  {
+   "candidate": "candidate",
+   "team": "A",
+   "reference": "reference",
+   "pairs": 96,
+   "capped_pairs": 0,
+   "verdict": "INCONCLUSIVE",
+   "enemy_gain_pp": -0.19791666666666619,
+   "enemy_ci95": [
+    -2.45640625,
+    1.8979166666666676
+   ],
+   "own_loss_change_pp": 0.41458333333333364,
+   "own_ci95": [
+    -1.894114583333333,
+    2.908333333333333
+   ],
+   "complete_pairs": 96,
+   "complete_seeds": 16
+  },
+  {
+   "candidate": "candidate",
+   "team": "B",
+   "reference": "reference",
+   "pairs": 96,
+   "capped_pairs": 0,
+   "verdict": "WORSE",
+   "enemy_gain_pp": -10.887500000000001,
+   "enemy_ci95": [
+    -12.523020833333334,
+    -8.981250000000001
+   ],
+   "own_loss_change_pp": 10.591666666666665,
+   "own_ci95": [
+    8.287395833333333,
+    12.843958333333333
+   ],
+   "complete_pairs": 96,
+   "complete_seeds": 16
+  }
+ ],
+ "rule": "Enemy loss first; own loss only if every paired enemy outcome equal. Require 16 seeds, identical initial hashes and no capped pairs. Exploratory paired bootstrap, not promotion."
+}

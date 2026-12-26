@@ -1,0 +1,648 @@
+{
+ "status": "TACTIC003_COMPLETE",
+ "stage": "complete",
+ "series": 1,
+ "planned_source": 128,
+ "planned_roots": 192,
+ "planned_branches": 6144,
+ "planned_exam": 576,
+ "optional_rule_battles": 128,
+ "source_seeds": [
+  2300501,
+  2300502,
+  2300503,
+  2300504,
+  2300505,
+  2300506,
+  2300507,
+  2300508,
+  2300509,
+  2300510,
+  2300511,
+  2300512,
+  2300513,
+  2300514,
+  2300515,
+  2300516,
+  2300517,
+  2300518,
+  2300519,
+  2300520,
+  2300521,
+  2300522,
+  2300523,
+  2300524,
+  2300525,
+  2300526,
+  2300527,
+  2300528,
+  2300529,
+  2300530,
+  2300531,
+  2300532,
+  2300533,
+  2300534,
+  2300535,
+  2300536,
+  2300537,
+  2300538,
+  2300539,
+  2300540,
+  2300541,
+  2300542,
+  2300543,
+  2300544,
+  2300545,
+  2300546,
+  2300547,
+  2300548,
+  2300549,
+  2300550,
+  2300551,
+  2300552,
+  2300553,
+  2300554,
+  2300555,
+  2300556,
+  2300557,
+  2300558,
+  2300559,
+  2300560,
+  2300561,
+  2300562,
+  2300563,
+  2300564,
+  2300565,
+  2300566,
+  2300567,
+  2300568,
+  2300569,
+  2300570,
+  2300571,
+  2300572,
+  2300573,
+  2300574,
+  2300575,
+  2300576,
+  2300577,
+  2300578,
+  2300579,
+  2300580,
+  2300581,
+  2300582,
+  2300583,
+  2300584,
+  2300585,
+  2300586,
+  2300587,
+  2300588,
+  2300589,
+  2300590,
+  2300591,
+  2300592,
+  2300593,
+  2300594,
+  2300595,
+  2300596,
+  2300597,
+  2300598,
+  2300599,
+  2300600,
+  2300601,
+  2300602,
+  2300603,
+  2300604,
+  2300605,
+  2300606,
+  2300607,
+  2300608,
+  2300609,
+  2300610,
+  2300611,
+  2300612,
+  2300613,
+  2300614,
+  2300615,
+  2300616,
+  2300617,
+  2300618,
+  2300619,
+  2300620,
+  2300621,
+  2300622,
+  2300623,
+  2300624,
+  2300625,
+  2300626,
+  2300627,
+  2300628
+ ],
+ "continuation_seeds": [
+  940101,
+  940102,
+  940103,
+  940104
+ ],
+ "exam_seeds": [
+  2400501,
+  2400502,
+  2400503,
+  2400504,
+  2400505,
+  2400506,
+  2400507,
+  2400508,
+  2400509,
+  2400510,
+  2400511,
+  2400512,
+  2400513,
+  2400514,
+  2400515,
+  2400516
+ ],
+ "rule_seeds": [
+  2500501,
+  2500502,
+  2500503,
+  2500504,
+  2500505,
+  2500506,
+  2500507,
+  2500508,
+  2500509,
+  2500510,
+  2500511,
+  2500512,
+  2500513,
+  2500514,
+  2500515,
+  2500516
+ ],
+ "cpus": {
+  "vcmi": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "qwen": [
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "promotion": false,
+ "scope": "one fixed Castle mirror; human observations are hypotheses, not replay labels",
+ "engine": {
+  "lab": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/vcmi-gym053-20261225-153210-219748",
+  "sources": {
+   "gym": "daf18fa7240e04cd86840799b991026a86fafbb90c9acee415d703d8f87d1fe3",
+   "vcmi": "eda74d03ba6ad6903a351685a77dabec6b4787fcb3d3a57f7a42bb25ff0afb12"
+  },
+  "libraries": {
+   "src/vcmi/rel/bin/libmlclient.so": "5d55f8e47ba26c5aff6e7185d14af452443cacc716670429a0a2e44e1567efda",
+   "src/vcmi/rel/bin/libmlserverplugin.so": "35dfe0ea1f91d62ced23a57952e4f465736bfcdb8d7bce14c4933c6352ca8f85",
+   "src/vcmi/rel/bin/libvcmi.so": "0d4704f6146eb171019ba57d0383c0861ae6c7cb95e5b04edbc6df6acc1d0ca1",
+   "src/vcmi_gym/connectors/rel/connector_v13.so": "f7c1368ed833a076e07724f273d64e063b2acbf8e37ec0ab89f0bfc06922c6d3",
+   "src/vcmi_gym/connectors/rel/connector_v15.so": "2a4fb832991c54729ad88a63f76f7193d7781f935d2876757412de4812cbb604",
+   "src/vcmi_gym/connectors/rel/exporter_v13.so": "4998afa22aa7b9b358fbdb149ebf9da018c4abcd2df99c158f24e4b5a10b3800",
+   "src/vcmi_gym/connectors/rel/exporter_v15.so": "956a47cfd0c1a5f41bde7a0bd0409639ab44d1d6d3b4eb22d046ab54a07987cb"
+  }
+ },
+ "source_cost": {
+  "battles": 128,
+  "wall_seconds": 322.1541919228621,
+  "cpu_seconds": 0.171448
+ },
+ "selected_roots": 192,
+ "selected_branches": 6144,
+ "branch_costs": [
+  {
+   "battles": 128,
+   "wall_seconds": 317.12469628313556,
+   "cpu_seconds": 0.14876499999999993
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 342.91127381986007,
+   "cpu_seconds": 0.1446309999999999
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 318.5112103149295,
+   "cpu_seconds": 0.14838600000000002
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 305.02242629695684,
+   "cpu_seconds": 0.14862200000000014
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 326.8916969220154,
+   "cpu_seconds": 0.147965
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 287.15873367572203,
+   "cpu_seconds": 0.14773800000000004
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 294.58801638893783,
+   "cpu_seconds": 0.14868500000000018
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 288.43745975010097,
+   "cpu_seconds": 0.1436329999999999
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 288.5514461179264,
+   "cpu_seconds": 0.14503999999999984
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 310.4500544848852,
+   "cpu_seconds": 0.14857500000000012
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 309.3182848710567,
+   "cpu_seconds": 0.14723299999999995
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 310.8773426008411,
+   "cpu_seconds": 0.14761599999999997
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 297.5667847832665,
+   "cpu_seconds": 0.14900299999999977
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 272.4205386820249,
+   "cpu_seconds": 0.1467740000000004
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 289.84259680472314,
+   "cpu_seconds": 0.14587600000000034
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 318.6232496770099,
+   "cpu_seconds": 0.14634300000000033
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 321.77154808072373,
+   "cpu_seconds": 0.14711500000000033
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 294.5194869148545,
+   "cpu_seconds": 0.1465399999999999
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 287.05800738185644,
+   "cpu_seconds": 0.14855499999999955
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 316.0805545919575,
+   "cpu_seconds": 0.14610400000000023
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 329.93480420392007,
+   "cpu_seconds": 0.1459210000000004
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 311.3615401107818,
+   "cpu_seconds": 0.14878300000000033
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 319.14780400227755,
+   "cpu_seconds": 0.1459459999999999
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 324.82672580797225,
+   "cpu_seconds": 0.1471239999999998
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 362.72041395818815,
+   "cpu_seconds": 0.1477780000000002
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 375.49871938163415,
+   "cpu_seconds": 0.14480400000000015
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 367.4710437892936,
+   "cpu_seconds": 0.14785000000000004
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 343.084736331366,
+   "cpu_seconds": 0.14813700000000019
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 305.9005577429198,
+   "cpu_seconds": 0.14859399999999923
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 287.63025458715856,
+   "cpu_seconds": 0.14731000000000005
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 337.2382804052904,
+   "cpu_seconds": 0.1491939999999996
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 306.0250473297201,
+   "cpu_seconds": 0.14651300000000056
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 335.3014980480075,
+   "cpu_seconds": 0.1460790000000003
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 338.80210933694616,
+   "cpu_seconds": 0.14619300000000113
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 288.8461367180571,
+   "cpu_seconds": 0.14566499999999927
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 351.5101848170161,
+   "cpu_seconds": 0.1480170000000003
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 342.24332353891805,
+   "cpu_seconds": 0.15303800000000045
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 367.8001072439365,
+   "cpu_seconds": 0.1679429999999993
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 316.2719719898887,
+   "cpu_seconds": 0.14731200000000122
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 293.0118628279306,
+   "cpu_seconds": 0.14746099999999984
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 311.67358595877886,
+   "cpu_seconds": 0.1461629999999996
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 292.46976625174284,
+   "cpu_seconds": 0.14879599999999993
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 305.27316387789324,
+   "cpu_seconds": 0.1445280000000002
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 316.4007387217134,
+   "cpu_seconds": 0.14808500000000002
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 343.41882886504754,
+   "cpu_seconds": 0.14669199999999982
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 301.9824595586397,
+   "cpu_seconds": 0.14814900000000097
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 290.5439475979656,
+   "cpu_seconds": 0.147602
+  },
+  {
+   "battles": 128,
+   "wall_seconds": 329.42056079395115,
+   "cpu_seconds": 0.14841300000000057
+  }
+ ],
+ "branch_done": 6144,
+ "branch_caps": 0,
+ "complete_roots": {
+  "train-A": 72,
+  "train-B": 72,
+  "test-A": 24,
+  "test-B": 24
+ },
+ "qwen": {
+  "valid_rules": 10,
+  "train_pass": 0,
+  "selected": null,
+  "requests": [
+   "OK",
+   "OK"
+  ]
+ },
+ "training": {
+  "ablation/A": {
+   "model_sha256": "fc6e529f315b4621e131cc8c9d1b802c5340733f54fbb4987835a1068f9c536e",
+   "examples": 8189,
+   "new_unique": 0,
+   "epochs": 6,
+   "lr": 0.0004
+  },
+  "candidate/A": {
+   "model_sha256": "45a7a9df593dbc16b6a26f96b27568daa4b75256a738a26c871f2c123c0d2f18",
+   "examples": 10493,
+   "new_unique": 288,
+   "epochs": 6,
+   "lr": 0.0004
+  },
+  "ablation/B": {
+   "model_sha256": "86196b7c337879ad2d0d4031b2346c07d5dc426e9a896dc6c6909fe9f211a514",
+   "examples": 12878,
+   "new_unique": 0,
+   "epochs": 6,
+   "lr": 0.0004
+  },
+  "candidate/B": {
+   "model_sha256": "b3330a9fb2e1692ecaafece49d4ad1d4a297a7a93850b2ad41a1f6b0a011d853",
+   "examples": 15182,
+   "new_unique": 288,
+   "epochs": 6,
+   "lr": 0.0004
+  }
+ },
+ "exam": {
+  "sha256": "97462a9a02e1fb28c44319936d7eb08c39680963cf0445a79e2ae48a7b639ce7",
+  "vs_reference": [
+   {
+    "candidate": "ablation",
+    "team": "A",
+    "reference": "reference",
+    "pairs": 96,
+    "capped_pairs": 0,
+    "verdict": "WORSE",
+    "enemy_gain_pp": -3.020833333333333,
+    "enemy_ci95": [
+     -4.841927083333333,
+     -1.0478645833333333
+    ],
+    "own_loss_change_pp": 3.4354166666666677,
+    "own_ci95": [
+     1.679114583333334,
+     5.177447916666669
+    ],
+    "complete_pairs": 96,
+    "complete_seeds": 16
+   },
+   {
+    "candidate": "ablation",
+    "team": "B",
+    "reference": "reference",
+    "pairs": 96,
+    "capped_pairs": 0,
+    "verdict": "INCONCLUSIVE",
+    "enemy_gain_pp": 0.060416666666666674,
+    "enemy_ci95": [
+     -2.250208333333333,
+     2.358541666666667
+    ],
+    "own_loss_change_pp": 2.3812499999999996,
+    "own_ci95": [
+     -0.28333333333333444,
+     4.733645833333334
+    ],
+    "complete_pairs": 96,
+    "complete_seeds": 16
+   },
+   {
+    "candidate": "candidate",
+    "team": "A",
+    "reference": "reference",
+    "pairs": 96,
+    "capped_pairs": 0,
+    "verdict": "INCONCLUSIVE",
+    "enemy_gain_pp": -0.19791666666666619,
+    "enemy_ci95": [
+     -2.45640625,
+     1.8979166666666676
+    ],
+    "own_loss_change_pp": 0.41458333333333364,
+    "own_ci95": [
+     -1.894114583333333,
+     2.908333333333333
+    ],
+    "complete_pairs": 96,
+    "complete_seeds": 16
+   },
+   {
+    "candidate": "candidate",
+    "team": "B",
+    "reference": "reference",
+    "pairs": 96,
+    "capped_pairs": 0,
+    "verdict": "WORSE",
+    "enemy_gain_pp": -10.887500000000001,
+    "enemy_ci95": [
+     -12.523020833333334,
+     -8.981250000000001
+    ],
+    "own_loss_change_pp": 10.591666666666665,
+    "own_ci95": [
+     8.287395833333333,
+     12.843958333333333
+    ],
+    "complete_pairs": 96,
+    "complete_seeds": 16
+   }
+  ],
+  "vs_ablation": [
+   {
+    "candidate": "candidate",
+    "team": "A",
+    "reference": "ablation",
+    "pairs": 96,
+    "capped_pairs": 0,
+    "verdict": "BETTER",
+    "enemy_gain_pp": 2.822916666666668,
+    "enemy_ci95": [
+     0.19145833333333429,
+     5.083385416666668
+    ],
+    "own_loss_change_pp": -3.0208333333333335,
+    "own_ci95": [
+     -4.648020833333334,
+     -1.5187500000000003
+    ],
+    "complete_pairs": 96,
+    "complete_seeds": 16
+   },
+   {
+    "candidate": "candidate",
+    "team": "B",
+    "reference": "ablation",
+    "pairs": 96,
+    "capped_pairs": 0,
+    "verdict": "WORSE",
+    "enemy_gain_pp": -10.947916666666668,
+    "enemy_ci95": [
+     -13.156354166666667,
+     -8.46875
+    ],
+    "own_loss_change_pp": 8.210416666666667,
+    "own_ci95": [
+     5.616562500000001,
+     10.856302083333333
+    ],
+    "complete_pairs": 96,
+    "complete_seeds": 16
+   }
+  ],
+  "caps": 0
+ },
+ "rule_confirmation": {
+  "status": "NOT_RUN",
+  "reason": "no held-out BETTER rule or time reserve"
+ },
+ "all_development_roots": true,
+ "wall_seconds": 17275.37075628899
+}

@@ -1,0 +1,2050 @@
+[
+ {
+  "id": "source-2300501",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300501",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300502",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300502",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300503",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300503",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300504",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300504",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300505",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300505",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300506",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300506",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300507",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300507",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300508",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300508",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300509",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300509",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300510",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300510",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300511",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300511",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300512",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300512",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300513",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300513",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300514",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300514",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300515",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300515",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300516",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300516",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300517",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300517",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300518",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300518",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300519",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300519",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300520",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300520",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300521",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300521",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300522",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300522",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300523",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300523",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300524",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300524",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300525",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300525",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300526",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300526",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300527",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300527",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300528",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300528",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300529",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300529",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300530",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300530",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300531",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300531",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300532",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300532",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300533",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300533",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300534",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300534",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300535",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300535",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300536",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300536",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300537",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300537",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300538",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300538",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300539",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300539",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300540",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300540",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300541",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300541",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300542",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300542",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300543",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300543",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300544",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300544",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300545",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300545",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300546",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300546",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300547",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300547",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300548",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300548",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300549",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300549",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300550",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300550",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300551",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300551",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300552",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300552",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300553",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300553",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300554",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300554",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300555",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300555",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300556",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300556",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300557",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300557",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300558",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300558",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300559",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300559",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300560",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300560",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300561",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300561",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300562",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300562",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300563",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300563",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300564",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300564",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300565",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300565",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300566",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300566",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300567",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300567",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300568",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300568",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300569",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300569",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300570",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300570",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300571",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300571",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300572",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300572",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300573",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300573",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300574",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300574",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300575",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300575",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300576",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300576",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300577",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300577",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300578",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300578",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300579",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300579",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300580",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300580",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300581",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300581",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300582",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300582",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300583",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300583",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300584",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300584",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300585",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300585",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300586",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300586",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300587",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300587",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300588",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300588",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300589",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300589",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300590",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300590",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300591",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300591",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300592",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300592",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300593",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300593",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300594",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300594",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300595",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300595",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300596",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300596",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300597",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300597",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300598",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300598",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300599",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300599",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300600",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300600",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300601",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300601",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300602",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300602",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300603",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300603",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300604",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300604",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300605",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300605",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300606",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300606",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300607",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300607",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300608",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300608",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300609",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300609",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300610",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300610",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300611",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300611",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300612",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300612",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300613",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300613",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300614",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300614",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300615",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300615",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300616",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300616",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300617",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300617",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300618",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300618",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300619",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300619",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300620",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300620",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300621",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300621",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300622",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300622",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300623",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300623",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300624",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300624",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300625",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300625",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300626",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300626",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300627",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300627",
+   "--left",
+   "A",
+   "--right",
+   "B",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ },
+ {
+  "id": "source-2300628",
+  "script": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/programs/qwen050-gate-00660ae-docs/research/035-castle/castle_dual011.py",
+  "args": [
+   "--seed",
+   "2300628",
+   "--left",
+   "B",
+   "--right",
+   "A",
+   "--model-a",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/A/weights.json",
+   "--model-b",
+   "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference/B/weights.json"
+  ]
+ }
+]

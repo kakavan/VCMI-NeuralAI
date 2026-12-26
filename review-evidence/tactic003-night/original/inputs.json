@@ -1,0 +1,24 @@
+{
+ "A": {
+  "model": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic002/20261225-215545-323811/candidate/A/weights.json",
+  "model_sha256": "ee051c3daebcdabcc7b540d682144d9f466334999ea1f660eacadd1550c846f1",
+  "historical_corpus": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/selfplay008/20261222T214911Z-2956460/G0020/A/experience.npz",
+  "historical_sha256": "71782b6109987df7d2c4e50768b2a3c8c315b94cf0b479d05007b60e9b3806c0",
+  "prior_experience": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic002/20261225-215545-323811/candidate/A/new-experience.npz",
+  "prior_sha256": "0fd843b77168d3dcfc2e19df4b7a08203617c239bef1cd874ea411a1d7af8f9d",
+  "historical_examples": 7165,
+  "prior_unique_examples": 128,
+  "prior_weight": 8
+ },
+ "B": {
+  "model": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic002/20261225-215545-323811/candidate/B/weights.json",
+  "model_sha256": "d566d42c45f0e55c05ce89814dfb33941abb4bbc1ca1f091c639200728ad6d1e",
+  "historical_corpus": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/selfplay008/20261222T224146Z-2988471/G0031/B/experience.npz",
+  "historical_sha256": "ecbb59f72b17d531a899fadf451ded6e98051a3e0837c17ffcfd9339b6d57bcc",
+  "prior_experience": "/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic002/20261225-215545-323811/candidate/B/new-experience.npz",
+  "prior_sha256": "14d635fb572d280b8185a0252b10475db1e3dfd11e1bbc0b76460e7a0c5833b4",
+  "historical_examples": 11854,
+  "prior_unique_examples": 128,
+  "prior_weight": 8
+ }
+}

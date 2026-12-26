@@ -1,0 +1,770 @@
+[
+ {
+  "seed": 2300501,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 103
+ },
+ {
+  "seed": 2300502,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 87
+ },
+ {
+  "seed": 2300503,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 98
+ },
+ {
+  "seed": 2300504,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 126
+ },
+ {
+  "seed": 2300505,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 137
+ },
+ {
+  "seed": 2300506,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 114
+ },
+ {
+  "seed": 2300507,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 134
+ },
+ {
+  "seed": 2300508,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 106
+ },
+ {
+  "seed": 2300509,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 78
+ },
+ {
+  "seed": 2300510,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 89
+ },
+ {
+  "seed": 2300511,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 100
+ },
+ {
+  "seed": 2300512,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 76
+ },
+ {
+  "seed": 2300513,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 100
+ },
+ {
+  "seed": 2300514,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 122
+ },
+ {
+  "seed": 2300515,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 140
+ },
+ {
+  "seed": 2300516,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 72
+ },
+ {
+  "seed": 2300517,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 84
+ },
+ {
+  "seed": 2300518,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 96
+ },
+ {
+  "seed": 2300519,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 77
+ },
+ {
+  "seed": 2300520,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 98
+ },
+ {
+  "seed": 2300521,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 76
+ },
+ {
+  "seed": 2300522,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 83
+ },
+ {
+  "seed": 2300523,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 70
+ },
+ {
+  "seed": 2300524,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 81
+ },
+ {
+  "seed": 2300525,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 81
+ },
+ {
+  "seed": 2300526,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300527,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 98
+ },
+ {
+  "seed": 2300528,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 83
+ },
+ {
+  "seed": 2300529,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 66
+ },
+ {
+  "seed": 2300530,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 88
+ },
+ {
+  "seed": 2300531,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300532,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 115
+ },
+ {
+  "seed": 2300533,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 73
+ },
+ {
+  "seed": 2300534,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 88
+ },
+ {
+  "seed": 2300535,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 75
+ },
+ {
+  "seed": 2300536,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 95
+ },
+ {
+  "seed": 2300537,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 67
+ },
+ {
+  "seed": 2300538,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 86
+ },
+ {
+  "seed": 2300539,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 102
+ },
+ {
+  "seed": 2300540,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 86
+ },
+ {
+  "seed": 2300541,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 112
+ },
+ {
+  "seed": 2300542,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 83
+ },
+ {
+  "seed": 2300543,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 90
+ },
+ {
+  "seed": 2300544,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 75
+ },
+ {
+  "seed": 2300545,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 142
+ },
+ {
+  "seed": 2300546,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 167
+ },
+ {
+  "seed": 2300547,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 91
+ },
+ {
+  "seed": 2300548,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 106
+ },
+ {
+  "seed": 2300549,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300550,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 78
+ },
+ {
+  "seed": 2300551,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 76
+ },
+ {
+  "seed": 2300552,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 88
+ },
+ {
+  "seed": 2300553,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 101
+ },
+ {
+  "seed": 2300554,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 117
+ },
+ {
+  "seed": 2300555,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 95
+ },
+ {
+  "seed": 2300556,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 73
+ },
+ {
+  "seed": 2300557,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 103
+ },
+ {
+  "seed": 2300558,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 86
+ },
+ {
+  "seed": 2300559,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 116
+ },
+ {
+  "seed": 2300560,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 128
+ },
+ {
+  "seed": 2300561,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 120
+ },
+ {
+  "seed": 2300562,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 109
+ },
+ {
+  "seed": 2300563,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 67
+ },
+ {
+  "seed": 2300564,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 83
+ },
+ {
+  "seed": 2300565,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 135
+ },
+ {
+  "seed": 2300566,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 104
+ },
+ {
+  "seed": 2300567,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 157
+ },
+ {
+  "seed": 2300568,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 151
+ },
+ {
+  "seed": 2300569,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 80
+ },
+ {
+  "seed": 2300570,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 160
+ },
+ {
+  "seed": 2300571,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 99
+ },
+ {
+  "seed": 2300572,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 89
+ },
+ {
+  "seed": 2300573,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 113
+ },
+ {
+  "seed": 2300574,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 90
+ },
+ {
+  "seed": 2300575,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 123
+ },
+ {
+  "seed": 2300576,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 91
+ },
+ {
+  "seed": 2300577,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 81
+ },
+ {
+  "seed": 2300578,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 95
+ },
+ {
+  "seed": 2300579,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 74
+ },
+ {
+  "seed": 2300580,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 81
+ },
+ {
+  "seed": 2300581,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 120
+ },
+ {
+  "seed": 2300582,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 87
+ },
+ {
+  "seed": 2300583,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 78
+ },
+ {
+  "seed": 2300584,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 72
+ },
+ {
+  "seed": 2300585,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 113
+ },
+ {
+  "seed": 2300586,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 114
+ },
+ {
+  "seed": 2300587,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 76
+ },
+ {
+  "seed": 2300588,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 98
+ },
+ {
+  "seed": 2300589,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 90
+ },
+ {
+  "seed": 2300590,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 101
+ },
+ {
+  "seed": 2300591,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 85
+ },
+ {
+  "seed": 2300592,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 86
+ },
+ {
+  "seed": 2300593,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 116
+ },
+ {
+  "seed": 2300594,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 116
+ },
+ {
+  "seed": 2300595,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 90
+ },
+ {
+  "seed": 2300596,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 90
+ },
+ {
+  "seed": 2300597,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 88
+ },
+ {
+  "seed": 2300598,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 68
+ },
+ {
+  "seed": 2300599,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 94
+ },
+ {
+  "seed": 2300600,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 102
+ },
+ {
+  "seed": 2300601,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 99
+ },
+ {
+  "seed": 2300602,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 93
+ },
+ {
+  "seed": 2300603,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 78
+ },
+ {
+  "seed": 2300604,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 97
+ },
+ {
+  "seed": 2300605,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300606,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300607,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 109
+ },
+ {
+  "seed": 2300608,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 105
+ },
+ {
+  "seed": 2300609,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 97
+ },
+ {
+  "seed": 2300610,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 121
+ },
+ {
+  "seed": 2300611,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 139
+ },
+ {
+  "seed": 2300612,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300613,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 63
+ },
+ {
+  "seed": 2300614,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 71
+ },
+ {
+  "seed": 2300615,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 88
+ },
+ {
+  "seed": 2300616,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 129
+ },
+ {
+  "seed": 2300617,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 100
+ },
+ {
+  "seed": 2300618,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ },
+ {
+  "seed": 2300619,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 84
+ },
+ {
+  "seed": 2300620,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 124
+ },
+ {
+  "seed": 2300621,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 83
+ },
+ {
+  "seed": 2300622,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 120
+ },
+ {
+  "seed": 2300623,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 108
+ },
+ {
+  "seed": 2300624,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 98
+ },
+ {
+  "seed": 2300625,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 66
+ },
+ {
+  "seed": 2300626,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 81
+ },
+ {
+  "seed": 2300627,
+  "split": "test",
+  "status": "COMPLETE",
+  "decisions": 69
+ },
+ {
+  "seed": 2300628,
+  "split": "train",
+  "status": "COMPLETE",
+  "decisions": 82
+ }
+]

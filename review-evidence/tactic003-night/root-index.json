@@ -1,0 +1,4610 @@
+[
+ {
+  "id": "2300501-t18",
+  "root": "aca79a6d17e397a9fad8e8acade74ef70a5fb5ec92921dd483dfaddf5fc79cea",
+  "seed": 2300501,
+  "turn": 18,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "c7b1f90b76f044c287f8cc9ea1071cc74d86c211517749d150079cdc50ea14c9",
+  "baseline": 993,
+  "menu": [
+   993,
+   1056,
+   783,
+   828
+  ],
+  "path": "roots/train/2300501-t18.json",
+  "round": 2
+ },
+ {
+  "id": "2300501-t57",
+  "root": "23b574bfb97ddbe9482676a694d0b5ef3ba9b83b44e3f63477082336ee394b8c",
+  "seed": 2300501,
+  "turn": 57,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "c7b1f90b76f044c287f8cc9ea1071cc74d86c211517749d150079cdc50ea14c9",
+  "baseline": 706,
+  "menu": [
+   706,
+   745,
+   270,
+   289
+  ],
+  "path": "roots/train/2300501-t57.json",
+  "round": 5
+ },
+ {
+  "id": "2300502-t15",
+  "root": "b85932d8d7700dbf9ed234cb9f1ea467dbf845aae00b5e9900f737d165808364",
+  "seed": 2300502,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "d1c6dafcf26e4cf2b5c458504f2b3da70331683ecbc39fcc3da65a2774f00a99",
+  "baseline": 778,
+  "menu": [
+   778,
+   818,
+   654,
+   707
+  ],
+  "path": "roots/train/2300502-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300502-t75",
+  "root": "50468372ed86624f65b348a8c8ed51229f827be5c4218c2e4d04d21077a43d16",
+  "seed": 2300502,
+  "turn": 75,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "d1c6dafcf26e4cf2b5c458504f2b3da70331683ecbc39fcc3da65a2774f00a99",
+  "baseline": 395,
+  "menu": [
+   395,
+   392,
+   7,
+   15
+  ],
+  "path": "roots/train/2300502-t75.json",
+  "round": 7
+ },
+ {
+  "id": "2300503-t95",
+  "root": "5458b180570595865053a6f64546e49790cd9647f3ca5334c0913bf8c2c0e2a4",
+  "seed": 2300503,
+  "turn": 95,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   3
+  ],
+  "group": "692b9d762e39968a1ddafdc72a803c28252c242a802c7b30e5de6bfafeea784c",
+  "baseline": 263,
+  "menu": [
+   263,
+   367,
+   274,
+   366
+  ],
+  "path": "roots/train/2300503-t95.json",
+  "round": 9
+ },
+ {
+  "id": "2300503-t98",
+  "root": "139aa2b0051469f0ee2dbd4db84959d29404403f9ecd5a81df3d66a80162d83f",
+  "seed": 2300503,
+  "turn": 98,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "692b9d762e39968a1ddafdc72a803c28252c242a802c7b30e5de6bfafeea784c",
+  "baseline": 317,
+  "menu": [
+   317,
+   180,
+   334,
+   188
+  ],
+  "path": "roots/train/2300503-t98.json",
+  "round": 10
+ },
+ {
+  "id": "2300505-t15",
+  "root": "38380c9d9ee4f7f9666722c8ab24d3d6b7be83010e241deca88d80e912590f2b",
+  "seed": 2300505,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "f5acf5348f3861e176039b5eeb1afb391de050050b1760357ea07da73c695093",
+  "baseline": 970,
+  "menu": [
+   970,
+   1016,
+   824,
+   836
+  ],
+  "path": "roots/train/2300505-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300505-t118",
+  "root": "c0645519c7e4b7ac915c37db66cf185fc6c5e5df2984339c34861d8b3b46a46d",
+  "seed": 2300505,
+  "turn": 118,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "f5acf5348f3861e176039b5eeb1afb391de050050b1760357ea07da73c695093",
+  "baseline": 99,
+  "menu": [
+   99,
+   318,
+   98,
+   61
+  ],
+  "path": "roots/train/2300505-t118.json",
+  "round": 12
+ },
+ {
+  "id": "2300506-t9",
+  "root": "04a7d57f423eb5943b71005d4a7149d997e302f46ca80a2e33843c7fc5c066e9",
+  "seed": 2300506,
+  "turn": 9,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   1
+  ],
+  "group": "38a47ee2afdc8e8dd69f2849aeffe6ed739cfbcc4b9c05147d8f6307ac9c065d",
+  "baseline": 826,
+  "menu": [
+   826,
+   381,
+   865,
+   402
+  ],
+  "path": "roots/train/2300506-t9.json",
+  "round": 1
+ },
+ {
+  "id": "2300506-t99",
+  "root": "bc473b16f28e924e917c82dbe8aa727a97d46e9d9f710345590a4ab82daa25f7",
+  "seed": 2300506,
+  "turn": 99,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "38a47ee2afdc8e8dd69f2849aeffe6ed739cfbcc4b9c05147d8f6307ac9c065d",
+  "baseline": 290,
+  "menu": [
+   290,
+   46,
+   16,
+   52
+  ],
+  "path": "roots/train/2300506-t99.json",
+  "round": 11
+ },
+ {
+  "id": "2300508-t15",
+  "root": "4dfe4e5eb5252be532bb5fdc23100d4f2203863e76dae448ade3e6ca8cef0262",
+  "seed": 2300508,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "b8f7316d661402e8e4aba87c959c1f87bfe5953da7d759a0042050611f6380d1",
+  "baseline": 855,
+  "menu": [
+   855,
+   878,
+   699,
+   845
+  ],
+  "path": "roots/train/2300508-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300508-t100",
+  "root": "39e575963dda62c3c0441d1c03340133d6e32c1e8fd0dbf92b4a5ae4782c39e1",
+  "seed": 2300508,
+  "turn": 100,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "b8f7316d661402e8e4aba87c959c1f87bfe5953da7d759a0042050611f6380d1",
+  "baseline": 10,
+  "menu": [
+   10,
+   456,
+   56,
+   36
+  ],
+  "path": "roots/train/2300508-t100.json",
+  "round": 11
+ },
+ {
+  "id": "2300509-t59",
+  "root": "ab4845a8da39441c906bd981c01d5f623d7f493e3ab03c5698eb16683ae8733e",
+  "seed": 2300509,
+  "turn": 59,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "58370bf53499ff3a71fa797ca0c90ffeae1a7b612a9f95eabe9b4f1ae7121b63",
+  "baseline": 526,
+  "menu": [
+   526,
+   528,
+   238,
+   537
+  ],
+  "path": "roots/train/2300509-t59.json",
+  "round": 5
+ },
+ {
+  "id": "2300509-t39",
+  "root": "d8749a93689f914d561c4cdb60ff8252764550dbe1904536024b995a0297ff1b",
+  "seed": 2300509,
+  "turn": 39,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "58370bf53499ff3a71fa797ca0c90ffeae1a7b612a9f95eabe9b4f1ae7121b63",
+  "baseline": 946,
+  "menu": [
+   946,
+   207,
+   949,
+   183
+  ],
+  "path": "roots/train/2300509-t39.json",
+  "round": 3
+ },
+ {
+  "id": "2300510-t67",
+  "root": "868b63c552a9bb4a02af508e6dc5375dc121669850f694b0954b9085cb772cb6",
+  "seed": 2300510,
+  "turn": 67,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "ba60ff16bfd4572e6c603149675c67ea2498e39bc82ea0779fdec92d3bc678c2",
+  "baseline": 329,
+  "menu": [
+   329,
+   331,
+   526,
+   366
+  ],
+  "path": "roots/train/2300510-t67.json",
+  "round": 6
+ },
+ {
+  "id": "2300510-t17",
+  "root": "34e74f457b9ecf7216fa803568bd13b75439ddd82c854b9dfcc66057d42d45bf",
+  "seed": 2300510,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "ba60ff16bfd4572e6c603149675c67ea2498e39bc82ea0779fdec92d3bc678c2",
+  "baseline": 788,
+  "menu": [
+   788,
+   851,
+   317,
+   783
+  ],
+  "path": "roots/train/2300510-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300511-t17",
+  "root": "2ef39956b03bf201aaaa35716e1aed8cfe6309d9a6b75be90e89d5d09c3cf5b4",
+  "seed": 2300511,
+  "turn": 17,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "5d3613b014edf0fb05cc251ed9e21be09ec8ebf2a1a00c28126b5daaa06c4722",
+  "baseline": 1089,
+  "menu": [
+   1089,
+   1135,
+   885,
+   1100
+  ],
+  "path": "roots/train/2300511-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300511-t16",
+  "root": "a479d6c8dfd6d9a8bd61cda454555cdbfb2467981030dcacd4dffa0c4869bd9a",
+  "seed": 2300511,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "5d3613b014edf0fb05cc251ed9e21be09ec8ebf2a1a00c28126b5daaa06c4722",
+  "baseline": 1039,
+  "menu": [
+   1039,
+   1100,
+   306,
+   1004
+  ],
+  "path": "roots/train/2300511-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300513-t60",
+  "root": "677a52e494ac7e5d065744400fb725aec5825aa63b6a402653af8bc921e0bd40",
+  "seed": 2300513,
+  "turn": 60,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "a09549b19976fe794f0874c589232846680782c16d12ae37b4b6af3675976ce9",
+  "baseline": 702,
+  "menu": [
+   702,
+   563,
+   703,
+   630
+  ],
+  "path": "roots/train/2300513-t60.json",
+  "round": 5
+ },
+ {
+  "id": "2300513-t16",
+  "root": "20a813c80151a75e9f3f05ce3a459838b6821f9075fd225d07d4b29bd85d7795",
+  "seed": 2300513,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "a09549b19976fe794f0874c589232846680782c16d12ae37b4b6af3675976ce9",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   226
+  ],
+  "path": "roots/train/2300513-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300514-t16",
+  "root": "8c466ad805bac5c742b938ffcda3dbe279d59a9ef8ebaab59809d226bf7d0fc8",
+  "seed": 2300514,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "9add772ec5a58af6a5c2db3559ab33938e96cb18f6bfbf8414764ca9848b8f1f",
+  "baseline": 782,
+  "menu": [
+   782,
+   823,
+   659,
+   794
+  ],
+  "path": "roots/train/2300514-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300514-t17",
+  "root": "79646e6a7358cf72f4cfa25eaaafe5efb5021f885d128d72fc2370d1534e2e25",
+  "seed": 2300514,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "9add772ec5a58af6a5c2db3559ab33938e96cb18f6bfbf8414764ca9848b8f1f",
+  "baseline": 797,
+  "menu": [
+   797,
+   852,
+   347,
+   319
+  ],
+  "path": "roots/train/2300514-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300516-t67",
+  "root": "a074c2284a83abe839dc39180c63f6f1bc43f57cd7ea303c0fb6a388bf717ec6",
+  "seed": 2300516,
+  "turn": 67,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   0
+  ],
+  "group": "f10158916753d84e21f9af818011f5b48e8731bc5481243e4c2bf9384e46546c",
+  "baseline": 495,
+  "menu": [
+   495,
+   497,
+   196,
+   239
+  ],
+  "path": "roots/train/2300516-t67.json",
+  "round": 6
+ },
+ {
+  "id": "2300516-t18",
+  "root": "1878e632a32a4e64ec0548013a0ec0fa23ff9ef95fc95f02abca37cdcc1c4627",
+  "seed": 2300516,
+  "turn": 18,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "f10158916753d84e21f9af818011f5b48e8731bc5481243e4c2bf9384e46546c",
+  "baseline": 800,
+  "menu": [
+   800,
+   348,
+   845,
+   380
+  ],
+  "path": "roots/train/2300516-t18.json",
+  "round": 2
+ },
+ {
+  "id": "2300517-t16",
+  "root": "4e5a334c6e0fc397932f14ba24ceffbceb966d6f7bd3ae48b131efabc04a2b13",
+  "seed": 2300517,
+  "turn": 16,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "81d2f90eaeabefac6a1b58d830b1c4446485aea056a4c80ac06e6fb2d1d3a7a3",
+  "baseline": 947,
+  "menu": [
+   947,
+   994,
+   765,
+   851
+  ],
+  "path": "roots/train/2300517-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300517-t17",
+  "root": "831bb3cecf063ea7eedb19aab89a5aba1da4d4ad267d0e31c4f318017b2558e3",
+  "seed": 2300517,
+  "turn": 17,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "81d2f90eaeabefac6a1b58d830b1c4446485aea056a4c80ac06e6fb2d1d3a7a3",
+  "baseline": 924,
+  "menu": [
+   924,
+   973,
+   305,
+   276
+  ],
+  "path": "roots/train/2300517-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300518-t16",
+  "root": "c87532a5499f3fa8eca8ad222bac8afd0a5aa71ffe00579cc3f4d3bdac0b03b8",
+  "seed": 2300518,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "6ef539cbbd159f7bfe63ab2846a5877935761639e4988ca54254bce6d0a50e27",
+  "baseline": 821,
+  "menu": [
+   821,
+   863,
+   702,
+   723
+  ],
+  "path": "roots/train/2300518-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300518-t83",
+  "root": "261e206ff6d195819cdee71e5cf08f80855c796c96b28552ea0539ab90cda959",
+  "seed": 2300518,
+  "turn": 83,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "6ef539cbbd159f7bfe63ab2846a5877935761639e4988ca54254bce6d0a50e27",
+  "baseline": 400,
+  "menu": [
+   400,
+   376,
+   154,
+   186
+  ],
+  "path": "roots/train/2300518-t83.json",
+  "round": 9
+ },
+ {
+  "id": "2300519-t75",
+  "root": "2db0b0a4db22f075d0e44060a341e88a993d40145686ab953e20e2fbbf8a0701",
+  "seed": 2300519,
+  "turn": 75,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   3
+  ],
+  "group": "cfe06bbab16efcf9e7f2b8b068f9f70ce30113543ddfe2c17a506a1e11eaa185",
+  "baseline": 357,
+  "menu": [
+   357,
+   358,
+   294,
+   279
+  ],
+  "path": "roots/train/2300519-t75.json",
+  "round": 8
+ },
+ {
+  "id": "2300519-t74",
+  "root": "52406b3e34e51999883e0985532dcf540fe1f523aa823f23599c7586bdd62d75",
+  "seed": 2300519,
+  "turn": 74,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "cfe06bbab16efcf9e7f2b8b068f9f70ce30113543ddfe2c17a506a1e11eaa185",
+  "baseline": 304,
+  "menu": [
+   304,
+   7,
+   342,
+   306
+  ],
+  "path": "roots/train/2300519-t74.json",
+  "round": 8
+ },
+ {
+  "id": "2300521-t19",
+  "root": "e5abd5f9ff1b7cd59fca0a123e7443d53a9cec8a3953d3bd84a6f393a3f4fae8",
+  "seed": 2300521,
+  "turn": 19,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "75dfcca55a1b3b39b075a31530d88d95eca827f41868801f91336645c6e3e49b",
+  "baseline": 897,
+  "menu": [
+   897,
+   949,
+   770,
+   819
+  ],
+  "path": "roots/train/2300521-t19.json",
+  "round": 2
+ },
+ {
+  "id": "2300521-t52",
+  "root": "c8d6f2c85fad49eb6d264a3005cc050483a369193cf8e2b318779bbd10dbbee5",
+  "seed": 2300521,
+  "turn": 52,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "75dfcca55a1b3b39b075a31530d88d95eca827f41868801f91336645c6e3e49b",
+  "baseline": 685,
+  "menu": [
+   685,
+   689,
+   26,
+   44
+  ],
+  "path": "roots/train/2300521-t52.json",
+  "round": 4
+ },
+ {
+  "id": "2300522-t82",
+  "root": "de371aaaa561c7600273bbc9b7abd941b8e9b1273e006f17c48de9fc81fa660d",
+  "seed": 2300522,
+  "turn": 82,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   3
+  ],
+  "group": "58a7f77282d5b78ea4b1526fe208118de69427e77fbf7dc8f6af32aa2c0afd90",
+  "baseline": 354,
+  "menu": [
+   354,
+   360,
+   376,
+   322
+  ],
+  "path": "roots/train/2300522-t82.json",
+  "round": 8
+ },
+ {
+  "id": "2300522-t75",
+  "root": "801ba23560a8745986be3ffb3a4e094c08b1943a37077bb87bd31401edbf4c0b",
+  "seed": 2300522,
+  "turn": 75,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "58a7f77282d5b78ea4b1526fe208118de69427e77fbf7dc8f6af32aa2c0afd90",
+  "baseline": 377,
+  "menu": [
+   377,
+   95,
+   421,
+   135
+  ],
+  "path": "roots/train/2300522-t75.json",
+  "round": 7
+ },
+ {
+  "id": "2300524-t16",
+  "root": "5289bd6d03255b97b696c9c5b7d21ff61c5bbf3366acd2bf73bd2bd064d0e317",
+  "seed": 2300524,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "99e5d99c0c5a5f58cce9d8bf4af9a721c8afc8e3fbcac1ab9e7a8652434a5254",
+  "baseline": 949,
+  "menu": [
+   949,
+   1008,
+   781,
+   972
+  ],
+  "path": "roots/train/2300524-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300524-t17",
+  "root": "43a803cdbb79e421c107d2ed375f199d85485e4f1eb82720a4647460461fae7c",
+  "seed": 2300524,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "99e5d99c0c5a5f58cce9d8bf4af9a721c8afc8e3fbcac1ab9e7a8652434a5254",
+  "baseline": 909,
+  "menu": [
+   909,
+   979,
+   349,
+   278
+  ],
+  "path": "roots/train/2300524-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300525-t76",
+  "root": "2009860cbd4f9141f19e188abbfbea02b58ae07c803d352fe8a75c3bd87dc5ca",
+  "seed": 2300525,
+  "turn": 76,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "c986f2d1575dd45e5b67bf7cf00796c7af91d196d581dd7d3b2bdaa532ce1219",
+  "baseline": 485,
+  "menu": [
+   485,
+   492,
+   357,
+   453
+  ],
+  "path": "roots/train/2300525-t76.json",
+  "round": 7
+ },
+ {
+  "id": "2300525-t62",
+  "root": "95c7811006ff39eb583520a18902948b810f43be34b8dff01d1c7f182e571ada",
+  "seed": 2300525,
+  "turn": 62,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "c986f2d1575dd45e5b67bf7cf00796c7af91d196d581dd7d3b2bdaa532ce1219",
+  "baseline": 569,
+  "menu": [
+   569,
+   62,
+   684,
+   46
+  ],
+  "path": "roots/train/2300525-t62.json",
+  "round": 5
+ },
+ {
+  "id": "2300526-t57",
+  "root": "3096b6732555cff9780f8282fd3ed9c7b7d5029738625061c60059aa7180d6c7",
+  "seed": 2300526,
+  "turn": 57,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "8f4a8a73086e1daf831c4c35390312a3362f07d590a1b7339cd238c6ea89ebb4",
+  "baseline": 787,
+  "menu": [
+   787,
+   556,
+   831,
+   600
+  ],
+  "path": "roots/train/2300526-t57.json",
+  "round": 5
+ },
+ {
+  "id": "2300526-t2",
+  "root": "919b36c77858aed94bc5b9f16956440a6c3e40f798a1963ff0ca1465f64491f9",
+  "seed": 2300526,
+  "turn": 2,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "8f4a8a73086e1daf831c4c35390312a3362f07d590a1b7339cd238c6ea89ebb4",
+  "baseline": 859,
+  "menu": [
+   859,
+   923,
+   294,
+   287
+  ],
+  "path": "roots/train/2300526-t2.json",
+  "round": 1
+ },
+ {
+  "id": "2300527-t20",
+  "root": "cd2f614975b6f23b0e973afd5a6e23f348d6f4800327ae4ad8d5e2e482f1be56",
+  "seed": 2300527,
+  "turn": 20,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "68263071f091f45ec9466daa95d987efeea373798d1a738c0685d4f8a630e3a7",
+  "baseline": 955,
+  "menu": [
+   955,
+   1023,
+   768,
+   838
+  ],
+  "path": "roots/train/2300527-t20.json",
+  "round": 2
+ },
+ {
+  "id": "2300527-t94",
+  "root": "88a1a8d11cc5c7953b1c01277a424341821ef77cf7fe6e2d06419c087ffa4c84",
+  "seed": 2300527,
+  "turn": 94,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "68263071f091f45ec9466daa95d987efeea373798d1a738c0685d4f8a630e3a7",
+  "baseline": 460,
+  "menu": [
+   460,
+   30,
+   443,
+   437
+  ],
+  "path": "roots/train/2300527-t94.json",
+  "round": 8
+ },
+ {
+  "id": "2300529-t15",
+  "root": "f1fb13800435aabfcee253a89ca61729c51451a29717cbc2a03e48af4647b999",
+  "seed": 2300529,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "2ed96d5590f2021db511d6617279bcc772315e438e86889ed14e171d43772785",
+  "baseline": 931,
+  "menu": [
+   931,
+   745,
+   968,
+   933
+  ],
+  "path": "roots/train/2300529-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300529-t16",
+  "root": "c4d3361ab02721d58a602846bb3b8535f00d960b63006bba990121a18508336a",
+  "seed": 2300529,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "2ed96d5590f2021db511d6617279bcc772315e438e86889ed14e171d43772785",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   856
+  ],
+  "path": "roots/train/2300529-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300530-t16",
+  "root": "6ca303d56e225dc06fb55287fac6d6ee3b9fb48246d2e7b477b502cf3bef1ada",
+  "seed": 2300530,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "2087c95d3946109fc8d7599d9f6a4cf05f53507fc3ab600d2ddcc6f04df39ff8",
+  "baseline": 795,
+  "menu": [
+   795,
+   818,
+   654,
+   693
+  ],
+  "path": "roots/train/2300530-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300530-t82",
+  "root": "08f7f2f78843b85a0dd307a86548edb26c044e37180f76ebd964b0979b354f0e",
+  "seed": 2300530,
+  "turn": 82,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   3
+  ],
+  "group": "2087c95d3946109fc8d7599d9f6a4cf05f53507fc3ab600d2ddcc6f04df39ff8",
+  "baseline": 59,
+  "menu": [
+   59,
+   457,
+   37,
+   82
+  ],
+  "path": "roots/train/2300530-t82.json",
+  "round": 7
+ },
+ {
+  "id": "2300532-t92",
+  "root": "3e7606fe30933664e151678157a23eafe75be8475f1b67c83f24612f8c758ae4",
+  "seed": 2300532,
+  "turn": 92,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "26ff51e2723345b3590b8b7d9af3b9d14e8f54ca7fb38e47a8cefde7058eef15",
+  "baseline": 220,
+  "menu": [
+   220,
+   382,
+   201,
+   210
+  ],
+  "path": "roots/train/2300532-t92.json",
+  "round": 9
+ },
+ {
+  "id": "2300532-t29",
+  "root": "c33f3ec84faf14260e3c405226e8cda1b9f235b85db7b541784da23dec10d561",
+  "seed": 2300532,
+  "turn": 29,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "26ff51e2723345b3590b8b7d9af3b9d14e8f54ca7fb38e47a8cefde7058eef15",
+  "baseline": 803,
+  "menu": [
+   803,
+   274,
+   846,
+   331
+  ],
+  "path": "roots/train/2300532-t29.json",
+  "round": 3
+ },
+ {
+  "id": "2300533-t15",
+  "root": "0035c7e9a4f645abc9d147bc1286fe367e04c6a2ffec575da8de57467eac7153",
+  "seed": 2300533,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "eaa644287778c6cf544ae4fd2e004f18b8430898ca280bd89fbdc5fd4ed52da3",
+  "baseline": 931,
+  "menu": [
+   931,
+   968,
+   745,
+   790
+  ],
+  "path": "roots/train/2300533-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300533-t16",
+  "root": "d8910f854bbc13fb0be47a61a7ac40ad9ba39f8aee29910908f4ba347a372bff",
+  "seed": 2300533,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "eaa644287778c6cf544ae4fd2e004f18b8430898ca280bd89fbdc5fd4ed52da3",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   283
+  ],
+  "path": "roots/train/2300533-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300534-t16",
+  "root": "a6d54591dec98fc98ea22fdc852eded00af15d8fea8da36e7bb251b0b336f181",
+  "seed": 2300534,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "8717f63f62d4278d27e9405cb1d9fab2b1b4ca5f0a890abbe5a8399c001d721d",
+  "baseline": 758,
+  "menu": [
+   758,
+   796,
+   634,
+   618
+  ],
+  "path": "roots/train/2300534-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300534-t75",
+  "root": "1bfe3feaec9a5e34207fc2f9ea763250f8b0bb049f65fa9d92c4f8a6fe3f1846",
+  "seed": 2300534,
+  "turn": 75,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   3
+  ],
+  "group": "8717f63f62d4278d27e9405cb1d9fab2b1b4ca5f0a890abbe5a8399c001d721d",
+  "baseline": 95,
+  "menu": [
+   95,
+   445,
+   101,
+   104
+  ],
+  "path": "roots/train/2300534-t75.json",
+  "round": 7
+ },
+ {
+  "id": "2300535-t7",
+  "root": "297a62143206d6a747e567c4e7d86ddc3883d4e5ee59856cabd09ff59e3361e5",
+  "seed": 2300535,
+  "turn": 7,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "30aecb4e699823c46c01aef0b2088de7f5ce5cf267e0c36c9bebaca5746b9582",
+  "baseline": 850,
+  "menu": [
+   850,
+   853,
+   912,
+   590
+  ],
+  "path": "roots/train/2300535-t7.json",
+  "round": 1
+ },
+ {
+  "id": "2300535-t59",
+  "root": "865cfefc4e4f8174d0d90681c011f64f3c4b7f0bf71ff43662f0884cbd4fa805",
+  "seed": 2300535,
+  "turn": 59,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "30aecb4e699823c46c01aef0b2088de7f5ce5cf267e0c36c9bebaca5746b9582",
+  "baseline": 458,
+  "menu": [
+   458,
+   65,
+   489,
+   91
+  ],
+  "path": "roots/train/2300535-t59.json",
+  "round": 5
+ },
+ {
+  "id": "2300537-t15",
+  "root": "a6c8e371949ee4c969f7c7802f34758dcd4999083d46db0b4c237d3a97c1bd47",
+  "seed": 2300537,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "83f98dbd5940d3e0ecf8b76ff1f72e60e6a2f9e74dd44441eab750e58d2c0e90",
+  "baseline": 1018,
+  "menu": [
+   1018,
+   1062,
+   839,
+   840
+  ],
+  "path": "roots/train/2300537-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300537-t64",
+  "root": "a5c44a0611450e6494bda57ff9e427ed1598cff5295d287863063de2fa42cf3c",
+  "seed": 2300537,
+  "turn": 64,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "83f98dbd5940d3e0ecf8b76ff1f72e60e6a2f9e74dd44441eab750e58d2c0e90",
+  "baseline": 479,
+  "menu": [
+   479,
+   482,
+   228,
+   294
+  ],
+  "path": "roots/train/2300537-t64.json",
+  "round": 7
+ },
+ {
+  "id": "2300538-t60",
+  "root": "a146b661aa54c24fcc513b6cf3ce3c6b74bccc684e1344fadd1cb1d34320cec2",
+  "seed": 2300538,
+  "turn": 60,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "335bcd6c7754f0281338ce3548f73e27755f33293ad2a2e02071a74f33db91e9",
+  "baseline": 551,
+  "menu": [
+   551,
+   552,
+   189,
+   190
+  ],
+  "path": "roots/train/2300538-t60.json",
+  "round": 5
+ },
+ {
+  "id": "2300538-t30",
+  "root": "2f0ebd6b9b3f156f6e0092ad7d6482bef130adac18bf8ec8acd9b526281b8ed2",
+  "seed": 2300538,
+  "turn": 30,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "335bcd6c7754f0281338ce3548f73e27755f33293ad2a2e02071a74f33db91e9",
+  "baseline": 851,
+  "menu": [
+   851,
+   331,
+   936,
+   304
+  ],
+  "path": "roots/train/2300538-t30.json",
+  "round": 3
+ },
+ {
+  "id": "2300540-t15",
+  "root": "ee361e8127071932e6123412b5c3920d476156d681950d0f169333ca9a00a01f",
+  "seed": 2300540,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "5c451bcc57d2eb1e312c99ac9cbd714f273465e836139e2a70d89848a7ae00e4",
+  "baseline": 977,
+  "menu": [
+   977,
+   1013,
+   795,
+   875
+  ],
+  "path": "roots/train/2300540-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300540-t18",
+  "root": "d14ae8fa4d60c03a6c1c6e0b638cdff538e86db24d6ee0263fb895c2adf9e9e7",
+  "seed": 2300540,
+  "turn": 18,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   2
+  ],
+  "group": "5c451bcc57d2eb1e312c99ac9cbd714f273465e836139e2a70d89848a7ae00e4",
+  "baseline": 893,
+  "menu": [
+   893,
+   1014,
+   91,
+   170
+  ],
+  "path": "roots/train/2300540-t18.json",
+  "round": 2
+ },
+ {
+  "id": "2300541-t97",
+  "root": "d0b138e8105996059933d530cd7a2f481a029814f6f4889d9eb7751f1c373b02",
+  "seed": 2300541,
+  "turn": 97,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "cf264d80be9aabbec2773d35a07a6e3e9d09aaccfbd0517b49449a6369ff2776",
+  "baseline": 202,
+  "menu": [
+   202,
+   407,
+   427,
+   217
+  ],
+  "path": "roots/train/2300541-t97.json",
+  "round": 9
+ },
+ {
+  "id": "2300541-t30",
+  "root": "7d3d6990b8d454cbc956894c8a7711d913b200811f298756167442540fa26082",
+  "seed": 2300541,
+  "turn": 30,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "cf264d80be9aabbec2773d35a07a6e3e9d09aaccfbd0517b49449a6369ff2776",
+  "baseline": 862,
+  "menu": [
+   862,
+   289,
+   928,
+   254
+  ],
+  "path": "roots/train/2300541-t30.json",
+  "round": 3
+ },
+ {
+  "id": "2300542-t50",
+  "root": "0f4db3a8b28f180b633d4194fa38374f0ed7d6ebb99a73796621d35fd5f53998",
+  "seed": 2300542,
+  "turn": 50,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "7b948bd818d66e104da4eeaca44294abc150d24ffca25095b9793e12afc772c0",
+  "baseline": 533,
+  "menu": [
+   533,
+   454,
+   817,
+   467
+  ],
+  "path": "roots/train/2300542-t50.json",
+  "round": 4
+ },
+ {
+  "id": "2300542-t17",
+  "root": "a45b5921ec7657d6d906df68d74f78558fe2db767c2f42dd3a4d0fadc3240e8f",
+  "seed": 2300542,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "7b948bd818d66e104da4eeaca44294abc150d24ffca25095b9793e12afc772c0",
+  "baseline": 792,
+  "menu": [
+   792,
+   845,
+   348,
+   336
+  ],
+  "path": "roots/train/2300542-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300543-t15",
+  "root": "92d38094a62c4956bcbc66a0dd3bad131e7880ee72847e09d4d86a96878cd6a5",
+  "seed": 2300543,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "798bd563025a4c88a21f857131af43f0ab2136ee105039bc7dd39591ff4e285f",
+  "baseline": 927,
+  "menu": [
+   927,
+   969,
+   744,
+   797
+  ],
+  "path": "roots/train/2300543-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300543-t16",
+  "root": "88a9fef90b52b5d8a3d1f47135314fcae77df46a5224f4b9336acc228327e764",
+  "seed": 2300543,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "798bd563025a4c88a21f857131af43f0ab2136ee105039bc7dd39591ff4e285f",
+  "baseline": 861,
+  "menu": [
+   861,
+   923,
+   212,
+   208
+  ],
+  "path": "roots/train/2300543-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300545-t82",
+  "root": "9e47f0c807fca9e09dede72d8f16456e425a70f2d98e506171d7258ec7b159f7",
+  "seed": 2300545,
+  "turn": 82,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "a4c3f312fbd79e325f11b3be35a300be674793c9cfd14369b59c71c3f64988e0",
+  "baseline": 494,
+  "menu": [
+   494,
+   370,
+   498,
+   380
+  ],
+  "path": "roots/train/2300545-t82.json",
+  "round": 7
+ },
+ {
+  "id": "2300545-t17",
+  "root": "748db680c9d8f9d7ff240feccf34eaceba9f6936d1cd7e0bd0b1407171045f83",
+  "seed": 2300545,
+  "turn": 17,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "a4c3f312fbd79e325f11b3be35a300be674793c9cfd14369b59c71c3f64988e0",
+  "baseline": 828,
+  "menu": [
+   828,
+   895,
+   342,
+   377
+  ],
+  "path": "roots/train/2300545-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300546-t17",
+  "root": "fe35b49589d6897cf1a501d627fca9e0711ced3c7995470f7d5ba371de4c8362",
+  "seed": 2300546,
+  "turn": 17,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "4d9e04f057b976ab45d969a19dbd1996629b1508f89d94c30c94adf0ecece1fe",
+  "baseline": 778,
+  "menu": [
+   778,
+   818,
+   654,
+   669
+  ],
+  "path": "roots/train/2300546-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300546-t18",
+  "root": "a234351c7b11df1a0a173b6821b8ef91fc5c61f34d61f4a3787f3c4344024a19",
+  "seed": 2300546,
+  "turn": 18,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "4d9e04f057b976ab45d969a19dbd1996629b1508f89d94c30c94adf0ecece1fe",
+  "baseline": 800,
+  "menu": [
+   800,
+   845,
+   348,
+   302
+  ],
+  "path": "roots/train/2300546-t18.json",
+  "round": 2
+ },
+ {
+  "id": "2300548-t81",
+  "root": "b3645cf08b0fea5a2e7e2e6a1e8b84e110cbc14c50b086ff04a83be25daf3842",
+  "seed": 2300548,
+  "turn": 81,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   0
+  ],
+  "group": "bc2785a559a5e81e10c1c3b0ce840e89e9f9f92708c18db472bb303c4516ddaf",
+  "baseline": 302,
+  "menu": [
+   302,
+   308,
+   156,
+   120
+  ],
+  "path": "roots/train/2300548-t81.json",
+  "round": 8
+ },
+ {
+  "id": "2300548-t16",
+  "root": "8ab16e59367372134c5c1aca4be4bec1405811af08fd1771eccc158fc81ed619",
+  "seed": 2300548,
+  "turn": 16,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "bc2785a559a5e81e10c1c3b0ce840e89e9f9f92708c18db472bb303c4516ddaf",
+  "baseline": 730,
+  "menu": [
+   730,
+   273,
+   780,
+   232
+  ],
+  "path": "roots/train/2300548-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300549-t15",
+  "root": "df0cffbc255f27a5ab94aa6974a5bec626fd12b5699c009abbad5f069325b962",
+  "seed": 2300549,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "186dfa88594a00ecc89bd49e9d6eb0f58a336fc0fbf1bcf9956a0a4917fb5eef",
+  "baseline": 931,
+  "menu": [
+   931,
+   968,
+   745,
+   766
+  ],
+  "path": "roots/train/2300549-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300549-t16",
+  "root": "b54a5c22c5aefd522821308c81fd681cad05a1c0753693ff1d1e151b6d361644",
+  "seed": 2300549,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "186dfa88594a00ecc89bd49e9d6eb0f58a336fc0fbf1bcf9956a0a4917fb5eef",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   836
+  ],
+  "path": "roots/train/2300549-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300550-t15",
+  "root": "12bd8e77b1b7df275696f1b844e8c8031493b9849ee440991a28d06cef2277aa",
+  "seed": 2300550,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "6f01bae9daae1328bd10b55e08cc451fc5957a78d58064b7ce47a87c8b522d54",
+  "baseline": 1014,
+  "menu": [
+   1014,
+   1065,
+   835,
+   911
+  ],
+  "path": "roots/train/2300550-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300550-t75",
+  "root": "c9d945a53907ac92bf634f2841c611f72069f1a39fd28f8ef60908adc5e2d6a0",
+  "seed": 2300550,
+  "turn": 75,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   3
+  ],
+  "group": "6f01bae9daae1328bd10b55e08cc451fc5957a78d58064b7ce47a87c8b522d54",
+  "baseline": 40,
+  "menu": [
+   40,
+   251,
+   36,
+   75
+  ],
+  "path": "roots/train/2300550-t75.json",
+  "round": 8
+ },
+ {
+  "id": "2300551-t68",
+  "root": "49e160ac97252bc01b2d155b69043a7758808dc0265d42d3be3d81a330ab90d0",
+  "seed": 2300551,
+  "turn": 68,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   1
+  ],
+  "group": "53f5b0de4119e560582f0e71290e129754768fdba9452d96b84bdbfa15684b30",
+  "baseline": 519,
+  "menu": [
+   519,
+   619,
+   525,
+   502
+  ],
+  "path": "roots/train/2300551-t68.json",
+  "round": 6
+ },
+ {
+  "id": "2300551-t67",
+  "root": "704e44202df7dcfd6308d55ad0cf675603585d8eb37437a6427136592417b7bd",
+  "seed": 2300551,
+  "turn": 67,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "53f5b0de4119e560582f0e71290e129754768fdba9452d96b84bdbfa15684b30",
+  "baseline": 232,
+  "menu": [
+   232,
+   248,
+   676,
+   224
+  ],
+  "path": "roots/train/2300551-t67.json",
+  "round": 6
+ },
+ {
+  "id": "2300553-t17",
+  "root": "f384f72fbe4e336f8e38571d5a41b6919aeb2e25b895a56e8d8b2b0ff5afe3f4",
+  "seed": 2300553,
+  "turn": 17,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "bfbb238826cf843e855e7912880e90a1f92a72dc5ac7e1ad9cfe947fa68043f1",
+  "baseline": 898,
+  "menu": [
+   898,
+   950,
+   732,
+   908
+  ],
+  "path": "roots/train/2300553-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300553-t92",
+  "root": "83af7f80bbc80d65950ebbb342415159c45a9d73b6b7ea2575bc7f6ede3538bd",
+  "seed": 2300553,
+  "turn": 92,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   3
+  ],
+  "group": "bfbb238826cf843e855e7912880e90a1f92a72dc5ac7e1ad9cfe947fa68043f1",
+  "baseline": 539,
+  "menu": [
+   539,
+   540,
+   137,
+   119
+  ],
+  "path": "roots/train/2300553-t92.json",
+  "round": 8
+ },
+ {
+  "id": "2300554-t45",
+  "root": "20e94a50fee29bad661f05c6537e45f9e277c37a71418a397fe469b3b125125c",
+  "seed": 2300554,
+  "turn": 45,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "b8715abab5e88bc6526b5ec1d2841867b3385e079157d49be8ef9c8dc72eae7d",
+  "baseline": 887,
+  "menu": [
+   887,
+   886,
+   395,
+   497
+  ],
+  "path": "roots/train/2300554-t45.json",
+  "round": 4
+ },
+ {
+  "id": "2300554-t73",
+  "root": "be7f59ce04fa3a991b2012ca7f9aade5516631b713f6d969ac203af798671771",
+  "seed": 2300554,
+  "turn": 73,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "b8715abab5e88bc6526b5ec1d2841867b3385e079157d49be8ef9c8dc72eae7d",
+  "baseline": 420,
+  "menu": [
+   420,
+   96,
+   467,
+   88
+  ],
+  "path": "roots/train/2300554-t73.json",
+  "round": 7
+ },
+ {
+  "id": "2300556-t16",
+  "root": "b73dd86488da6f5004b6cc564183311e1d96fe86ad2abb03c2648a88ff6bd16e",
+  "seed": 2300556,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "ab5aaf259e379a0bcd6c6fce14dbb508bc4564c7ad3d6182fc0d82c8e54b8690",
+  "baseline": 778,
+  "menu": [
+   778,
+   818,
+   654,
+   732
+  ],
+  "path": "roots/train/2300556-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300556-t71",
+  "root": "e9aa0b26a7b081a1773d5797a917562ede81664b40c0c1b576499eacf5cb7cc6",
+  "seed": 2300556,
+  "turn": 71,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   3
+  ],
+  "group": "ab5aaf259e379a0bcd6c6fce14dbb508bc4564c7ad3d6182fc0d82c8e54b8690",
+  "baseline": 434,
+  "menu": [
+   434,
+   490,
+   68,
+   92
+  ],
+  "path": "roots/train/2300556-t71.json",
+  "round": 7
+ },
+ {
+  "id": "2300557-t63",
+  "root": "e25650b0a0474cf4bf90773b6fcb5dd99d4a2faded439a21e2e15c540ad2b881",
+  "seed": 2300557,
+  "turn": 63,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "4bd81010abbaec64cdbb2cfd50b3ebe973bdf212c8b3608c20a812a13506ec73",
+  "baseline": 463,
+  "menu": [
+   463,
+   464,
+   257,
+   303
+  ],
+  "path": "roots/train/2300557-t63.json",
+  "round": 6
+ },
+ {
+  "id": "2300557-t65",
+  "root": "a7a34cd33201dbd57d057499774ba6090159e88059e23a826a360caf23608541",
+  "seed": 2300557,
+  "turn": 65,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "4bd81010abbaec64cdbb2cfd50b3ebe973bdf212c8b3608c20a812a13506ec73",
+  "baseline": 75,
+  "menu": [
+   75,
+   7,
+   433,
+   12
+  ],
+  "path": "roots/train/2300557-t65.json",
+  "round": 6
+ },
+ {
+  "id": "2300558-t75",
+  "root": "221d9630f83fec1105a67b63387c2e506741ef2fd9779b51e5f1a30c2f0525a3",
+  "seed": 2300558,
+  "turn": 75,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "7f475a2334ea78ebbf339fe693590b97d166d84b7e864ff71c65d4ed8d5d14ad",
+  "baseline": 220,
+  "menu": [
+   220,
+   165,
+   226,
+   194
+  ],
+  "path": "roots/train/2300558-t75.json",
+  "round": 8
+ },
+ {
+  "id": "2300558-t16",
+  "root": "b5815f209c3782b5e112fd32c5a1338ef8f2b6c18681ae5d7a4e1816d4a6e7f4",
+  "seed": 2300558,
+  "turn": 16,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "7f475a2334ea78ebbf339fe693590b97d166d84b7e864ff71c65d4ed8d5d14ad",
+  "baseline": 781,
+  "menu": [
+   781,
+   840,
+   312,
+   275
+  ],
+  "path": "roots/train/2300558-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300559-t17",
+  "root": "bd033fe3f41a7ccb6a7471dfef0109ffbb5f1c252719d742452f02f2acaf1dba",
+  "seed": 2300559,
+  "turn": 17,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "0d9fa474f8325a60e3167288347cdd55070eb7df1af0b9ab579c2fb93452b54c",
+  "baseline": 923,
+  "menu": [
+   923,
+   975,
+   788,
+   843
+  ],
+  "path": "roots/train/2300559-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300559-t20",
+  "root": "743d0a5ac4add73dcd843ad10e176c429681f79bf889c0921b666570d61ce986",
+  "seed": 2300559,
+  "turn": 20,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   5
+  ],
+  "group": "0d9fa474f8325a60e3167288347cdd55070eb7df1af0b9ab579c2fb93452b54c",
+  "baseline": 171,
+  "menu": [
+   171,
+   1026,
+   173,
+   215
+  ],
+  "path": "roots/train/2300559-t20.json",
+  "round": 2
+ },
+ {
+  "id": "2300561-t31",
+  "root": "10646e5ecb9e7efe525be14b98bc7af8b1c020486e5a308d8f0e4d3b670012ae",
+  "seed": 2300561,
+  "turn": 31,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "fdafb7abd9ff8676d00bce3c0759e49d62f8023be8999c1f289209d8f1979763",
+  "baseline": 1069,
+  "menu": [
+   1069,
+   915,
+   1136,
+   847
+  ],
+  "path": "roots/train/2300561-t31.json",
+  "round": 3
+ },
+ {
+  "id": "2300561-t16",
+  "root": "61e282fd2c124e1cefa1e369355328b8efd2c1c3e95316d14db835ab657dccdd",
+  "seed": 2300561,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "fdafb7abd9ff8676d00bce3c0759e49d62f8023be8999c1f289209d8f1979763",
+  "baseline": 983,
+  "menu": [
+   983,
+   1062,
+   326,
+   972
+  ],
+  "path": "roots/train/2300561-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300562-t17",
+  "root": "6cf4348468043a21821239012b30698b70857e042c6e75822803b5165a738675",
+  "seed": 2300562,
+  "turn": 17,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "002d306181304f8a9ef0f0e48f5d5bad5db1d06660712846bd3d6a0414522e1b",
+  "baseline": 1071,
+  "menu": [
+   1071,
+   1119,
+   834,
+   842
+  ],
+  "path": "roots/train/2300562-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300562-t16",
+  "root": "18e8b2bd4038378d65c2f0d5ad53475ab43ce4925e30d2b1e00194eef2cb1348",
+  "seed": 2300562,
+  "turn": 16,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "002d306181304f8a9ef0f0e48f5d5bad5db1d06660712846bd3d6a0414522e1b",
+  "baseline": 1028,
+  "menu": [
+   1028,
+   1153,
+   390,
+   472
+  ],
+  "path": "roots/train/2300562-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300564-t75",
+  "root": "e1bbc0a5878cac03491d65cae0fe64d094f14ad819bd5c4b4fce48c4df8ff4f7",
+  "seed": 2300564,
+  "turn": 75,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   0
+  ],
+  "group": "943eadce308d3001a1ad80f8093d537cf5b2a566876a2948b2458c5285e82b57",
+  "baseline": 330,
+  "menu": [
+   330,
+   333,
+   101,
+   163
+  ],
+  "path": "roots/train/2300564-t75.json",
+  "round": 7
+ },
+ {
+  "id": "2300564-t16",
+  "root": "8d6dd8baa2704b0b2d8d55f3a6122683a4647dfa57511adb69ca3c16209a7093",
+  "seed": 2300564,
+  "turn": 16,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "943eadce308d3001a1ad80f8093d537cf5b2a566876a2948b2458c5285e82b57",
+  "baseline": 883,
+  "menu": [
+   883,
+   264,
+   948,
+   282
+  ],
+  "path": "roots/train/2300564-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300565-t15",
+  "root": "7462976285a509e6272d3fe7f9e2498454bf05f3a094fcf58ad345bdad0a1f3b",
+  "seed": 2300565,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "4365dbc03c42bf97acc1f3026acdc830792510df8ce51e9f4a193f50ef06d0b2",
+  "baseline": 895,
+  "menu": [
+   895,
+   935,
+   728,
+   901
+  ],
+  "path": "roots/train/2300565-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300565-t110",
+  "root": "d511dedf3c8ff28b873744f781aca3eb9423eed93c7296972e90051f848f48a7",
+  "seed": 2300565,
+  "turn": 110,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "4365dbc03c42bf97acc1f3026acdc830792510df8ce51e9f4a193f50ef06d0b2",
+  "baseline": 406,
+  "menu": [
+   406,
+   57,
+   23,
+   10
+  ],
+  "path": "roots/train/2300565-t110.json",
+  "round": 10
+ },
+ {
+  "id": "2300566-t17",
+  "root": "4378642a630737de9e6d3b65032fb5d285f9cd34a4b82523d0214e489f93187e",
+  "seed": 2300566,
+  "turn": 17,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "c4aef4ce675dbe5b938769879a5af994e833dab0eeb2bb20744d0021fe29d69e",
+  "baseline": 898,
+  "menu": [
+   898,
+   944,
+   704,
+   786
+  ],
+  "path": "roots/train/2300566-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300566-t93",
+  "root": "591703f40e63614ba3c91b49932e6208766d7070416eefb1c3b050f512837f79",
+  "seed": 2300566,
+  "turn": 93,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "c4aef4ce675dbe5b938769879a5af994e833dab0eeb2bb20744d0021fe29d69e",
+  "baseline": 45,
+  "menu": [
+   45,
+   245,
+   110,
+   74
+  ],
+  "path": "roots/train/2300566-t93.json",
+  "round": 9
+ },
+ {
+  "id": "2300567-t91",
+  "root": "ebb4333c3ccc6f2f138a85d5d8e5693ebbb8fef21df24d3862b2911a9e3ccfab",
+  "seed": 2300567,
+  "turn": 91,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "3ad166a656e672bb13faf0c3a6803aefdc1a090edf03d55d005e2357fb614c57",
+  "baseline": 385,
+  "menu": [
+   385,
+   414,
+   405,
+   367
+  ],
+  "path": "roots/train/2300567-t91.json",
+  "round": 9
+ },
+ {
+  "id": "2300567-t98",
+  "root": "afe5b79b97d584add536f157f0a7bd7470cb92b56217d198cff74e56761fced2",
+  "seed": 2300567,
+  "turn": 98,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "3ad166a656e672bb13faf0c3a6803aefdc1a090edf03d55d005e2357fb614c57",
+  "baseline": 113,
+  "menu": [
+   113,
+   112,
+   412,
+   128
+  ],
+  "path": "roots/train/2300567-t98.json",
+  "round": 10
+ },
+ {
+  "id": "2300569-t66",
+  "root": "711ba0c577d55154db7cb3b7df84f3edd41984ff2fb945098e903e6d11a08970",
+  "seed": 2300569,
+  "turn": 66,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "7cd2b700301382d737719d63893e07365c6ad0c63fcd9edc05a4e3784fea0f03",
+  "baseline": 589,
+  "menu": [
+   589,
+   612,
+   453,
+   496
+  ],
+  "path": "roots/train/2300569-t66.json",
+  "round": 6
+ },
+ {
+  "id": "2300569-t45",
+  "root": "e50cc25ffee8d0e1b34cac4be49ee2aa43f2f2090a5721d8280cf81775242b31",
+  "seed": 2300569,
+  "turn": 45,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   2
+  ],
+  "group": "7cd2b700301382d737719d63893e07365c6ad0c63fcd9edc05a4e3784fea0f03",
+  "baseline": 845,
+  "menu": [
+   845,
+   724,
+   130,
+   148
+  ],
+  "path": "roots/train/2300569-t45.json",
+  "round": 4
+ },
+ {
+  "id": "2300570-t73",
+  "root": "21f7b6ecd8b9e459fbb8948ce9dcde06eef5ba20104754f15f167921f77ddbf5",
+  "seed": 2300570,
+  "turn": 73,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   2
+  ],
+  "group": "5a336eb546a6be6e145bef71013cfb030d9e93ca5330d01736a7623017a4eae5",
+  "baseline": 573,
+  "menu": [
+   573,
+   587,
+   331,
+   319
+  ],
+  "path": "roots/train/2300570-t73.json",
+  "round": 6
+ },
+ {
+  "id": "2300570-t145",
+  "root": "44372c031343aaab7ff802d5c389c4004582ffe4d979cbdfe72d027a51eb1780",
+  "seed": 2300570,
+  "turn": 145,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "5a336eb546a6be6e145bef71013cfb030d9e93ca5330d01736a7623017a4eae5",
+  "baseline": 275,
+  "menu": [
+   275,
+   53,
+   277,
+   110
+  ],
+  "path": "roots/train/2300570-t145.json",
+  "round": 15
+ },
+ {
+  "id": "2300572-t16",
+  "root": "7f1e9f9ae2cfbddf3c91fee67ba90022d07da6cf70933227fb421a69a1449cad",
+  "seed": 2300572,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "5574a8409306630c888e9f57534aeedd313dd86af51f402a0870b39b9301c511",
+  "baseline": 778,
+  "menu": [
+   778,
+   818,
+   654,
+   697
+  ],
+  "path": "roots/train/2300572-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300572-t17",
+  "root": "71ec77e6c2e1244e8f89f76d6f413c529e37a9b27a5cba5186b75725fc4d24dd",
+  "seed": 2300572,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "5574a8409306630c888e9f57534aeedd313dd86af51f402a0870b39b9301c511",
+  "baseline": 800,
+  "menu": [
+   800,
+   845,
+   348,
+   303
+  ],
+  "path": "roots/train/2300572-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300573-t74",
+  "root": "2752e5b976a7d3893fa4c9ff8c2cea3a542554d784e3a19d9f0f5e75fb758f91",
+  "seed": 2300573,
+  "turn": 74,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   3
+  ],
+  "group": "57ae39404b8020a6b4279627fcb6e9daff968a3cecaba64d8d5c1e7e9f8a2fd7",
+  "baseline": 434,
+  "menu": [
+   434,
+   431,
+   324,
+   334
+  ],
+  "path": "roots/train/2300573-t74.json",
+  "round": 6
+ },
+ {
+  "id": "2300573-t71",
+  "root": "bce726f29064d7d13a8cfc948d6a016cd8db5d4926820b4b2c9c8dd69b0b4e9f",
+  "seed": 2300573,
+  "turn": 71,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "57ae39404b8020a6b4279627fcb6e9daff968a3cecaba64d8d5c1e7e9f8a2fd7",
+  "baseline": 494,
+  "menu": [
+   494,
+   37,
+   561,
+   75
+  ],
+  "path": "roots/train/2300573-t71.json",
+  "round": 6
+ },
+ {
+  "id": "2300574-t85",
+  "root": "6ef4e570ba74ef7c71645679e83ad171d2c75bb48f1ef0b1ef9a727ed5ced576",
+  "seed": 2300574,
+  "turn": 85,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "d10f5a60e141233a3711c5b6721cd360e662da521ff5984bce46d22e25835946",
+  "baseline": 472,
+  "menu": [
+   472,
+   372,
+   485,
+   454
+  ],
+  "path": "roots/train/2300574-t85.json",
+  "round": 9
+ },
+ {
+  "id": "2300574-t16",
+  "root": "615efe612933b238c501fd6ef980c5bdfb6dab59217047bcceaebc107c4f2670",
+  "seed": 2300574,
+  "turn": 16,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "d10f5a60e141233a3711c5b6721cd360e662da521ff5984bce46d22e25835946",
+  "baseline": 946,
+  "menu": [
+   946,
+   1030,
+   360,
+   449
+  ],
+  "path": "roots/train/2300574-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300575-t16",
+  "root": "b428a53d37c5d0d334a1a6b6dd254fb0f2f47c5d321438863ef31c15cb0b4182",
+  "seed": 2300575,
+  "turn": 16,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "f985d8f70379c03bc079daaac30ccccee807673a4a402b5f2fc8b1bab6214d6b",
+  "baseline": 895,
+  "menu": [
+   895,
+   932,
+   711,
+   815
+  ],
+  "path": "roots/train/2300575-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300575-t17",
+  "root": "6ac9557401232f3f654db4e9fe23375e50ed0d9c40abfa5f6b9549d925950c09",
+  "seed": 2300575,
+  "turn": 17,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "f985d8f70379c03bc079daaac30ccccee807673a4a402b5f2fc8b1bab6214d6b",
+  "baseline": 817,
+  "menu": [
+   817,
+   873,
+   204,
+   274
+  ],
+  "path": "roots/train/2300575-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300577-t79",
+  "root": "c398dc2f92d445267a70a0cf73b34d8a9c8ee34b32dd44b23d7fb5d8731fb110",
+  "seed": 2300577,
+  "turn": 79,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "16186dda154762b1d98c49d14bf77428aac7ce05ca17278f449220f332cb3cd6",
+  "baseline": 242,
+  "menu": [
+   242,
+   243,
+   464,
+   268
+  ],
+  "path": "roots/train/2300577-t79.json",
+  "round": 7
+ },
+ {
+  "id": "2300577-t16",
+  "root": "05ae3997503f91ff804b13978382110f0e27bce0aed7c46f8137780f0dce984e",
+  "seed": 2300577,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "16186dda154762b1d98c49d14bf77428aac7ce05ca17278f449220f332cb3cd6",
+  "baseline": 869,
+  "menu": [
+   869,
+   914,
+   277,
+   273
+  ],
+  "path": "roots/train/2300577-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300578-t16",
+  "root": "67cfc57242ca452c61e4ae5daee5926c61b58801116e7cc0505c439868c3b676",
+  "seed": 2300578,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "0a46e6e9e1c52d59f6dfe525bcceaff7b0caa926bb5ebc01edd279ffa113ac5a",
+  "baseline": 930,
+  "menu": [
+   930,
+   980,
+   784,
+   837
+  ],
+  "path": "roots/train/2300578-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300578-t91",
+  "root": "2625581c47e5194fa60480dcd0bc4c53db81d94d524abae8c2ff281da3283f3d",
+  "seed": 2300578,
+  "turn": 91,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   5
+  ],
+  "group": "0a46e6e9e1c52d59f6dfe525bcceaff7b0caa926bb5ebc01edd279ffa113ac5a",
+  "baseline": 19,
+  "menu": [
+   19,
+   199,
+   0,
+   52
+  ],
+  "path": "roots/train/2300578-t91.json",
+  "round": 11
+ },
+ {
+  "id": "2300580-t9",
+  "root": "5ee306ca9c216433047bf910ee012791bcc963f630e7156542d1b16f88b6148e",
+  "seed": 2300580,
+  "turn": 9,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   1
+  ],
+  "group": "18e11d053377d49be92d17af9ca6371b2722f574b48c3756f18e354e66f8825b",
+  "baseline": 826,
+  "menu": [
+   826,
+   381,
+   865,
+   390
+  ],
+  "path": "roots/train/2300580-t9.json",
+  "round": 1
+ },
+ {
+  "id": "2300580-t17",
+  "root": "fb0ba08669a2b67a0d5463b93fe0949b9dfa24a76c2155b0e0146158441db332",
+  "seed": 2300580,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "18e11d053377d49be92d17af9ca6371b2722f574b48c3756f18e354e66f8825b",
+  "baseline": 800,
+  "menu": [
+   800,
+   348,
+   845,
+   794
+  ],
+  "path": "roots/train/2300580-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300581-t15",
+  "root": "323ad7ce0258aa19894ac6b4b374b6265b69d20cf8887b0e8fd2f5a3f55ba53f",
+  "seed": 2300581,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "7b4a0c024ee1d084509b9738a1c3dbaa6935e1a8b69a7bd28abb8f6f69bee0cd",
+  "baseline": 915,
+  "menu": [
+   915,
+   972,
+   751,
+   789
+  ],
+  "path": "roots/train/2300581-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300581-t112",
+  "root": "bc9b298af5ff08a311958409f040db39e5a4499e3d9eedad4c85efb91ae218c4",
+  "seed": 2300581,
+  "turn": 112,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   3
+  ],
+  "group": "7b4a0c024ee1d084509b9738a1c3dbaa6935e1a8b69a7bd28abb8f6f69bee0cd",
+  "baseline": 51,
+  "menu": [
+   51,
+   266,
+   69,
+   84
+  ],
+  "path": "roots/train/2300581-t112.json",
+  "round": 13
+ },
+ {
+  "id": "2300582-t15",
+  "root": "ec3256c4ea0a0dc92935bc85edca00c23620cf426e3d5707ecb267187a23eb49",
+  "seed": 2300582,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "ee92548f43b7ebc8d087026fd031232a9530112b7cf89ed770d7491208b836fb",
+  "baseline": 753,
+  "menu": [
+   753,
+   796,
+   630,
+   771
+  ],
+  "path": "roots/train/2300582-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300582-t80",
+  "root": "5bb75522b3aae3dab55471812fe64286a200123d9fcbef821242ac31a880fed1",
+  "seed": 2300582,
+  "turn": 80,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   2
+  ],
+  "group": "ee92548f43b7ebc8d087026fd031232a9530112b7cf89ed770d7491208b836fb",
+  "baseline": 47,
+  "menu": [
+   47,
+   288,
+   113,
+   49
+  ],
+  "path": "roots/train/2300582-t80.json",
+  "round": 8
+ },
+ {
+  "id": "2300583-t71",
+  "root": "7897b6db7e91b6c5becd84bd869189ed7731acc594f69aafea5a02f531bc35ef",
+  "seed": 2300583,
+  "turn": 71,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   3
+  ],
+  "group": "8da133e3873196a8b99656054991b7b7051b0616ef411156545ed2811b38c4a0",
+  "baseline": 239,
+  "menu": [
+   239,
+   241,
+   189,
+   211
+  ],
+  "path": "roots/train/2300583-t71.json",
+  "round": 7
+ },
+ {
+  "id": "2300583-t45",
+  "root": "25df09f7661be1ddd1cbb08f4c37aff79e6ce1a6f9454092349d71556a10f010",
+  "seed": 2300583,
+  "turn": 45,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "8da133e3873196a8b99656054991b7b7051b0616ef411156545ed2811b38c4a0",
+  "baseline": 670,
+  "menu": [
+   670,
+   186,
+   749,
+   237
+  ],
+  "path": "roots/train/2300583-t45.json",
+  "round": 4
+ },
+ {
+  "id": "2300585-t17",
+  "root": "db2f733607f904ed4d617ea79c6f4551a9c4f7bb25d504ef3c69c4ca549cc82b",
+  "seed": 2300585,
+  "turn": 17,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "a1f86abc40f8a0e1ea856dd965f9f1410c0699955678038e868e778685b928c8",
+  "baseline": 916,
+  "menu": [
+   916,
+   968,
+   745,
+   789
+  ],
+  "path": "roots/train/2300585-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300585-t90",
+  "root": "e0c3e89c73864c561fb64aa2de8ff5a269b4b69b3d3089b2e33f26715be57700",
+  "seed": 2300585,
+  "turn": 90,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "a1f86abc40f8a0e1ea856dd965f9f1410c0699955678038e868e778685b928c8",
+  "baseline": 329,
+  "menu": [
+   329,
+   330,
+   20,
+   3
+  ],
+  "path": "roots/train/2300585-t90.json",
+  "round": 9
+ },
+ {
+  "id": "2300586-t100",
+  "root": "4976316892864b6b4f21bb7356923ebaf5ba298a8cb55cc69da7b832944179c5",
+  "seed": 2300586,
+  "turn": 100,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   3
+  ],
+  "group": "8b5befd37f07e0752408c6898e075c03600a2cb6f2b762e09a53cd5f846583f5",
+  "baseline": 159,
+  "menu": [
+   159,
+   158,
+   113,
+   157
+  ],
+  "path": "roots/train/2300586-t100.json",
+  "round": 13
+ },
+ {
+  "id": "2300586-t29",
+  "root": "e4ca2e3a9bcbcc5a204777d1f852ccd4be1bd913ba8cd11f731ae72c0954c6fd",
+  "seed": 2300586,
+  "turn": 29,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "8b5befd37f07e0752408c6898e075c03600a2cb6f2b762e09a53cd5f846583f5",
+  "baseline": 746,
+  "menu": [
+   746,
+   319,
+   788,
+   376
+  ],
+  "path": "roots/train/2300586-t29.json",
+  "round": 3
+ },
+ {
+  "id": "2300588-t16",
+  "root": "2fedb2a685583e0bef6701193403494d34ce12ec1271ed22a722e79f987f50b3",
+  "seed": 2300588,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "177710bbe391d8e6b1029b27f9665fd4c5fcf1828af3d7d5999ef55ac98a1dc2",
+  "baseline": 654,
+  "menu": [
+   654,
+   818,
+   655,
+   700
+  ],
+  "path": "roots/train/2300588-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300588-t85",
+  "root": "71d2276fea1a3f8f313f6a93038f28ee6b74391a20254dbd052d32699f3d9148",
+  "seed": 2300588,
+  "turn": 85,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "177710bbe391d8e6b1029b27f9665fd4c5fcf1828af3d7d5999ef55ac98a1dc2",
+  "baseline": 453,
+  "menu": [
+   453,
+   454,
+   34,
+   3
+  ],
+  "path": "roots/train/2300588-t85.json",
+  "round": 7
+ },
+ {
+  "id": "2300589-t88",
+  "root": "5ef1d447d5e345e30facd3b812abe56e3d106f83ca2cd87175d73881fd0ce41e",
+  "seed": 2300589,
+  "turn": 88,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   0
+  ],
+  "group": "77bfb6a8ede04ed7c1dc0dc524f655cfa9cf1874f39af3aec903e7a5eddbb891",
+  "baseline": 489,
+  "menu": [
+   489,
+   494,
+   303,
+   301
+  ],
+  "path": "roots/train/2300589-t88.json",
+  "round": 7
+ },
+ {
+  "id": "2300589-t72",
+  "root": "6c881075297bf4f994a0d10a5e4e07a00930f25fd50015eaea49c36a93e450b9",
+  "seed": 2300589,
+  "turn": 72,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "77bfb6a8ede04ed7c1dc0dc524f655cfa9cf1874f39af3aec903e7a5eddbb891",
+  "baseline": 612,
+  "menu": [
+   612,
+   106,
+   662,
+   140
+  ],
+  "path": "roots/train/2300589-t72.json",
+  "round": 6
+ },
+ {
+  "id": "2300590-t47",
+  "root": "ac78f83b24ac9d47e6beeca834deeea14deff3f3a42344fa08426c7897e1b084",
+  "seed": 2300590,
+  "turn": 47,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "1f9ef30e9ec4179c891fa7dae171f1708b52d84bd50d90f7987a3160d64294bf",
+  "baseline": 799,
+  "menu": [
+   799,
+   379,
+   796,
+   435
+  ],
+  "path": "roots/train/2300590-t47.json",
+  "round": 4
+ },
+ {
+  "id": "2300590-t17",
+  "root": "a425286a2808b280fdf3f7a78db7ba88a0a6e042032c0a1d763dc5bbf0d7b977",
+  "seed": 2300590,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "1f9ef30e9ec4179c891fa7dae171f1708b52d84bd50d90f7987a3160d64294bf",
+  "baseline": 766,
+  "menu": [
+   766,
+   806,
+   289,
+   759
+  ],
+  "path": "roots/train/2300590-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300591-t16",
+  "root": "aa342262f709c3b8c1ba894a73adfa969537d118a89452dcc9d262a8b963768b",
+  "seed": 2300591,
+  "turn": 16,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "a3451e978602ed381775f8a7e80cd8deda8286ffb2c0c756673693a43d73a10f",
+  "baseline": 978,
+  "menu": [
+   978,
+   1015,
+   779,
+   845
+  ],
+  "path": "roots/train/2300591-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300591-t17",
+  "root": "7addb67893e1bd2d3651bc47c622ad4c742230f7ee7f8ac803d254c4295c30cc",
+  "seed": 2300591,
+  "turn": 17,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "a3451e978602ed381775f8a7e80cd8deda8286ffb2c0c756673693a43d73a10f",
+  "baseline": 925,
+  "menu": [
+   925,
+   1001,
+   306,
+   381
+  ],
+  "path": "roots/train/2300591-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300593-t15",
+  "root": "6d786e630627e1b573b0e285b40629d4832c996486ef60d96e7404a760f14d7f",
+  "seed": 2300593,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "fd92810d3a0fbae541031fcd836c20413b98365cdb9ccb5405379bd2b7b7c05b",
+  "baseline": 931,
+  "menu": [
+   931,
+   745,
+   968,
+   802
+  ],
+  "path": "roots/train/2300593-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300593-t16",
+  "root": "831cffeb59edf23daf51788094ce463c6d7a7879b6298356d76adf0975f3ef0e",
+  "seed": 2300593,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "fd92810d3a0fbae541031fcd836c20413b98365cdb9ccb5405379bd2b7b7c05b",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   266
+  ],
+  "path": "roots/train/2300593-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300594-t16",
+  "root": "b62ab119ccb9d37b50087922f92a2c9f374e858247d0a864a558872054877d40",
+  "seed": 2300594,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "tempo",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "08a2eb3d0ad50903613eee7449dc166dead45365c664c6b3dd94b8c06de2660f",
+  "baseline": 777,
+  "menu": [
+   777,
+   818,
+   653,
+   674
+  ],
+  "path": "roots/train/2300594-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300594-t112",
+  "root": "a7f0403a4349c517eb6b54cd9c8778791982a17d63ac2f7efd55554893c760af",
+  "seed": 2300594,
+  "turn": 112,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "exposure",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "08a2eb3d0ad50903613eee7449dc166dead45365c664c6b3dd94b8c06de2660f",
+  "baseline": 0,
+  "menu": [
+   0,
+   257,
+   6,
+   13
+  ],
+  "path": "roots/train/2300594-t112.json",
+  "round": 14
+ },
+ {
+  "id": "2300596-t70",
+  "root": "5a95b4b46950a1a611959e481f04eee82ecc414284e02edbe43ecb8a442fdf31",
+  "seed": 2300596,
+  "turn": 70,
+  "side": 0,
+  "team": "B",
+  "split": "train",
+  "stratum": "combo",
+  "actor_alias": [
+   0,
+   0
+  ],
+  "group": "607ea275dc2caf8535159c97791515786a7865ac5b7b5f80afba8fa532c7699a",
+  "baseline": 145,
+  "menu": [
+   145,
+   378,
+   138,
+   157
+  ],
+  "path": "roots/train/2300596-t70.json",
+  "round": 6
+ },
+ {
+  "id": "2300596-t53",
+  "root": "c4ee314633b57b7352ff69aa53ed4a7901d60e8649d7b7f456d86571d16bbd14",
+  "seed": 2300596,
+  "turn": 53,
+  "side": 1,
+  "team": "A",
+  "split": "train",
+  "stratum": "support",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "607ea275dc2caf8535159c97791515786a7865ac5b7b5f80afba8fa532c7699a",
+  "baseline": 801,
+  "menu": [
+   801,
+   276,
+   897,
+   816
+  ],
+  "path": "roots/train/2300596-t53.json",
+  "round": 5
+ },
+ {
+  "id": "2300504-t75",
+  "root": "cd4d73d32b8b98d394fb97833ee6214aadf7b2115669b9783c5f6df908fc8fef",
+  "seed": 2300504,
+  "turn": 75,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "d00be3f37760631bf271e4914ba0707e5dcc2a30ccb88745627bd40f4a4235b6",
+  "baseline": 372,
+  "menu": [
+   372,
+   365,
+   532,
+   386
+  ],
+  "path": "roots/test/2300504-t75.json",
+  "round": 6
+ },
+ {
+  "id": "2300504-t17",
+  "root": "ebb11d73a2255733ab35b9b19a0d6416b8a0d75eea505479f76abaf26b0369de",
+  "seed": 2300504,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "d00be3f37760631bf271e4914ba0707e5dcc2a30ccb88745627bd40f4a4235b6",
+  "baseline": 847,
+  "menu": [
+   847,
+   900,
+   302,
+   840
+  ],
+  "path": "roots/test/2300504-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300507-t71",
+  "root": "4a54b7d8362647c4a932949b530a38878ffd67031afb64683cfefc48b9e3d569",
+  "seed": 2300507,
+  "turn": 71,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   1
+  ],
+  "group": "e00b1c13f7df945688524f4a7fb0cf413cac3e00099fd302b2976e3405796321",
+  "baseline": 489,
+  "menu": [
+   489,
+   424,
+   492,
+   427
+  ],
+  "path": "roots/test/2300507-t71.json",
+  "round": 7
+ },
+ {
+  "id": "2300507-t14",
+  "root": "ea7a4110ab65f1408540462f0d9c59642d2ebb75d7f6ad3b82d8c20ee93191f2",
+  "seed": 2300507,
+  "turn": 14,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "e00b1c13f7df945688524f4a7fb0cf413cac3e00099fd302b2976e3405796321",
+  "baseline": 859,
+  "menu": [
+   859,
+   911,
+   268,
+   866
+  ],
+  "path": "roots/test/2300507-t14.json",
+  "round": 2
+ },
+ {
+  "id": "2300512-t16",
+  "root": "84dd8c89d4b1f322081d4c1ed54fd3fc8b8603ff0bd09c57fa3bb5a56b5901f0",
+  "seed": 2300512,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "85c4e3fa42291600177ea200a36b868cefdbf37cd30abba40eb9fefb5de19929",
+  "baseline": 655,
+  "menu": [
+   655,
+   818,
+   653,
+   630
+  ],
+  "path": "roots/test/2300512-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300512-t71",
+  "root": "46ac115e7c211d5c6099240d5f228ae56c0a9775669d6bd6ee04f81a483ede3a",
+  "seed": 2300512,
+  "turn": 71,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "85c4e3fa42291600177ea200a36b868cefdbf37cd30abba40eb9fefb5de19929",
+  "baseline": 348,
+  "menu": [
+   348,
+   352,
+   2,
+   0
+  ],
+  "path": "roots/test/2300512-t71.json",
+  "round": 6
+ },
+ {
+  "id": "2300515-t16",
+  "root": "7462bb4b2701242fb07f105fd56dbbae6adf5f977ddd225e261a4a22a5c78fff",
+  "seed": 2300515,
+  "turn": 16,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "c427b48d1a07007f273de7dfb16e0d21dbe51921513b214eeaf066294daf7fb5",
+  "baseline": 899,
+  "menu": [
+   899,
+   942,
+   729,
+   802
+  ],
+  "path": "roots/test/2300515-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300515-t121",
+  "root": "7369594a4a009af72c333197363285ac848d910ea6ddb6353fab80d54586e293",
+  "seed": 2300515,
+  "turn": 121,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   5
+  ],
+  "group": "c427b48d1a07007f273de7dfb16e0d21dbe51921513b214eeaf066294daf7fb5",
+  "baseline": 245,
+  "menu": [
+   245,
+   249,
+   103,
+   78
+  ],
+  "path": "roots/test/2300515-t121.json",
+  "round": 15
+ },
+ {
+  "id": "2300520-t91",
+  "root": "d410883fffe073c1a6dd3249d83e5d73fed8fc2ec5b7e26aa100fce36dd28089",
+  "seed": 2300520,
+  "turn": 91,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "a49122ff81f3dc54c1eb08c0ffe84ea4b4e3f63e49e8c99741ce8a0ace0c8b8b",
+  "baseline": 501,
+  "menu": [
+   501,
+   290,
+   504,
+   285
+  ],
+  "path": "roots/test/2300520-t91.json",
+  "round": 10
+ },
+ {
+  "id": "2300520-t14",
+  "root": "001a8bb01847990c9995d53a79550ca2bdd932404ec7ee7a7532d21d36602cac",
+  "seed": 2300520,
+  "turn": 14,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "a49122ff81f3dc54c1eb08c0ffe84ea4b4e3f63e49e8c99741ce8a0ace0c8b8b",
+  "baseline": 824,
+  "menu": [
+   824,
+   865,
+   272,
+   261
+  ],
+  "path": "roots/test/2300520-t14.json",
+  "round": 2
+ },
+ {
+  "id": "2300523-t15",
+  "root": "7268cf5760462e07a42d5c51a4eb3f01f7ef9e74db16798d03dfea0cb85a57f9",
+  "seed": 2300523,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "559bf6f3fa6f9c4b74d2f87a2e9c023be2cf9beb292816eb35dc55b60c3af64c",
+  "baseline": 934,
+  "menu": [
+   934,
+   749,
+   978,
+   782
+  ],
+  "path": "roots/test/2300523-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300523-t16",
+  "root": "21de0d34251c59f207f19b36fb4834e2511c63444fd5b5d6b143daea6bb4dfd2",
+  "seed": 2300523,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "559bf6f3fa6f9c4b74d2f87a2e9c023be2cf9beb292816eb35dc55b60c3af64c",
+  "baseline": 916,
+  "menu": [
+   916,
+   971,
+   277,
+   327
+  ],
+  "path": "roots/test/2300523-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300528-t16",
+  "root": "c08feb3638d55891a2f0d324cf623ca55f2ae06ca44aa83faf7592188a867095",
+  "seed": 2300528,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "44879319b0c21c8272c65289b06a793db362e43083e8d39ec6bea43400d51f2d",
+  "baseline": 836,
+  "menu": [
+   836,
+   876,
+   710,
+   797
+  ],
+  "path": "roots/test/2300528-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300528-t80",
+  "root": "06fa33e594f37d2b55cac23e7e047999adfc9c107a638e03727f2a7c897f6862",
+  "seed": 2300528,
+  "turn": 80,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "44879319b0c21c8272c65289b06a793db362e43083e8d39ec6bea43400d51f2d",
+  "baseline": 271,
+  "menu": [
+   271,
+   272,
+   2,
+   43
+  ],
+  "path": "roots/test/2300528-t80.json",
+  "round": 8
+ },
+ {
+  "id": "2300531-t17",
+  "root": "7e3fdb900901e9a0e7f6fcc973ad3119d0e024736ff89fd8211c99ad925eb94f",
+  "seed": 2300531,
+  "turn": 17,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "e2aee3b6ef91027e01618a31da6f75df8d87e5b3f9d48dac5039d8fd95a9be29",
+  "baseline": 874,
+  "menu": [
+   874,
+   926,
+   746,
+   743
+  ],
+  "path": "roots/test/2300531-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300531-t10",
+  "root": "242450e14c8ad1827173e8ef7d7b20f618419ed3028f27ab41f8a03e291be0c7",
+  "seed": 2300531,
+  "turn": 10,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "e2aee3b6ef91027e01618a31da6f75df8d87e5b3f9d48dac5039d8fd95a9be29",
+  "baseline": 10,
+  "menu": [
+   10,
+   848,
+   11,
+   28
+  ],
+  "path": "roots/test/2300531-t10.json",
+  "round": 1
+ },
+ {
+  "id": "2300536-t84",
+  "root": "b9fcf3be96de481831e09ce9ab9a142311e04fe6ce14b4e0a252a4fd10feb5df",
+  "seed": 2300536,
+  "turn": 84,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "12eaff3e1f3b569dc6aa832bd4d651a00ed12c78b445978c161db67b776b983d",
+  "baseline": 483,
+  "menu": [
+   483,
+   260,
+   482,
+   326
+  ],
+  "path": "roots/test/2300536-t84.json",
+  "round": 9
+ },
+ {
+  "id": "2300536-t17",
+  "root": "e18aab565bbf1668a689a704d2ed2172e476d94e29ec07e3a74213987a89a477",
+  "seed": 2300536,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "12eaff3e1f3b569dc6aa832bd4d651a00ed12c78b445978c161db67b776b983d",
+  "baseline": 322,
+  "menu": [
+   322,
+   845,
+   348,
+   378
+  ],
+  "path": "roots/test/2300536-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300539-t59",
+  "root": "27475d110ef37307682a73e1b7ca2e662e2d216d240bfb7f45302d861362d6d9",
+  "seed": 2300539,
+  "turn": 59,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "86cb06f9920fd3251f6ddb0e1df2a57867ba9e449a97b01d591477c5d98ef67d",
+  "baseline": 471,
+  "menu": [
+   471,
+   389,
+   474,
+   421
+  ],
+  "path": "roots/test/2300539-t59.json",
+  "round": 5
+ },
+ {
+  "id": "2300539-t17",
+  "root": "cb5d4fc48e2b1330e1bf10a2fdabc78d83c98311ecdf2589e0b6227a73aa7855",
+  "seed": 2300539,
+  "turn": 17,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "86cb06f9920fd3251f6ddb0e1df2a57867ba9e449a97b01d591477c5d98ef67d",
+  "baseline": 815,
+  "menu": [
+   815,
+   882,
+   190,
+   193
+  ],
+  "path": "roots/test/2300539-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300544-t15",
+  "root": "5b80f035bd75bb30c525826f056c0cddfb11a08bc368a82d3b032dc95477002a",
+  "seed": 2300544,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "524be0d00f1ef324d87b59257d5a914f6cd463f3258e351ef6c74e71e3e54a57",
+  "baseline": 918,
+  "menu": [
+   918,
+   970,
+   796,
+   751
+  ],
+  "path": "roots/test/2300544-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300544-t34",
+  "root": "2c8b2008b6c74232e60bfa1f5be44ff082fa4069d0440ea0c543a20274228474",
+  "seed": 2300544,
+  "turn": 34,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "524be0d00f1ef324d87b59257d5a914f6cd463f3258e351ef6c74e71e3e54a57",
+  "baseline": 1031,
+  "menu": [
+   1031,
+   872,
+   229,
+   203
+  ],
+  "path": "roots/test/2300544-t34.json",
+  "round": 3
+ },
+ {
+  "id": "2300547-t16",
+  "root": "c9a9bf66df1ca0c6f08119ff176cefd44b0b084f7bb0c00dd3bc197f039605e6",
+  "seed": 2300547,
+  "turn": 16,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "74277410aff3722591d008b2ad612fad93ed00675945192df9fcef09f5bf2896",
+  "baseline": 975,
+  "menu": [
+   975,
+   1015,
+   779,
+   803
+  ],
+  "path": "roots/test/2300547-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300547-t54",
+  "root": "cebe27f92526d32a691212d1ae15017517377564779641f247c2f128f4284183",
+  "seed": 2300547,
+  "turn": 54,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   2
+  ],
+  "group": "74277410aff3722591d008b2ad612fad93ed00675945192df9fcef09f5bf2896",
+  "baseline": 551,
+  "menu": [
+   551,
+   561,
+   46,
+   88
+  ],
+  "path": "roots/test/2300547-t54.json",
+  "round": 5
+ },
+ {
+  "id": "2300552-t88",
+  "root": "5b048424de2be51cf522de302bab80e8dfbf2fc10ed40436bc1a803281debeaa",
+  "seed": 2300552,
+  "turn": 88,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "07afafa36674a31b62ecd4f05e9f72f62c3fbe3e0861456b7600a2f92f9f48bb",
+  "baseline": 395,
+  "menu": [
+   395,
+   253,
+   408,
+   281
+  ],
+  "path": "roots/test/2300552-t88.json",
+  "round": 9
+ },
+ {
+  "id": "2300552-t17",
+  "root": "7040d15f212f30ef30925885c792a73dcc29b50a10b6ee1800eb297b92549c38",
+  "seed": 2300552,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "07afafa36674a31b62ecd4f05e9f72f62c3fbe3e0861456b7600a2f92f9f48bb",
+  "baseline": 749,
+  "menu": [
+   749,
+   809,
+   324,
+   301
+  ],
+  "path": "roots/test/2300552-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300555-t46",
+  "root": "fa123b9ac456faa0690099fecadab036e0a0afaa983ffaca944de499723c38ee",
+  "seed": 2300555,
+  "turn": 46,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "27d29ad3382b7d9bdbf5f2cf17b2f5c0a1ee7199993c03a208c3487a8adcf562",
+  "baseline": 638,
+  "menu": [
+   638,
+   469,
+   639,
+   529
+  ],
+  "path": "roots/test/2300555-t46.json",
+  "round": 4
+ },
+ {
+  "id": "2300555-t16",
+  "root": "1668f03c890dbe7f9d2de7b6c4bb90d24a011c8581254ebd37b53289f508bf66",
+  "seed": 2300555,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "27d29ad3382b7d9bdbf5f2cf17b2f5c0a1ee7199993c03a208c3487a8adcf562",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   197
+  ],
+  "path": "roots/test/2300555-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300560-t17",
+  "root": "9357d05d0754ed6a9cf39ea65283b698fdee75ed794003d02ed8cf639a98427c",
+  "seed": 2300560,
+  "turn": 17,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "2b3affeeeeff76997f81c9060ae4a81b332d4acb8a4b72fb31beee1281e090e5",
+  "baseline": 778,
+  "menu": [
+   778,
+   818,
+   654,
+   702
+  ],
+  "path": "roots/test/2300560-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300560-t118",
+  "root": "35a7d2519cebaa825acb159e0b8f28833694e76de944bda6ec1f35012135db31",
+  "seed": 2300560,
+  "turn": 118,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "2b3affeeeeff76997f81c9060ae4a81b332d4acb8a4b72fb31beee1281e090e5",
+  "baseline": 159,
+  "menu": [
+   159,
+   158,
+   53,
+   16
+  ],
+  "path": "roots/test/2300560-t118.json",
+  "round": 12
+ },
+ {
+  "id": "2300563-t15",
+  "root": "8106a3dd4854b20a0e24c67767993b4ba35ebc7fa5c563bad4e865e327919c09",
+  "seed": 2300563,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "4ce0a8ffb2da7aa054854f46a23d80109e7f5c776e4f1c9acb34a773c053e993",
+  "baseline": 753,
+  "menu": [
+   753,
+   968,
+   745,
+   922
+  ],
+  "path": "roots/test/2300563-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300563-t57",
+  "root": "ee9be8b9c20404788285eda7e15dce3d5afa2a441077a92a93875ec4427c70e3",
+  "seed": 2300563,
+  "turn": 57,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   1
+  ],
+  "group": "4ce0a8ffb2da7aa054854f46a23d80109e7f5c776e4f1c9acb34a773c053e993",
+  "baseline": 39,
+  "menu": [
+   39,
+   468,
+   49,
+   65
+  ],
+  "path": "roots/test/2300563-t57.json",
+  "round": 5
+ },
+ {
+  "id": "2300568-t119",
+  "root": "a942b3a6f0be14a5d2dbb0032963c14bd22fc8501a2f620055a9867b5bd5287c",
+  "seed": 2300568,
+  "turn": 119,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   4
+  ],
+  "group": "9f27849c5c632ca3632adbd66cd813cc6acd83c8262af82290c261524eb138e0",
+  "baseline": 438,
+  "menu": [
+   438,
+   396,
+   441,
+   410
+  ],
+  "path": "roots/test/2300568-t119.json",
+  "round": 12
+ },
+ {
+  "id": "2300568-t16",
+  "root": "834480a29dc9e3313af8065fcadfbf5724b0b8e7b5d8fac0975b5126849e9ec5",
+  "seed": 2300568,
+  "turn": 16,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "9f27849c5c632ca3632adbd66cd813cc6acd83c8262af82290c261524eb138e0",
+  "baseline": 763,
+  "menu": [
+   763,
+   816,
+   305,
+   342
+  ],
+  "path": "roots/test/2300568-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300571-t15",
+  "root": "7729542d13a14ba441ef2dfc8c7b57d556f084ecba4c35523fb47764ac82078c",
+  "seed": 2300571,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "89689b921edb385f90a80986306f424133cd618c6d6fbdba178339c0bd531bd5",
+  "baseline": 931,
+  "menu": [
+   931,
+   745,
+   968,
+   827
+  ],
+  "path": "roots/test/2300571-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300571-t16",
+  "root": "7bdfb22d2480606d09ec49bf414c40b06f040ca30d9a603d5b8b927c4bd7e282",
+  "seed": 2300571,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "89689b921edb385f90a80986306f424133cd618c6d6fbdba178339c0bd531bd5",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   215
+  ],
+  "path": "roots/test/2300571-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300576-t15",
+  "root": "632c1af929cba3cd790893f973564d72197eb204035ece3be145480b9a82daea",
+  "seed": 2300576,
+  "turn": 15,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "3349c9f920f79a0060c65aab2d67f455e1553fe98206f1ffb3e8b0d570218521",
+  "baseline": 776,
+  "menu": [
+   776,
+   813,
+   652,
+   698
+  ],
+  "path": "roots/test/2300576-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300576-t83",
+  "root": "ae41cdf27c6bd434dc171c8cd9d076b21aec27d563f8b63a37ad7a5dc38986ad",
+  "seed": 2300576,
+  "turn": 83,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   2
+  ],
+  "group": "3349c9f920f79a0060c65aab2d67f455e1553fe98206f1ffb3e8b0d570218521",
+  "baseline": 675,
+  "menu": [
+   675,
+   690,
+   134,
+   118
+  ],
+  "path": "roots/test/2300576-t83.json",
+  "round": 7
+ },
+ {
+  "id": "2300579-t72",
+  "root": "64980f6b88cc7d52edf6b6b275231bbea15141e35990a2f1814eb37f8fcf77c2",
+  "seed": 2300579,
+  "turn": 72,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   5
+  ],
+  "group": "c98565b662abdab681f81456955f5364639c94924f8561dea8237a24950b836f",
+  "baseline": 142,
+  "menu": [
+   142,
+   226,
+   182,
+   155
+  ],
+  "path": "roots/test/2300579-t72.json",
+  "round": 9
+ },
+ {
+  "id": "2300579-t51",
+  "root": "3ea9cebb7b2d77f158acdff10a3627d98bca477d8540afcaff625a297fdf31e9",
+  "seed": 2300579,
+  "turn": 51,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   0
+  ],
+  "group": "c98565b662abdab681f81456955f5364639c94924f8561dea8237a24950b836f",
+  "baseline": 473,
+  "menu": [
+   473,
+   475,
+   5,
+   34
+  ],
+  "path": "roots/test/2300579-t51.json",
+  "round": 4
+ },
+ {
+  "id": "2300584-t44",
+  "root": "986d7bb42bd7b74601aae6d3e4b301fa872373266c7ce06c7a68623e8d50559e",
+  "seed": 2300584,
+  "turn": 44,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "d6c33727d20f17a10119e0c889e89d4b731c4d98c6e004fbd18b0fe2356ee2e4",
+  "baseline": 702,
+  "menu": [
+   702,
+   688,
+   852,
+   648
+  ],
+  "path": "roots/test/2300584-t44.json",
+  "round": 4
+ },
+ {
+  "id": "2300584-t17",
+  "root": "c820662e355c47f7d47e16650c8da1641cea2d189e339e23aca65432f4c5685f",
+  "seed": 2300584,
+  "turn": 17,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "d6c33727d20f17a10119e0c889e89d4b731c4d98c6e004fbd18b0fe2356ee2e4",
+  "baseline": 810,
+  "menu": [
+   810,
+   861,
+   348,
+   271
+  ],
+  "path": "roots/test/2300584-t17.json",
+  "round": 2
+ },
+ {
+  "id": "2300587-t15",
+  "root": "1c1101139a068d5b54cfdd5db56c2be55cc81d216caa1c0bbe89af54cd49a125",
+  "seed": 2300587,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "support",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "508022e9359e98ddabe87e270e8d207e82bc88364411a755c6127e5886ee1ed3",
+  "baseline": 931,
+  "menu": [
+   931,
+   745,
+   968,
+   799
+  ],
+  "path": "roots/test/2300587-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300587-t16",
+  "root": "5ceb71c3f7fd9ea0d024235b6e18a2a2ce637255639772b99fc363cd74a3f554",
+  "seed": 2300587,
+  "turn": 16,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "tempo",
+  "actor_alias": [
+   1,
+   6
+  ],
+  "group": "508022e9359e98ddabe87e270e8d207e82bc88364411a755c6127e5886ee1ed3",
+  "baseline": 853,
+  "menu": [
+   853,
+   909,
+   201,
+   209
+  ],
+  "path": "roots/test/2300587-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300592-t16",
+  "root": "29fa76f01251b97e36c677848630feac63841db8f04fe49173e671d0449be091",
+  "seed": 2300592,
+  "turn": 16,
+  "side": 0,
+  "team": "B",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "cdfdc2ef133756a7429fc933386efebef24abe048239988f7b5ed703704c73a5",
+  "baseline": 832,
+  "menu": [
+   832,
+   870,
+   704,
+   763
+  ],
+  "path": "roots/test/2300592-t16.json",
+  "round": 2
+ },
+ {
+  "id": "2300592-t69",
+  "root": "32d264f3e8765c938d923aad9170ca3be9be90c12e7412ecc1e329f8401a7e19",
+  "seed": 2300592,
+  "turn": 69,
+  "side": 1,
+  "team": "A",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   2
+  ],
+  "group": "cdfdc2ef133756a7429fc933386efebef24abe048239988f7b5ed703704c73a5",
+  "baseline": 358,
+  "menu": [
+   358,
+   367,
+   57,
+   78
+  ],
+  "path": "roots/test/2300592-t69.json",
+  "round": 6
+ },
+ {
+  "id": "2300595-t15",
+  "root": "82d79a527542b2286144485849779eb95ca182fa5cdc83eb6cf055d9f69dbe79",
+  "seed": 2300595,
+  "turn": 15,
+  "side": 0,
+  "team": "A",
+  "split": "test",
+  "stratum": "exposure",
+  "actor_alias": [
+   0,
+   6
+  ],
+  "group": "1f9a2736ea5f683da2603ecfdc00695a20c014cb337a3849cce6d515b37fd781",
+  "baseline": 944,
+  "menu": [
+   944,
+   1005,
+   773,
+   801
+  ],
+  "path": "roots/test/2300595-t15.json",
+  "round": 2
+ },
+ {
+  "id": "2300595-t64",
+  "root": "466465b4627a2d6b005240b427cfe6a13912f9ef0d38cf7d2210bb05f3ecd356",
+  "seed": 2300595,
+  "turn": 64,
+  "side": 1,
+  "team": "B",
+  "split": "test",
+  "stratum": "combo",
+  "actor_alias": [
+   1,
+   4
+  ],
+  "group": "1f9a2736ea5f683da2603ecfdc00695a20c014cb337a3849cce6d515b37fd781",
+  "baseline": 109,
+  "menu": [
+   109,
+   474,
+   108,
+   94
+  ],
+  "path": "roots/test/2300595-t64.json",
+  "round": 5
+ }
+]

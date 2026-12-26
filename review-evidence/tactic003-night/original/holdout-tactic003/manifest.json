@@ -1,0 +1,39 @@
+{
+  "candidates": {
+    "reference": "dir:/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/reference",
+    "ablation": "dir:/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/ablation",
+    "candidate": "dir:/mnt/pci1_hp/Projects/VCMI-NeuralAI/data/factions/castle/tactic003/20261226-003039-499974/candidate"
+  },
+  "weights_sha256": {
+    "reference/A": "ee051c3daebcdabcc7b540d682144d9f466334999ea1f660eacadd1550c846f1",
+    "reference/B": "d566d42c45f0e55c05ce89814dfb33941abb4bbc1ca1f091c639200728ad6d1e",
+    "ablation/A": "fc6e529f315b4621e131cc8c9d1b802c5340733f54fbb4987835a1068f9c536e",
+    "ablation/B": "86196b7c337879ad2d0d4031b2346c07d5dc426e9a896dc6c6909fe9f211a514",
+    "candidate/A": "45a7a9df593dbc16b6a26f96b27568daa4b75256a738a26c871f2c123c0d2f18",
+    "candidate/B": "b3330a9fb2e1692ecaafece49d4ad1d4a297a7a93850b2ad41a1f6b0a011d853"
+  },
+  "frozen_sha256": {
+    "A": "ee051c3daebcdabcc7b540d682144d9f466334999ea1f660eacadd1550c846f1",
+    "B": "d566d42c45f0e55c05ce89814dfb33941abb4bbc1ca1f091c639200728ad6d1e"
+  },
+  "seed_set": "holdout",
+  "seeds": [
+    2400501,
+    2400502,
+    2400503,
+    2400504,
+    2400505,
+    2400506,
+    2400507,
+    2400508,
+    2400509,
+    2400510,
+    2400511,
+    2400512,
+    2400513,
+    2400514,
+    2400515,
+    2400516
+  ],
+  "task_commit": "00660aee7fbad862bbdfd49b1129eb51ed8b7d7a"
+}
