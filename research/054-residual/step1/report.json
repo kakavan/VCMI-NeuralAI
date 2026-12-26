@@ -1,0 +1,190 @@
+{
+ "train_roots": 144,
+ "test_roots_used": 0,
+ "lambda_": 0.5,
+ "tau": 3.0,
+ "teams": {
+  "A": {
+   "roots": 72,
+   "eligible": 70,
+   "overrides": 10,
+   "alphas": [
+    100,
+    300,
+    300,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "mse_vs_zero": 0.2224,
+   "pair_accuracy": 0.7021,
+   "base_pair_accuracy": 0.5822,
+   "pairs_scored": 292,
+   "du": {
+    "mean": -0.053,
+    "ci95": [
+     -0.528,
+     0.487
+    ]
+   },
+   "enemy": {
+    "mean": -0.01,
+    "ci95": [
+     -0.441,
+     0.477
+    ]
+   },
+   "own": {
+    "mean": 0.086,
+    "ci95": [
+     -0.043,
+     0.23
+    ]
+   },
+   "override_du_up_down": [
+    5,
+    5
+   ],
+   "gate_pass": false
+  },
+  "B": {
+   "roots": 72,
+   "eligible": 64,
+   "overrides": 1,
+   "alphas": [
+    300,
+    300,
+    300,
+    300,
+    300,
+    300,
+    10,
+    100
+   ],
+   "mse_vs_zero": 0.0813,
+   "pair_accuracy": 0.6835,
+   "base_pair_accuracy": 0.6498,
+   "pairs_scored": 297,
+   "du": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "enemy": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "own": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "override_du_up_down": [
+    0,
+    0
+   ],
+   "gate_pass": false
+  }
+ },
+ "shared": {
+  "A": {
+   "roots": 72,
+   "eligible": 70,
+   "overrides": 19,
+   "alphas": [
+    100,
+    100,
+    100,
+    30,
+    30,
+    100,
+    30,
+    30
+   ],
+   "mse_vs_zero": 0.2589,
+   "pair_accuracy": 0.6952,
+   "base_pair_accuracy": 0.5822,
+   "pairs_scored": 292,
+   "du": {
+    "mean": 1.267,
+    "ci95": [
+     0.322,
+     2.457
+    ]
+   },
+   "enemy": {
+    "mean": 1.01,
+    "ci95": [
+     0.259,
+     1.953
+    ]
+   },
+   "own": {
+    "mean": -0.514,
+    "ci95": [
+     -1.138,
+     -0.056
+    ]
+   },
+   "override_du_up_down": [
+    13,
+    6
+   ],
+   "gate_pass": true
+  },
+  "B": {
+   "roots": 72,
+   "eligible": 64,
+   "overrides": 5,
+   "alphas": [
+    100,
+    100,
+    100,
+    30,
+    30,
+    100,
+    30,
+    30
+   ],
+   "mse_vs_zero": 0.1428,
+   "pair_accuracy": 0.6599,
+   "base_pair_accuracy": 0.6498,
+   "pairs_scored": 297,
+   "du": {
+    "mean": 0.013,
+    "ci95": [
+     -0.011,
+     0.046
+    ]
+   },
+   "enemy": {
+    "mean": 0.012,
+    "ci95": [
+     0.0,
+     0.036
+    ]
+   },
+   "own": {
+    "mean": -0.003,
+    "ci95": [
+     -0.036,
+     0.03
+    ]
+   },
+   "override_du_up_down": [
+    3,
+    1
+   ],
+   "gate_pass": false
+  }
+ }
+}
