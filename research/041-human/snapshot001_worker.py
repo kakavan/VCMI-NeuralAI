@@ -78,6 +78,9 @@ def warm(a,j):
         r=ref[step-1]
         os.environ.update(VCMI_R1B_GRAPH_ROOT=str(src),VCMI_R1B_GRAPH_OUT=str(proof),
             VCMI_R1B_GRAPH_SIDE=str(r['side']),VCMI_R1B_GRAPH_SERIAL=str(r['serial']),VCMI_R1B_HISTORY_DIR=str(hd))
+    elif j['mode']=='replay':
+        need(ref is not None,'benchmark replay needs reference')
+        # Benchmark ordinary prefix replay without capture or shadow graph overhead.
     else:
         snap.mkdir();os.environ.update(VCMI_CHECKPOINT_SEARCH_DIR=str(snap),VCMI_CHECKPOINT_SEARCH_STEP=str(step))
     records=[];sent=[];serial=[1,1];proc=None;started=time.monotonic();last=started
@@ -116,7 +119,7 @@ def warm(a,j):
             need(aid in row['legal_ids'],'illegal warm action')
             rec=dict(step=i,side=s,serial=n,chosen=aid,request_sha256=digest(payload),actor=facts['actor'],
                 action=facts['actions'][str(aid)],round=q['round'],values=q['values'])
-            if ref is not None and (j['mode']=='graph' or i<=step):
+            if ref is not None and (j['mode'] in ('graph','replay') or i<=step):
                 need(i<=len(ref),'reference length');check_record(rec,ref[i-1],j['mode']=='alternate' and i==step)
             if i==step:
                 (out/'root-request.json').write_bytes(payload)
@@ -145,6 +148,12 @@ def warm(a,j):
             for name in ('suffix-actions.txt','terminal.txt','initial.txt','root-request.json','prefix-actions.txt'):
                 need((out/name).read_bytes()==(old/name).read_bytes(),'graph probe parity '+name)
             report['graph']=proof_graph(src,proof,records[step-1],load(out/'root-meta.json')['prefix_side_actions'])
+        elif j['mode']=='replay':
+            old=Path(j['reference'])
+            need(records==ref,'full replay trajectory')
+            for name in ('suffix-actions.txt','terminal.txt','initial.txt','root-request.json','prefix-actions.txt'):
+                need((out/name).read_bytes()==(old/name).read_bytes(),'benchmark replay parity '+name)
+            need(not snap.exists(),'unexpected capture in benchmark replay')
         else:
             report['snapshot']=snapshot(out,step)
         report.update(status='PASS',decisions=len(records),decision_sha256=digest(encoded(records)),native_sha256=digest(encoded(native)),
