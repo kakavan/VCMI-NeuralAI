@@ -10,7 +10,7 @@ for p in run.rglob('*'):
     if not p.is_file():continue
     rel=p.relative_to(run);parts=rel.parts
     include=('package' in parts or 'contracts' in parts or p.name in ('result.json','job.json','worker.log','root-request.json','root-render.txt',
-        'root-decision.json','root-meta.json','prefix-actions.txt','suffix-actions.txt','terminal.txt','initial.txt',
+        'root-decision.json','root-meta.json','root-strategy.json','root-options.json','prefix-actions.txt','suffix-actions.txt','terminal.txt','initial.txt',
         'decisions.json','cold-decisions.jsonl','tactic-audit.jsonl','reseed.json','root-roll.json','reseed.request.consumed',
         'graph-proof.txt','history.txt','legal-actions.txt','state-0.txt','state-1.txt','isolation.txt',
         'receipt.txt','suffix-terminal.txt','suffix-progress.txt','cold-only-complete.txt','accepted.txt','shadow-stages.txt','expected.json'))
