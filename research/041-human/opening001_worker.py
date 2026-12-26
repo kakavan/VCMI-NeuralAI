@@ -6,6 +6,14 @@ import numpy as np
 
 def need(ok,msg):
     if not ok:raise ValueError(msg)
+def check_reseed_env(plan,env):
+    seed=plan['reseed'];turn=plan['turn']
+    need(type(turn) is int and turn>=1,'invalid root turn')
+    if seed is None:
+        need('CASTLE_RESEED' not in env and 'CASTLE_RESEED_TURN' not in env,'unseeded env must be empty')
+    else:
+        need(type(seed) is int and 0<seed<2147483647,'invalid seed')
+        need(env.get('CASTLE_RESEED')==str(seed) and env.get('CASTLE_RESEED_TURN')==str(turn),'053 reseed env identity')
 def transform(path):
     raw=Path(path).read_bytes()
     need(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='e4d437df6ff97a74baf931d24ad24140391a34f7','exam_dual source pin')
@@ -74,6 +82,7 @@ def main():
     sys.path.insert(0,str(source.parent.parent/'050-qwen-rules'))
     import common
     OPENING=json.loads(Path(os.environ['OPENING_PLAN']).read_text())
+    check_reseed_env(OPENING,os.environ)
     need(OPENING['policy'] in ('greedy005','greedy025'),'continuation policy')
     need(len(OPENING['prefix'])==OPENING['turn'],'prefix count')
     exec(transform(source),{'__name__':'__main__','__file__':str(source),'OPENING':OPENING,'opening_choose':opening_choose})

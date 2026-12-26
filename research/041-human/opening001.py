@@ -51,9 +51,14 @@ def job(a,p,action,reseed,policy,phase):
     tag=f"{phase}-{p['id']}-a{action}-s{reseed or 0}-{policy}"
     plan=dict(p,action=action,reseed=reseed,policy=policy)
     path=a.out/'plans'/f'{tag}.json';save(path,plan)
+    env={'OPENING_PLAN':str(path),'OPENING_SOURCE':str(a.review/'research/036-progress/exam_dual.py')}
+    # Native GameRandomizer::begin requires both env values to match the one-shot file.
+    if reseed is not None:
+        env.update(CASTLE_RESEED=str(reseed),CASTLE_RESEED_TURN=str(p['turn']))
+    W.check_reseed_env(plan,env)
     return dict(id=tag,script=str(HERE/'opening001_worker.py'),
         args=['--seed',str(p['source_seed']),'--left','model:'+str(a.weight),'--right','model:'+str(a.weight)],
-        env={'OPENING_PLAN':str(path),'OPENING_SOURCE':str(a.review/'research/036-progress/exam_dual.py')})
+        env=env)
 
 def audit(a,C,j,p,action,reseed):
     from castle_common import validate_records
@@ -206,15 +211,30 @@ def main():
         rep['planned_branches']=len(work);need(192<=len(work)<=384,'bounded branches')
         save(a.out/'branch-plan.json',[j for _,_,_,_,j in work])
         table=[];rep['costs']=[]
-        for off in range(0,len(work),64):
+        # Eight jobs from the actual plan, spanning turn 1 and turn 2,
+        # baseline/variant and both policies. They count toward the final plan.
+        early=next(r for r in roots if r['turn']==1)
+        later=next(r for r in roots if r['turn']==2)
+        smoke=[v for v in work if v[0]['id'] in (early['id'],later['id'])
+               and v[1] in (v[0]['baseline'],v[0]['variant']) and v[2]==SEEDS[0]]
+        need(len(smoke)==8,'seeded smoke coverage')
+        smoke_ids={v[4]['id'] for v in smoke}
+        remaining=[v for v in work if v[4]['id'] not in smoke_ids]
+        blocks=[smoke]+[remaining[i:i+64] for i in range(0,len(remaining),64)]
+        rep['smoke_jobs']=sorted(smoke_ids)
+        checkpoint('seeded_smoke')
+        for block_index,block in enumerate(blocks):
             T.resource(a)
-            block=work[off:off+64]
             rep['costs'].append(eng.run([j for _,_,_,_,j in block]))
             for r,aid,s,k,j in block:
                 row=audit(a,C,j,r,aid,s);original=next(x for x in captures if x['id']==r['id'])
                 need(row['root_sha256']==original['root_sha256'],'root full capture differs across branches')
                 table.append(row)
-            save(a.out/'outcomes.json',table);rep['completed_branches']=len(table);checkpoint('branches')
+            save(a.out/'outcomes.json',table);rep['completed_branches']=len(table)
+            if block_index==0:
+                rep['seeded_smoke']='PASS'
+                print('OPENING001_SEEDED_SMOKE_PASS',len(table),flush=True)
+            checkpoint('branches')
             elapsed=time.monotonic()-started
             print('OPENING001_PROGRESS',len(table),'/',len(work),'elapsed_min',round(elapsed/60,1),'ETA_min',round(sum(x['wall_seconds'] for x in rep['costs'])/len(table)*(len(work)-len(table))/60,1),flush=True)
         need(len(table)==len(work),'branch coverage')
