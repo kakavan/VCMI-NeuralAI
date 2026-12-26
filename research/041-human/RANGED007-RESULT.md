@@ -1,0 +1,20 @@
+# RANGED007 — fixed candidate replication and transfer PASS
+Code 26659253fcec49e3ab9bc653c20ad9d91bc7bc5a. Archive ranged007-20261226-205605-961786.tar.gz assembled from four parts, all5 SHA256 verified; archive 1e088997802d6006a4d9b7877606d14a5ccf0739786a27408f02db2fa4a03b66; report 3f7eac48c44388063206bd2d286b4e467bb74149ca7110b433d3af52d4dca6ca; plan 601c34e35620e3c9796ca413e24766a891767d659cd07cc14577f83d3adffc66; source-plan 3fe0af65e9839d9b5b343b00367b9c93b53a38d632bc19d27773b1b3a024ef96; paired-summary bc9140285b36b1f989f4634ded2e76fbcb99ac8f7c189cf5e1cc5b2effb7bc89. Raw /mnt/pci1_hp/Projects/VCMI-NeuralAI/castle-ranged007/20261226-205605-961786. Exit0;48 unit tests in server log;18/18 exact old regressions2671 decisions,360/360 new53555 decisions,56226 total,684.219s wall,12 workers,0 errors. No engine/weight/army changes, training or promotion.
+
+Independent audit: exact manifest coverage and all12320 payload sizes/SHA;378 job/result/report joins, plan coverage, every56226 decision/tactic trace shared field and contiguous step, hashes, zero-bootstrap/prefix omitted fields; all18 regression expected signatures cross-checked against prior uploaded R006 report; all36 cell means/wins/coverage and224 paired estimates and32 interaction contrasts including seed arrays and all bootstrap intervals independently recomputed, matched initial RNG per context/seed, gate arithmetic. Full capture semantics, native event digest, memory transition, raw terminal arithmetic and RNG receipts not separately rerun/recomputed in this audit; no live engine replay or model inference. Archive not published to GitHub.
+
+## Results
+Wins and mean focal own losses %, enemy loss mean %, shooter retention % (in that order).
+|Context|mask0|C|S or R|candidate CR/CS|CSR|
+|---|---|---|---|---|---|
+|TEAM attack BASE|8/8;56.003,100,16.021|8;36.767,100,50.118|R8;69.041,100,4.940|8;44.419,100,39.879|8;42.724,100,46.167|
+|TEAM attack RAID|8;71.935,100,8.191|7;87.729,98.816,14.419|R8;73.318,100,11.288|8;75.229,100,17.611|0;100,74.988,0|
+|TEAM attack RANGED|9/16;92.067,93.910,0|8;93.113,94.922,0|R16;64.911,100,20.007|16;57.301,100,9.470|16;79.378,100,4.821|
+|TEAM attack TEAM|8;74.107,100,0|8;47.740,100,30.288|R8;74.107,100,0|8;47.740,100,30.288|8;59.927,100,7.764|
+|RANGED defense BASE|2/8;98.708,94.523,0|2;98.708,94.523,0|S8;82.919,100,3.917|8;82.919,100,3.917|—|
+|RANGED defense RAID|16/16;64.529,100,7.679|16;86.278,100,0|S16;70.676,100,8.020|16;50.206,100,18.635|—|
+|RANGED defense RANGED|0/8;100,70.787,0|0;100,60.824,0|S0;100,71.354,0|0;100,74.353,0|—|
+|RANGED defense TEAM|3/8;94.241,91.787,7.423|8;56.182,100,19.538|S0;100,67.809,0|0;100,63.502,0|—|
+
+Both predeclared anchor replication gates PASS. TEAM CR vs RANGED: own -34.766pp CI[-39.167,-30.412], enemy+6.090pp CI[2.646,9.607], wins9→16, both factors16/16. CR interaction own -8.657pp CI[-13.720,-3.005]. RANGED CS vs RAID: own -14.323pp CI[-15.533,-13.091], enemy unchanged, wins16→16, shooter retention+10.956pp CI[10.444,11.980], both factors16/16. CS interaction own -42.219pp CI[-47.319,-37.532]. These are interactions of adaptive rule assignments, not fixed target causal effects.
+Transfer: TEAM CR passes descriptive screen vs BASE; fails vs RAID (own+3.294pp) and TEAM (R not available on all8, though C alone improves). RANGED CS fails coverage vs BASE (C never applied, S alone gives8/8); fails vs RANGED and TEAM. Against TEAM C alone wins8/8 with own56.182%, whereas CS loses8/8; against RAID C alone worsens own losses, but CS improves. Thus no unconditional strongest combination and no selection based on known opponent policy identity in human play. Anchor replications are real fresh seeds but same formation/opponent policies; other contrasts exploratory, small n and unadjusted intervals. Preserve candidate rules and negative controls. No universal rollout. Next: experimental R30.2 human adapter for frozen B + RANGED defender (baseline, C and CS modes separately chosen by user); verify branch-memory and legality before interpreting human results. Real new neural training remains subsequent work; mechanistic spatial research continues separately.
