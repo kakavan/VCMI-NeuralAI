@@ -6,6 +6,7 @@ run,log,out=map(Path,sys.argv[1:4]);rc=int(sys.argv[4])
 files={}
 if log.is_file():files['launch.log']=log
 for p in run.glob('*.json'):files[p.name]=p
+if (run/'code-ref.txt').is_file():files['code-ref.txt']=run/'code-ref.txt'
 for p in run.rglob('job.json'):
     lane=p.parent
     if 'quarantine' in lane.relative_to(run).parts:continue

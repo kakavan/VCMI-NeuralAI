@@ -134,11 +134,20 @@ def main():
         pilot=[j for j in aj if j['seed']==A_SEEDS[0]]
         before=resource(a,True);tick=time.monotonic()
         pp=pool(pilot,'pilot-A');after=resource(a,True)
-        projection=max(0,after-before)/len(pilot)*(len(aj)-len(pilot)+3952)
-        # Raw measured delta may be zero on resume; runtime cap remains active.
-        save(a.out/'pilot-budget.json',dict(games=len(pp),wall_seconds=time.monotonic()-tick,raw_growth_bytes=max(0,after-before),
-            projected_remaining_raw_bytes=projection,available_bytes=shutil.disk_usage(a.out).free))
-        need(after+projection<100*GIB and shutil.disk_usage(a.out).free-projection>=100*GIB,'projected storage exceeds reserve/cap')
+        # Measure actual stored pilot lanes, not merely this invocation's growth.
+        # Full-capture pilot is conservative relative to normal compact lanes.
+        raw=sum(int(subprocess.check_output(['du','-sb',r['lane']]).split()[0]) for r in pp)
+        done_a=sum((a.out/'A'/name(j)/'receipt-night056.json').is_file() for j in aj)
+        selection=load(a.out/'selection.json') if (a.out/'selection.json').exists() else None
+        b_max=(3952 if selection is None else len(b_cells(selection['candidate']))*len(B_SEEDS) if selection['candidate'] else 0)
+        done_b=sum(1 for _ in (a.out/'B').glob('*/receipt-night056.json')) if (a.out/'B').exists() else 0
+        projection=raw/len(pilot)*(len(aj)-done_a+max(0,b_max-done_b))
+        save(a.out/'pilot-budget.json',dict(games=len(pp),wall_seconds_this_invocation=time.monotonic()-tick,raw_pilot_bytes=raw,raw_growth_this_invocation_bytes=max(0,after-before),
+            completed_A=done_a,completed_B=done_b,projected_remaining_raw_bytes=projection,available_bytes=shutil.disk_usage(a.out).free))
+        # For an explicit pilot-only run retain the measurements even if a
+        # complete campaign would exceed the resource budget.
+        if not a.pilot_only:
+            need(after+projection<100*GIB and shutil.disk_usage(a.out).free-projection>=100*GIB,'projected storage exceeds reserve/cap')
         if a.pilot_only:
             report.update(status='NIGHT056_PILOT_PASS');checkpoint('pilot-complete');return 0
         # The pilot games are part of the fixed A schedule, not extra samples.

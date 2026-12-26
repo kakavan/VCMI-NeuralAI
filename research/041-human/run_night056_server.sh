@@ -13,6 +13,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)-$$"
 RUN="${2:-$BASE/$STAMP}"
 case "$RUN" in "$BASE/"*) ;; *) echo "Invalid resume directory";exit 2;; esac
 mkdir -p "$RUN"
+git -C "$HERE" diff --quiet && git -C "$HERE" diff --cached --quiet
 CODE="$(git -C "$HERE" rev-parse HEAD)"
 if [ -e "$RUN/code-ref.txt" ];then
     test "$(cat "$RUN/code-ref.txt")" = "$CODE"
