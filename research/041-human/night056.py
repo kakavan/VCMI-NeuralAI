@@ -12,6 +12,7 @@ HERE=Path(__file__).resolve().parent
 PRIOR='964373ba1a5d0577996c1c2a17f00102aee776a285558d54221a7242c5903023'
 SAME=('executed','decision_sha256','native_sha256','terminal','root_post','pre_action_rng')
 GIB=1024**3
+DISK_RESERVE=10*GIB
 def save(p,z):atomic(p,encoded(z))
 def seal(p,z):
     if p.exists():need(load(p)==z,'frozen plan mismatch '+str(p))
@@ -19,11 +20,14 @@ def seal(p,z):
 def name(j):
     return f"{j['root_id']}-{j['attacker']}-{j['defender']}-e{int(j['enabled'][0])}{int(j['enabled'][1])}-s{j['seed']}"
 def resource(a,measure=False):
-    S.resources(a);need(not (a.out/'STOP').exists(),'STOP requested')
+    # NIGHT056 deliberately has no per-run size limit and no projected-size
+    # admission gate. Do not call S.resources: it enforces a 100 GiB floor.
+    need(shutil.disk_usage(a.out).free>=DISK_RESERVE,'disk reserve 10 GiB; stop dispatching')
+    avail=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))
+    need(avail>=max(16,3*a.workers)*1024**2,'RAM reserve')
+    need(not (a.out/'STOP').exists() and not (a.out.parent/'STOP').exists(),'STOP requested')
     if measure:
-        used=int(subprocess.check_output(['du','-sb',str(a.out)]).split()[0])
-        need(used<100*GIB,'run storage cap 100 GiB')
-        return used
+        return int(subprocess.check_output(['du','-sb',str(a.out)]).split()[0])
 def prepare(a):
     need(sha(a.previous/'report.json')==PRIOR,'HUMAN004 report pin')
     r=load(a.previous/'report.json')
@@ -86,7 +90,8 @@ def main():
     need(1<=a.workers<=min(12,len(os.sched_getaffinity(0))),'worker limit')
     a.out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
     report=dict(status='FAILED_OR_PARTIAL',training=False,promotion=False,stage='preflight',errors=[],workers=a.workers,
-                engine=W.ENGINE,model_sha256=W.B,teacher_stage='deferred_pending_exact_midbattle_plan_memory_restore')
+                engine=W.ENGINE,model_sha256=W.B,disk_reserve_bytes=DISK_RESERVE,run_size_cap_bytes=None,
+                teacher_stage='deferred_pending_exact_midbattle_plan_memory_restore')
     def checkpoint(stage):report['stage']=stage;report['wall_seconds']=time.monotonic()-start;save(a.out/'report.json',report)
     checkpoint('preflight')
     try:
@@ -112,11 +117,15 @@ def main():
                         except Exception as e:
                             errors.append(dict(job=j,error=repr(e)))
                             report['errors'].append(errors[-1])
-                    if (len(done)+len(errors))%50<len(ready) or not pending or errors:
-                        try:resource(a,True)
-                        except Exception as e:report['stop_reason']=repr(e);stop=True
+                    # Check actual free space after every completion batch,
+                    # before replenishing workers. Already running jobs drain.
+                    try:resource(a)
+                    except Exception as e:report['stop_reason']=repr(e);stop=True
+                    if (len(done)+len(errors))%50<len(ready) or not pending or errors or stop:
+                        report['free_bytes']=shutil.disk_usage(a.out).free
                         report[phase+'_done']=len(done);report[phase+'_errors']=len(errors);checkpoint(phase)
-                        print('NIGHT056_PROGRESS',phase,len(done),'/',len(items),'errors',len(errors),'elapsed',round(time.monotonic()-begin),flush=True)
+                        print('NIGHT056_PROGRESS',phase,len(done),'/',len(items),'errors',len(errors),'elapsed',round(time.monotonic()-begin),
+                              'free_GiB',round(report['free_bytes']/GIB,2),'stop',stop,flush=True)
                     counts={}
                     for e in errors:
                         j=e['job'];k=(j['attacker'],j['defender']);counts[k]=counts.get(k,0)+1
@@ -144,10 +153,10 @@ def main():
         projection=raw/len(pilot)*(len(aj)-done_a+max(0,b_max-done_b))
         save(a.out/'pilot-budget.json',dict(games=len(pp),wall_seconds_this_invocation=time.monotonic()-tick,raw_pilot_bytes=raw,raw_growth_this_invocation_bytes=max(0,after-before),
             completed_A=done_a,completed_B=done_b,projected_remaining_raw_bytes=projection,available_bytes=shutil.disk_usage(a.out).free))
-        # For an explicit pilot-only run retain the measurements even if a
-        # complete campaign would exceed the resource budget.
-        if not a.pilot_only:
-            need(after+projection<100*GIB and shutil.disk_usage(a.out).free-projection>=100*GIB,'projected storage exceeds reserve/cap')
+        # Advisory only: actual free space controls dispatch, not a possibly
+        # pessimistic estimate from the full-capture pilot.
+        if projection+DISK_RESERVE>shutil.disk_usage(a.out).free:
+            print('NIGHT056_DISK_WARNING projected remaining size may exceed free space; continue until actual reserve',flush=True)
         if a.pilot_only:
             report.update(status='NIGHT056_PILOT_PASS');checkpoint('pilot-complete');return 0
         # The pilot games are part of the fixed A schedule, not extra samples.

@@ -2,9 +2,26 @@
 import unittest
 from night056_policy import Unified,allocate,footprints
 from unittest.mock import patch
+from types import SimpleNamespace
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from night056 import resource, GIB
 from test_ranged001 import setup
 from night056_stats import *
 class Tests(unittest.TestCase):
+    def test_actual_disk_reserve(self):
+        with TemporaryDirectory() as tmp:
+            a=SimpleNamespace(out=Path(tmp)/'run',workers=12)
+            a.out.mkdir()
+            with patch('night056.Path.read_text',return_value='MemAvailable: 60000000 kB\n'),patch('night056.shutil.disk_usage',return_value=SimpleNamespace(free=11*GIB)),patch('night056.subprocess.check_output',return_value=b'214748364800 run\n'):
+                # 200 GiB already occupied by the run, but 11 GiB still free:
+                # no legacy 100 GiB cap or floor.
+                self.assertEqual(resource(a,True),200*GIB)
+                (a.out/'STOP').touch()
+                with self.assertRaisesRegex(ValueError,'STOP'):resource(a)
+                (a.out/'STOP').unlink()
+            with patch('night056.shutil.disk_usage',return_value=SimpleNamespace(free=9*GIB)):
+                with self.assertRaisesRegex(ValueError,'disk reserve'):resource(a)
     def test_schedule(self):
         self.assertEqual(len(A_CELLS),39)
         self.assertEqual(len(A_CELLS)*len(A_SEEDS),2496)
