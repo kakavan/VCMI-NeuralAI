@@ -9,9 +9,9 @@ for name in ('report.json','cases.json','roots.json','plan.json','reply-plan.jso
 for p in run.rglob('*'):
     if not p.is_file():continue
     rel=p.relative_to(run);parts=rel.parts
-    include=('package' in parts or 'contracts' in parts or p.name in ('result.json','job.json','worker.log','root-request.json','root-render.txt',
+    include=('package' in parts or 'contracts' in parts or 'captures' in parts or p.name in ('result.json','job.json','worker.log','root-request.json','root-render.txt',
         'root-decision.json','root-meta.json','root-strategy.json','root-options.json','prefix-actions.txt','suffix-actions.txt','terminal.txt','initial.txt',
-        'decisions.json','cold-decisions.jsonl','tactic-audit.jsonl','opportunities.json','reseed.json','root-roll.json','reseed.request.consumed',
+        'decisions.json','cold-decisions.jsonl','tactic-audit.jsonl','opportunities.json','intervention.json','reseed.json','root-roll.json','reseed.request.consumed',
         'graph-proof.txt','history.txt','legal-actions.txt','state-0.txt','state-1.txt','isolation.txt',
         'receipt.txt','suffix-terminal.txt','suffix-progress.txt','cold-only-complete.txt','accepted.txt','shadow-stages.txt','expected.json'))
     if p.name=='console.log' and 'bridge' not in parts:include=True
