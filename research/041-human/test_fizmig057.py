@@ -20,4 +20,30 @@ class Tests(unittest.TestCase):
         s="ACTION {BattleAction: side '0', stackNumber '0', actionType '8', actionSubtype '-1', target {1,2,}} valid=1 | "+units+"\nHIT 0 target=7 counter=0 ranged=0\nHIT 7 target=0 counter=1 ranged=0\n"
         x=groups(s);self.assertEqual(x[0]['hits'][1]['counter'],1);self.assertEqual(x[0]['hits'][0]['target'],'1:0')
         with self.assertRaises(ValueError):groups(s.replace('valid=1','valid=0'))
+    def fixture(self,after_top=5,double=False):
+        def unit(n,top=10):
+            return dict(id=unit_id(n),creature='halberdier',hexes=[n],can_retaliate=True,unlimited_retaliation=False,
+                        stats=[1,top,10,5,6,6,2,5,0,0,'WAR'])
+        def cap(step,actor,kind,ss,target=None):
+            c=dict(step=step,round=1,side=int(actor[0]),actor=actor,chosen=100+step,request_sha256=str(step),
+                   action=dict(type=kind,actor=actor,target=target,end_hexes=[0] if kind==3 else []),
+                   stack_columns=list(COLS),stacks=ss)
+            c['prediction']=prediction(c);return c
+        before=cap(1,'0:0',3,[unit(n) for n in range(14)],'1:0')
+        after=cap(2,'1:0',1,[unit(n,after_top if n==7 else 10) for n in range(14)])
+        units=' | '.join(f'{n}:{n//7}:core:halberdier:1@1' for n in range(14))
+        s="ACTION {BattleAction: side '0', stackNumber '0', actionType '8', actionSubtype '-1', target {1,2,}} valid=1 | "+units+"\nHIT 0 target=7 counter=0 ranged=0\n"
+        if double:s+="HIT 0 target=7 counter=0 ranged=0\n"
+        s+="ACTION {BattleAction: side '1', stackNumber '7', actionType '7', actionSubtype '-1', target {}} valid=1 | "+units+"\n"
+        return [before,after],s
+    def test_isolated_hit(self):
+        c,s=self.fixture()
+        r=evaluate(c,s);self.assertEqual(r[0]['status'],'PASS');self.assertEqual(r[0]['actual_hp_loss'],5)
+        self.assertEqual(summarize(r)['distinct_positions'],1)
+        c,s=self.fixture(after_top=1)
+        r=evaluate(c,s);self.assertEqual(r[0]['status'],'MISMATCH');self.assertEqual(summarize(r)['mismatches'],1)
+    def test_excluded_double_hit(self):
+        c,s=self.fixture(double=True)
+        r=evaluate(c,s);self.assertEqual(r[0]['reason'],'multiple_or_nonprimary_direct_hits')
+        self.assertEqual(summarize(r)['tested'],0)
 if __name__=='__main__':unittest.main()

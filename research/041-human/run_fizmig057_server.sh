@@ -40,6 +40,9 @@ trap 'exit 143' TERM
     export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
     unset CASTLE_RESEED CASTLE_RESEED_TURN CASTLE_RESEED_REQUEST PYTHONPATH PYTHONHOME LD_LIBRARY_PATH
     (cd "$RT/bin" && sha256sum -c SHA256SUMS)
+    mkdir -p "$RUN"
+    git -C "$HERE" diff --quiet && git -C "$HERE" diff --cached --quiet
+    git -C "$HERE" rev-parse HEAD > "$RUN/code-ref.txt"
     "$PY" -m py_compile "$HERE/fizmig057.py" "$HERE/fizmig057_worker.py" "$HERE/fizmig057_damage.py" "$HERE/pack_fizmig057.py"
     "$PY" "$HERE/test_night056.py" -v
     "$PY" "$HERE/test_fizmig057.py" -v

@@ -11,7 +11,7 @@ class Study(NW.Study):
         n=super().choose(P,row,hist,z,t,facts,graph,index,payload,text,serial,slot)
         if self.capture:
             c=dict(step=index+1,side=row['side'],round=row['round'],serial=serial,actor=facts['actor'],chosen=n['chosen'],
-                   action=n['action'],stack_columns=facts['stack_columns'],stacks=facts['stacks'],request_sha256=digest(payload),render_sha256=digest(text.encode()))
+                   action=n['action'],stack_columns=facts['stack_columns'],stacks=facts['stacks'],request_sha256=digest(payload),render_sha256=digest(text.encode()),render=text)
             c['prediction']=prediction(c)
             with (slot/'damage-inputs.jsonl').open('ab') as af:af.write(encoded(c)+b'\n')
         return n
@@ -28,6 +28,7 @@ def main():
         need(len(caps)==len(records)==z['executed'] and z['step']==1,'complete initial-root trace')
         for c,r in zip(caps,records):
             need(all(c[k]==r[k] for k in ('step','side','round','serial','actor','chosen','action','request_sha256')),'prediction/actual trace linkage')
+            need(digest(c['render'].encode())==c['render_sha256'],'render source digest')
         native=a.out/'proof/root-0/suffix-actions.txt'
         rows=evaluate(caps,native.read_text())
         atomic(a.out/'damage-checks.json',encoded(rows))
