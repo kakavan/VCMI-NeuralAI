@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+import unittest
+from fizmig057_damage import *
+class Tests(unittest.TestCase):
+    def unit(self,q=10,attack=10,defense=10,lo=2,hi=3,top=10):
+        return {'Qty':q,'HP':10,'HP left':top,'Attack':attack,'Defense':defense,'Dmg (min)':lo,'Dmg (max)':hi}
+    def test_formula(self):
+        for d,num in ((-29,60),(-28,60),(-1,195),(0,200),(1,210),(60,800),(61,800)):
+            self.assertEqual(bounds(self.unit(attack=100+d),self.unit(defense=100))['multiplier_numerator'],num)
+        self.assertEqual(bounds(self.unit(),self.unit())['raw'],[20,30])
+        self.assertEqual(bounds(self.unit(q=11),self.unit())['raw'],[22,33])
+    def test_clipping(self):
+        x=bounds(self.unit(attack=60),self.unit(q=1,top=8))
+        self.assertEqual(x['effective'],[8,8]);self.assertTrue(x['lethal_lower_bound'])
+    def test_rounding(self):
+        x=bounds(self.unit(q=1,lo=1,hi=1,attack=0),self.unit(defense=60))
+        self.assertEqual(x['raw'],[1,1])
+    def test_native_groups(self):
+        units=' | '.join(f'{n}:{n//7}:core:halberdier:1@1' for n in range(14))
+        s="ACTION {BattleAction: side '0', stackNumber '0', actionType '8', actionSubtype '-1', target {1,2,}} valid=1 | "+units+"\nHIT 0 target=7 counter=0 ranged=0\nHIT 7 target=0 counter=1 ranged=0\n"
+        x=groups(s);self.assertEqual(x[0]['hits'][1]['counter'],1);self.assertEqual(x[0]['hits'][0]['target'],'1:0')
+        with self.assertRaises(ValueError):groups(s.replace('valid=1','valid=0'))
+if __name__=='__main__':unittest.main()
