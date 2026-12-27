@@ -9,25 +9,29 @@ from import_human041 import atomic,encoded,need
 from prepare_roots_r1b import load,sha
 from fizmig057_damage import summarize
 HERE=Path(__file__).resolve().parent
-PRIOR='34c3efb0d4372b08bc0a3656795c6918fad707a1b129b09e0e21c568ee5859b0'
-A_SHA='4b88e9630b6f9199f38373ecbf6eb5fdb375ec3fa9da0942b3e609d37ad9c6b7'
-SEEDS=tuple(range(1000101,1000105))
+PRIOR='6aa445b857d64fe3d1f612d42bf95f9452f75b982d2e8c1a234459f5180af193'
+SEEDS=tuple(range(1000201,1000205))
 CELLS=tuple(sorted({(a,b) for p in ('base','raid','ranged','team') for a,b in (('ranged',p),(p,'ranged'))}))
 def save(p,z):atomic(p,encoded(z))
 def prepare(a):
-    need(sha(a.previous/'report.json')==PRIOR and sha(a.previous/'A-results.json')==A_SHA,'NIGHT056 source pins')
-    r=load(a.previous/'report.json');old=load(a.previous/'A-results.json')
-    need(r['status']=='NIGHT056_COMPLETE' and len(old)==2496,'source completed A grid')
-    idx={(z['attacker'],z['defender'],z['seed']):z for z in old}
-    reg=[];jobs=[]
-    for att,dfn in CELLS:
-        z=idx[att,dfn,998101];lane=Path(z['lane'])
-        need(lane.is_relative_to(a.previous),'source lane')
-        j=load(lane/'job.json');N.validate(lane,j)
-        need(sha(lane/'result.json')==z['result_sha256'] and j['step']==1 and not any(j['enabled']),'source control identity')
+    need(sha(a.previous/'report.json')==PRIOR,'FIZMIG057 source report pin')
+    r=load(a.previous/'report.json')
+    need(r['status']=='FIZMIG057_COMPLETE' and not r['calculator_screen'] and len(r['regression'])==7 and len(r['fresh'])==28,'source completed grid')
+    reg=[];jobs=[];templates={}
+    for z in r['regression']+r['fresh']:
+        lane=Path(z['lane'])
+        need(lane.is_relative_to(a.previous) and sha(lane/'result.json')==z['result_sha256'],'source lane/result')
+        old=load(lane/'result.json');j=load(lane/'job.json')
+        need(all(z[k]==v for k,v in old.items()) and all(j[k]==z[k] for k in ('root_id','attacker','defender','seed','action','enabled','contract_sha256')),'source identity')
+        need(j['step']==1 and not any(j['enabled']),'source control identity')
+        for n,k in (('damage-inputs.jsonl','damage_inputs_sha256'),('damage-checks.json','damage_checks_sha256'),('proof/root-0/suffix-actions.txt','native_log_sha256')):
+            need(sha(lane/n)==z[k],'source evidence pin')
         reg.append(dict(job=dict(j,phase='regression',capture=False),expected={k:z[k] for k in N.SAME}))
-        for seed in SEEDS:jobs.append(dict(j,phase='fresh',seed=seed,capture=False))
-    need(len(reg)==7 and len(jobs)==28,'fixed schedule')
+        templates.setdefault((j['attacker'],j['defender']),j)
+    need(set(templates)==set(CELLS),'source cells')
+    for cell in CELLS:
+        for seed in SEEDS:jobs.append(dict(templates[cell],phase='fresh',seed=seed,capture=False))
+    need(len(reg)==35 and len(jobs)==28 and len({N.name(x['job']) for x in reg})==35,'fixed schedule')
     save(a.out/'source-plan.json',reg);save(a.out/'plan.json',jobs)
     return reg,jobs
 def launch(a,j):
@@ -91,8 +95,11 @@ def main():
         sm=summarize(rows)
         mismatches=[r for r in rows if r['status']=='MISMATCH']
         save(a.out/'damage-summary.json',sm);save(a.out/'mismatches.json',mismatches)
-        gate=sm['distinct_positions']>=200 and sm['mismatches']==0 and all(sm[k]>0 for k in ('positive_ad','zero_ad','negative_ad','fixed_raw_damage','lethal_clipped'))
-        report.update(status='FIZMIG057_COMPLETE',calculator_screen=gate,damage=sm,
+        old_rows=[x for z in report['regression'] for x in load(Path(z['lane'])/'damage-checks.json')]
+        old_sm=summarize(old_rows);report['regression_damage']=old_sm
+        save(a.out/'regression-damage-summary.json',old_sm)
+        gate=old_sm['tested']==902 and old_sm['mismatches']==0 and sm['distinct_positions']>=200 and sm['mismatches']==0 and all(sm[k]>0 for k in ('positive_ad','zero_ad','negative_ad','fixed_raw_damage','lethal_clipped','rounding_case_2','rounding_case_4'))
+        report.update(status='FIZMIG057_R1_COMPLETE',calculator_screen=gate,damage=sm,
             note='screen is empirical scope only; no universal damage proof, no deployed calculator')
         checkpoint('complete');return 0
     except BaseException as e:report['error']=repr(e);checkpoint('partial');raise

@@ -12,6 +12,11 @@ class Tests(unittest.TestCase):
     def test_clipping(self):
         x=bounds(self.unit(attack=60),self.unit(q=1,top=8))
         self.assertEqual(x['effective'],[8,8]);self.assertTrue(x['lethal_lower_bound'])
+    def test_observed_binary64_rounding(self):
+        for q,actual,rational in ((2,204,205),(4,409,410)):
+            x=bounds(self.unit(q=q,attack=30,lo=50,hi=50),self.unit(q=100,defense=9))
+            self.assertEqual(x['raw'],[actual,actual])
+            self.assertEqual(x['mathematical_raw'],[rational,rational])
     def test_rounding(self):
         x=bounds(self.unit(q=1,lo=1,hi=1,attack=0),self.unit(defense=60))
         self.assertEqual(x['raw'],[1,1])

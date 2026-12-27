@@ -6,11 +6,11 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 PY="$ROOT/programs/vcmi-gym026/venv313/bin/python"
 RT="$ROOT/programs/checkpoint-search-r1c-systemort-runtime"
 WEIGHTS="$ROOT/data/factions/castle/tactic002/20261225-215545-323811/candidate/B/weights.json"
-PREVIOUS="$ROOT/castle-night056/20261226-232952-1032468"
-BASE="$ROOT/castle-fizmig057"
+PREVIOUS="$ROOT/castle-fizmig057/20261227-141640-1445168"
+BASE="$ROOT/castle-fizmig057-r1"
 mkdir -p "$BASE" "$ROOT/logs" "$ROOT/archives"
 STAMP="$(date +%Y%m%d-%H%M%S)-$$"
-RUN="$BASE/$STAMP";LOG="$ROOT/logs/fizmig057-$STAMP.log";OUT="$ROOT/archives/fizmig057-$STAMP.tar.gz"
+RUN="$BASE/$STAMP";LOG="$ROOT/logs/fizmig057-r1-$STAMP.log";OUT="$ROOT/archives/fizmig057-r1-$STAMP.tar.gz"
 collect() {
     local rc=$?
     trap - EXIT

@@ -33,7 +33,9 @@ def stacks(c):
         hp(v);need(k in {unit_id(n) for n in range(14)} and len(v['stats'])==len(COLS),'stack identity/schema')
     return out
 def bounds(a,b):
-    # integer arithmetic, numerator denominator=200: +5% / -2.5%.
+    # FIZMIG057.1: preserve the rational endpoints for comparison, but
+    # test IEEE-754 binary64 multiplication then truncation as observed
+    # in the pinned engine. This is a hypothesis, not a source-code proof.
     # Attack/Defense are CURRENT rendered stats (DEFEND included if present).
     # No separate guessed bonuses. Champion charge and marksman melee
     # penalty excluded; hero/spell/luck/morale modifications outside scope.
@@ -41,9 +43,12 @@ def bounds(a,b):
     d=a['Attack']-b['Defense']
     need(all(type(x) is int for x in (n,lo,hi,d)) and n>=1 and 1<=lo<=hi,'damage inputs')
     num=min(800,200+10*d) if d>=0 else max(60,200+5*d)
-    raw=[max(1,n*v*num//200) for v in (lo,hi)]
+    rational=[max(1,n*v*num//200) for v in (lo,hi)]
+    multiplier=1+min(3.,.05*d) if d>=0 else 1-min(.7,-.025*d)
+    raw=[max(1,int(n*v*multiplier)) for v in (lo,hi)]
     target=hp(b)
-    return dict(raw=raw,effective=[min(target,v) for v in raw],attack_defense_delta=d,
+    return dict(raw=raw,mathematical_raw=rational,rounding='binary64_then_truncate',multiplier=multiplier,
+                effective=[min(target,v) for v in raw],attack_defense_delta=d,
                 multiplier_numerator=num,multiplier_denominator=200,target_hp=target,
                 lethal_lower_bound=raw[0]>=target,lethal_upper_bound=raw[1]>=target)
 def prediction(c):
@@ -124,4 +129,6 @@ def summarize(rows):
         fixed_raw_damage=sum(r['fixed_raw_damage'] for r in tested),lethal_clipped=sum(r['clipped_lethal'] for r in tested),
         positive_ad=sum(r['prediction']['attack_defense_delta']>0 for r in tested),
         zero_ad=sum(r['prediction']['attack_defense_delta']==0 for r in tested),
-        negative_ad=sum(r['prediction']['attack_defense_delta']<0 for r in tested))
+        negative_ad=sum(r['prediction']['attack_defense_delta']<0 for r in tested),
+        rounding_case_2=sum(r['attacker']=='archangel' and r['target']=='royalGriffin' and r['actor_qty']==2 and r['prediction']['attack_defense_delta']==21 and r['prediction']['target_hp']>=205 for r in tested),
+        rounding_case_4=sum(r['attacker']=='archangel' and r['target']=='royalGriffin' and r['actor_qty']==4 and r['prediction']['attack_defense_delta']==21 and r['prediction']['target_hp']>=410 for r in tested))
