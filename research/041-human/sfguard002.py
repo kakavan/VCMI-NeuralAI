@@ -56,6 +56,17 @@ def launch(a,j):
     save(lane/'receipt-night056.json',{f:sha(lane/f) for f in ('result.json','cold-decisions.jsonl','tactic-audit.jsonl','opportunities.json')})
     return N.validate(lane,j)
 
+def development_checks(comparisons,by_h1):
+    anchor=next(c for c in comparisons if c['side']==0 and c['opponent']=='team')
+    e=anchor['effects']['own_shooter_remaining']
+    h1=next(c for c in by_h1['safe']['contexts'] if c['side']==0 and c['opponent']=='team')
+    h=h1['effects']['own_shooter_remaining']
+    checks=dict(veto_observed=anchor['vetoes']>0,
+                shooter_gain_vs_sf=e['mean']>=3 and e['lower95']>0,
+                shooter_noninferiority_vs_h1=h['lower95']>=-5,
+                all_contexts_point_nonregression_vs_sf=all(c['point_nonregression'] for c in comparisons))
+    return checks,dict(mean_pp=h['mean'],lower95_pp=h['lower95'],required_lower95_pp=-5)
+
 def assess(rows):
     by_h1=summarize(rows,('sf','safe'),SEEDS)
     idx={(r['attacker'],r['defender'],r['seed']):r for r in rows}
@@ -75,9 +86,10 @@ def assess(rows):
             nonreg=eff['own_loss']['mean']<=2 and eff['enemy_loss']['mean']>=-2 and bw>=aw-1 and (s==1 or eff['own_shooter_remaining']['mean']>=-5)
             comparisons.append(dict(side=s,opponent=opp,sf_wins=aw,safe_wins=bw,effects=eff,point_nonregression=nonreg,
                 vetoes=sum(r['guard_vetoes'][str(s)] for r in b),games_with_veto=sum(r['guard_vetoes'][str(s)]>0 for r in b)))
-    anchor=next(c for c in comparisons if c['side']==0 and c['opponent']=='team');e=anchor['effects']['own_shooter_remaining']
-    gate=anchor['vetoes']>0 and e['mean']>=3 and e['lower95']>0 and all(c['point_nonregression'] for c in comparisons)
-    return dict(vs_h1=by_h1,vs_sf=comparisons,development_screen=gate,scope='development only; not a new champion exam')
+    checks,h1_anchor=development_checks(comparisons,by_h1)
+    return dict(vs_h1=by_h1,vs_sf=comparisons,development_checks=checks,
+                anchor_shooter_vs_h1=h1_anchor,development_screen=all(checks.values()),
+                scope='development only; not a new champion exam')
 def main():
     p=argparse.ArgumentParser()
     for k in ('runtime','weights','previous','out'):p.add_argument('--'+k,type=Path,required=True)
@@ -123,7 +135,8 @@ def main():
         rr=pool([x['job'] for x in reg],'R',{N.name(x['job']):x['expected'] for x in reg})
         pool([j for j in jobs if j['seed']==SEEDS[0]],'smoke')
         rows=pool(jobs,'fresh');s=assess(rows);N.seal(a.out/'paired-summary.json',s)
-        report.update(status='SFGUARD002_COMPLETE',development_screen=s['development_screen'],regressions=len(rr),fresh=len(rows),
+        report.update(status='SFGUARD002_COMPLETE',development_screen=s['development_screen'],development_checks=s['development_checks'],
+                      anchor_shooter_vs_h1=s['anchor_shooter_vs_h1'],regressions=len(rr),fresh=len(rows),
                       executed=sum(z['executed'] for z in rows))
         checkpoint('complete');return 0
     except BaseException as e:report['error']=repr(e);checkpoint('partial');raise
