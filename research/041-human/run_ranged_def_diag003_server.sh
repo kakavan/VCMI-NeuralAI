@@ -7,6 +7,7 @@ SRC="$ROOT/castle-sfguard002/20261227-151217-1494106"
 mkdir -p "$ROOT/archives"
 OUT="$ROOT/archives/ranged-def-diag003-$(date +%Y%m%d-%H%M%S)-$$.tar.gz"
 # Read-only; no engine or campaign lock. Source completed and immutable.
+"$PY" "$HERE/test_ranged_def_diag003.py" -v
 rc=0
 "$PY" -u "$HERE/ranged_def_diag003.py" --source "$SRC" --out "$OUT" || rc=$?
 if [ ! -f "$OUT" ];then echo "No archive; check error above";exit 1;fi

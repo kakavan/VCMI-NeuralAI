@@ -91,7 +91,44 @@ def compare(base,cand):
         shooter_delta_pp=100*(cand['z']['metrics']['1']['own_shooter_remaining']-base['z']['metrics']['1']['own_shooter_remaining']),
         own_delta_pp=100*(cand['z']['metrics']['1']['own_loss']-base['z']['metrics']['1']['own_loss']),
         base_shooter_events=later(base),candidate_shooter_events=later(cand),candidate_overrides=overrides(cand),
-        base_opening=opening(base),candidate_opening=opening(cand),base_win=base['z']['metrics']['1']['win'],candidate_win=cand['z']['metrics']['1']['win'])
+        base_opening=opening(base),candidate_opening=opening(cand),base_win=base['z']['metrics']['1']['win'],candidate_win=cand['z']['metrics']['1']['win'],
+        base_own_loss_pp=100*base['z']['metrics']['1']['own_loss'],candidate_own_loss_pp=100*cand['z']['metrics']['1']['own_loss'],
+        base_enemy_loss_pp=100*base['z']['metrics']['1']['enemy_loss'],candidate_enemy_loss_pp=100*cand['z']['metrics']['1']['enemy_loss'])
+
+def cohort(rr):
+    def mean(k):return statistics.mean(r[k] for r in rr) if rr else None
+    def first(r):
+        if not r['first']:return 'none'
+        n=r['first']['candidate']
+        return str((n['side'],n['actor'],n['plan_event'],n['action']['type'],n['action']['target']))
+    rounds={}
+    for r in rr:
+        for q in r['candidate_opening']['round_starts']:
+            rounds.setdefault(q['round'],[]).append(q['hp'])
+    hp_by_round={str(k):dict(observed=len(v),mean_hp={u:statistics.mean(x[u] for x in v) for u in v[0]}) for k,v in sorted(rounds.items())}
+    return dict(pairs=len(rr),seeds=[r['seed'] for r in rr],mean_own_loss_pp=mean('candidate_own_loss_pp'),
+        mean_enemy_loss_pp=mean('candidate_enemy_loss_pp'),mean_own_delta_pp=mean('own_delta_pp'),
+        mean_common_prefix=mean('prefix'),first_kind=dict(collections.Counter(r['kind'] for r in rr)),
+        first_changed_action=dict(collections.Counter(first(r) for r in rr)),
+        first_changed_round=dict(collections.Counter(str(r['first']['candidate']['round']) if r['first'] else 'none' for r in rr)),
+        mean_actual_overrides=statistics.mean(len(r['candidate_overrides']) for r in rr) if rr else None,
+        round_start_hp=hp_by_round)
+
+def summarize_pairs(rows):
+    summary={}
+    for m in MODES[1:]:
+        rr=[r for r in rows if r['mode']==m]
+        wins=[r for r in rr if r['candidate_win']]
+        losses=[r for r in rr if not r['candidate_win']]
+        improved=[r for r in rr if r['own_delta_pp'] < -1e-9]
+        worse=[r for r in rr if r['own_delta_pp'] > 1e-9]
+        same=[r for r in rr if abs(r['own_delta_pp']) <= 1e-9]
+        summary[m]=dict(pairs=len(rr),defense_wins=len(wins),base_wins=sum(r['base_win'] for r in rr),
+            win_transitions=dict(collections.Counter(f"{int(r['base_win'])}->{int(r['candidate_win'])}" for r in rr)),
+            wins=cohort(wins),losses=cohort(losses),
+            own_loss_improved=cohort(improved),own_loss_worse=cohort(worse),own_loss_same=cohort(same),
+            shooter_delta_pp_mean=statistics.mean(r['shooter_delta_pp'] for r in rr) if rr else None)
+    return summary
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--sample',type=int);a=p.parse_args()
@@ -112,19 +149,15 @@ def main():
                     for name,v in d['evidence'].items():add(f'traces/{k}/{m}/{name}',v)
                     if m!='ranged':rows.append(compare(group['ranged'],d))
                 report['completed_seeds'].append(k);print('RANGED_DEF_DIAG',len(report['completed_seeds']),'/',len(seeds),'seed',k,flush=True)
-            report['status']='SAMPLE_PASS' if a.sample is not None else 'RANGED_DEF_DIAG001_COMPLETE'
+            report['status']='SAMPLE_PASS' if a.sample is not None else 'RANGED_DEF_DIAG003_COMPLETE'
         except BaseException as e:report['error']=repr(e)
         finally:
-            summary={}
-            for m in MODES[1:]:
-                rr=[r for r in rows if r['mode']==m];bad=[r for r in rr if r['shooter_delta_pp']<0]
-                summary[m]=dict(pairs=len(rr),defense_wins=sum(r['candidate_win'] for r in rr),base_wins=sum(r['base_win'] for r in rr),worse=len(bad),same=sum(r['shooter_delta_pp']==0 for r in rr),better=sum(r['shooter_delta_pp']>0 for r in rr),mean_delta_pp=statistics.mean(r['shooter_delta_pp'] for r in rr) if rr else None,
-                    bad_first_kind=dict(collections.Counter(r['kind'] for r in bad)),bad_first_event=dict(collections.Counter(str(r['first']['candidate']['plan_event']) if r['first'] else 'none' for r in bad)))
+            summary=summarize_pairs(rows)
             report.update(summary=summary,wall_seconds=time.monotonic()-start)
             add('comparisons.json',enc(rows));add('report.json',enc(report));info=tarfile.TarInfo('manifest.json');data=enc(dict(files=manifest,source=str(a.source)));info.size=len(data);tar.addfile(info,io.BytesIO(data))
     with tarfile.open(tmp,'r:gz') as tar:
         for r in manifest:
             b=tar.extractfile(r['path']).read();need(len(b)==r['bytes'] and sha(b)==r['sha256'],'archive hash '+r['path'])
     tmp.rename(a.out);print(json.dumps(report,indent=2));print('ARCHIVE',a.out,flush=True)
-    return int(report['status'] not in ('SAMPLE_PASS','RANGED_DEF_DIAG001_COMPLETE'))
+    return int(report['status'] not in ('SAMPLE_PASS','RANGED_DEF_DIAG003_COMPLETE'))
 if __name__=='__main__':raise SystemExit(main())
