@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """HUMAN004: unified policy root computation, replay and full-battle evaluation."""
 import argparse,json,sys
+from collections import Counter
 from pathlib import Path
 import snapshot001_worker as W
 import native_branch003 as N
@@ -103,8 +104,12 @@ def main():
                     cancellations=sum(n['plan_cancelled'] is not None and n['side']==s for n in notes)) for s in (0,1)},
             guard_vetoes={str(s):sum(n['guard_veto'] is not None and n['side']==s for n in notes) for s in (0,1)},
             mechanics_checks={str(s):sum(n['mechanics_check'] is not None and n['side']==s for n in notes) for s in (0,1)},
+            mechanics_reasons={str(s):dict(Counter(n['mechanics_check']['reason'] for n in notes if n['mechanics_check'] is not None and n['side']==s)) for s in (0,1)},
             mechanics_vetoes={str(s):sum(n['mechanics_check'] is not None and n['mechanics_check']['veto'] and n['side']==s for n in notes) for s in (0,1)},
             audit_sha256=sha(a.out/'tactic-audit.jsonl'),opportunities_sha256=sha(a.out/'opportunities.json'))
+        for s in ('0','1'):
+            need(sum(z['mechanics_reasons'][s].values())==z['mechanics_checks'][s],'mechanics reasons coverage')
+            need(z['mechanics_reasons'][s].get('static_threat_upper_bound_reduction',0)==z['mechanics_vetoes'][s],'mechanics veto coverage')
         atomic(path,encoded(z))
     except BaseException as e:z.update(status='FAILED',error=repr(e));atomic(path,encoded(z));raise
 if __name__=='__main__':main()

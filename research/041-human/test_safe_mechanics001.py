@@ -3,7 +3,7 @@ import unittest
 from collections import deque
 from safe_mechanics001_guard import assess_guard
 from safe_mechanics001_policy import Unified
-from safe_mechanics001 import CELLS,OLD_CELLS,SEEDS
+from safe_mechanics001 import CELLS,OLD_CELLS,SEEDS,reason_counts,coverage_status
 COLS=['Qty','HP left','HP','Speed','Attack','Defense','Dmg (min)','Dmg (max)','Shots','Queue','State']
 def unit(k,creature,h,speed,queue,damage=2,shots=0,state='WAR',qty=10):
     return dict(id=k,creature=creature,hexes=[h],can_retaliate=False,unlimited_retaliation=False,
@@ -29,6 +29,16 @@ class Tests(unittest.TestCase):
         self.facts['stacks'][1]['unlimited_retaliation']=True
         self.n=dict(type=3,actor='0:3',target='1:2',end_hexes=[5])
         self.p=dict(type=3,actor='0:3',target='1:3',end_hexes=[5])
+    def test_coverage(self):
+        self.assertEqual(coverage_status([dict(games_changed=0)]),'NO_TRIGGER')
+        self.assertEqual(coverage_status([dict(games_changed=7),dict(games_changed=7)]),'INSUFFICIENT_COVERAGE')
+        self.assertEqual(coverage_status([dict(games_changed=8)]),'COVERED_EXPLORATORY')
+    def test_reasons(self):
+        r=dict(mechanics_reasons={'0':{'natural_target_already_acted':2,'static_threat_upper_bound_reduction':1}},
+               mechanics_checks={'0':3},mechanics_vetoes={'0':1})
+        self.assertEqual(reason_counts([r,r],0),{'natural_target_already_acted':4,'static_threat_upper_bound_reduction':2})
+        r['mechanics_checks']['0']=4
+        with self.assertRaises(ValueError):reason_counts([r],0)
     def test_schedule(self):
         self.assertEqual(len(OLD_CELLS),23);self.assertEqual(len(CELLS)*len(SEEDS),736)
         self.assertEqual(Unified(('mech','team'),(True,False)).p.names,('ranged','team'))

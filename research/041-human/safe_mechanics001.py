@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """SF-GUARD002: one narrow veto, fresh paired development games."""
 import argparse,concurrent.futures as cf,os,subprocess,sys,time
+from collections import Counter
 from pathlib import Path
 import numpy as np
 import night056 as N
@@ -15,6 +16,7 @@ A_SHA='44088b30ae21be4084544f5d3997922e54908b70d6ab6ef295f964b4554b3672'
 SEEDS=tuple(range(1000701,1000733))
 CELLS=cells(('ranged','safe','mech'))
 OLD_CELLS=cells(('ranged','sf','safe'))
+MIN_CHANGED_PAIRS=8
 def save(p,z):atomic(p,encoded(z))
 def prepare(a):
     need(sha(a.previous/'report.json')==PRIOR and sha(a.previous/'fresh-results.json')==A_SHA,'night source pin')
@@ -56,6 +58,22 @@ def launch(a,j):
     save(lane/'receipt-night056.json',{f:sha(lane/f) for f in ('result.json','cold-decisions.jsonl','tactic-audit.jsonl','opportunities.json')})
     return N.validate(lane,j)
 
+def reason_counts(rows,side):
+    total=Counter()
+    for r in rows:
+        k=str(side);reasons=r['mechanics_reasons'][k]
+        need(all(type(v) is int and v>=0 for v in reasons.values()),'reason count')
+        need(sum(reasons.values())==r['mechanics_checks'][k],'reason total')
+        need(reasons.get('static_threat_upper_bound_reduction',0)==r['mechanics_vetoes'][k],'veto total')
+        total.update(reasons)
+    return dict(sorted(total.items()))
+
+def coverage_status(comparisons):
+    changed=[c['games_changed'] for c in comparisons]
+    if not any(changed):return 'NO_TRIGGER'
+    if max(changed)<MIN_CHANGED_PAIRS:return 'INSUFFICIENT_COVERAGE'
+    return 'COVERED_EXPLORATORY'
+
 def assess(rows):
     by_h1=summarize(rows,('safe','mech'),SEEDS)
     idx={(r['attacker'],r['defender'],r['seed']):r for r in rows}
@@ -80,13 +98,20 @@ def assess(rows):
             comparisons.append(dict(side=s,opponent=opp,safe_wins=aw,mech_wins=bw,effects=eff,
                 point_nonregression=nonreg,exploratory_improvement=improved,
                 mechanics_checks=sum(r['mechanics_checks'][str(s)] for r in b),
-                mechanics_vetoes=sum(r['mechanics_vetoes'][str(s)] for r in b),games_changed=changed))
+                mechanics_vetoes=sum(r['mechanics_vetoes'][str(s)] for r in b),games_changed=changed,
+                mechanics_reasons=reason_counts(b,s),coverage_sufficient=changed>=MIN_CHANGED_PAIRS))
     h=next(c for c in by_h1['mech']['contexts'] if c['side']==0 and c['opponent']=='team')['effects']['own_shooter_remaining']
+    coverage=coverage_status(comparisons)
+    totals=Counter()
+    for c in comparisons:totals.update(c['mechanics_reasons'])
     checks=dict(actual_new_veto=any(c['mechanics_vetoes']>0 for c in comparisons),
+                sufficient_trigger_coverage=coverage=='COVERED_EXPLORATORY',
                 all_contexts_point_nonregression_vs_safe=all(c['point_nonregression'] for c in comparisons),
                 anchor_shooters_vs_h1=h['lower95']>=-5,
-                exploratory_benefit=any(c['exploratory_improvement'] for c in comparisons))
+                exploratory_benefit=any(c['exploratory_improvement'] and c['coverage_sufficient'] for c in comparisons))
     return dict(vs_h1=by_h1,vs_safe=comparisons,development_checks=checks,
+                trigger_coverage=coverage,min_changed_pairs_per_context=MIN_CHANGED_PAIRS,
+                mechanics_reasons=dict(sorted(totals.items())),
                 anchor_shooter_vs_h1=dict(mean_pp=h['mean'],lower95_pp=h['lower95'],required_lower95_pp=-5),
                 development_screen=all(checks.values()),scope='exploratory development only; no champion exam or multiple-context superiority claim')
 def main():
@@ -135,7 +160,9 @@ def main():
         pool([j for j in jobs if j['seed']==SEEDS[0]],'smoke')
         rows=pool(jobs,'fresh');s=assess(rows);N.seal(a.out/'paired-summary.json',s)
         report.update(status='SAFE_MECHANICS001_COMPLETE',development_screen=s['development_screen'],development_checks=s['development_checks'],
-                      anchor_shooter_vs_h1=s['anchor_shooter_vs_h1'],regressions=len(rr),fresh=len(rows),
+                      anchor_shooter_vs_h1=s['anchor_shooter_vs_h1'],trigger_coverage=s['trigger_coverage'],
+                      mechanics_reasons=s['mechanics_reasons'],min_changed_pairs_per_context=MIN_CHANGED_PAIRS,
+                      regressions=len(rr),fresh=len(rows),
                       executed=sum(z['executed'] for z in rows))
         checkpoint('complete');return 0
     except BaseException as e:report['error']=repr(e);checkpoint('partial');raise
