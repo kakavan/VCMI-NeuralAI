@@ -50,6 +50,7 @@ def main():
     p.add_argument('--workers',type=int,default=12);a=p.parse_args()
     need(1<=a.workers<=min(12,len(os.sched_getaffinity(0))),'worker limit')
     a.out.mkdir(parents=True,exist_ok=False);start=time.monotonic()
+    atomic(a.out/'code-ref.txt',subprocess.check_output(['git','-C',str(HERE),'rev-parse','HEAD']))
     report=dict(status='FAILED_OR_PARTIAL',stage='preflight',engine=W.ENGINE,model_sha256=W.B,training=False,promotion=False,
         scope='ordinary single direct melee hit, effective HP loss, B13 only',regression=[],fresh=[],errors=[])
     def checkpoint(stage):
